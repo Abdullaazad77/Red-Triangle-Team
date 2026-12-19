@@ -4,3 +4,8 @@ Disallow: /pics/AZ.jpg
 Disallow: /pics/pro.png
 Disallow: /pics/M2_l.jpg
 Disallow: /pics/A_K1.jpg
+Disallow: /pics/AZ_P.jpg
+Disallow: /pics/M.png
+Disallow: /pics/F_d.png
+
+Sitemap: https://red-triangle-team.vercel.app/sitemap.xml
