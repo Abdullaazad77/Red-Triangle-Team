@@ -8,7 +8,7 @@ a:focus-visible { outline: 3px solid #f0d27d; outline-offset: 4px; border-radius
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; padding: 1rem max(5vw, 20px); background: #151515; border-bottom: 1px solid #363126; }
 .site-header a { text-decoration: none; font-weight: 700; }
 .brand { color: #f7f0df; }
-.brand span { color: #db4e42; font-size: 1.2rem; }
+.brand img { vertical-align: middle; margin-inline-end: 4px; }
 .back-link { font-size: .95rem; }
 .policy-shell { max-width: 900px; margin: 48px auto; padding: clamp(24px, 5vw, 52px); background: #191817; border: 1px solid #39332b; border-top: 3px solid var(--gold); border-radius: 14px; box-shadow: 0 12px 35px #0006; }
 .policy-intro { padding-bottom: 25px; border-bottom: 1px solid #454035; }

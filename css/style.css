@@ -46,15 +46,16 @@ body {
 
 /* الشعار الأحمر في الهيدر */
 #triangle {
-    color: #ff0000 !important;
-    font-size: 45px;
-    transition: 0.5s;
-    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    display: block;
+    width: 48px;
+    height: auto;
+    filter: drop-shadow(0 0 8px rgba(255, 24, 45, 0.36));
+    transition: transform 0.35s, filter 0.35s;
 }
 
 #triangle:hover {
     transform: scale(1.15);
-    text-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+    filter: drop-shadow(0 0 14px rgba(255, 24, 45, 0.65));
 }
 
 .navbar a {
@@ -182,11 +183,51 @@ body {
     min-width: 300px;
 }
 
+.hero-mark {
+    position: relative;
+    width: 350px;
+    max-width: 100%;
+    aspect-ratio: 1;
+}
+
 #photo1 {
-    font-size: 350px;
-    color: #ff0000;
-    text-shadow: 0 0 50px rgba(255, 0, 0, 0.4);
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 50px rgba(255, 0, 0, 0.4));
     animation: floatIcon 4s ease-in-out infinite;
+}
+
+.hero-intro {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 0 14px rgba(255, 32, 12, .3));
+    transition: filter .5s ease;
+}
+
+.hero-intro.assembled {
+    filter: drop-shadow(0 0 50px rgba(255, 0, 0, .4));
+}
+
+.hero-mark.assembling #photo1 {
+    opacity: 0;
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+    .hero-intro {
+        display: none;
+    }
+
+    #photo1,
+    .hero-mark.assembling #photo1 {
+        opacity: 1;
+        animation: none;
+    }
 }
 
 @keyframes floatIcon {
@@ -493,7 +534,19 @@ body {
         padding: 180px 5% 50px;
         flex-direction: column;
         text-align: center;
-        gap: 40px;
+        gap: 24px;
+    }
+
+    /* تظهر حركة الاندماج فوق الترحيب قبل التمرير. */
+    .home-image {
+        order: -1;
+        flex: none;
+        min-width: 0;
+    }
+
+    .home-content {
+        min-width: 0;
+        width: 100%;
     }
 
     .home-content h1 {
@@ -509,8 +562,8 @@ body {
     }
 
     /* تصغير الأيقونة العملاقة لكي لا تكسر الشاشة */
-    #photo1 {
-        font-size: 180px;
+    .hero-mark {
+        width: 180px;
     }
 
     /* تعديل الأقسام الأخرى لتبدو بشكل عمودي مرتب */
@@ -1551,8 +1604,7 @@ body::after {
     }
 
     #triangle {
-        font-size: 35px;
-        /* تصغير لوجو المتجر */
+        width: 40px;
     }
 }
 
@@ -1819,9 +1871,15 @@ body::after {
 }
 
 #triangle-small {
-    color: #ff0000;
-    font-size: 30px;
-    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    filter: drop-shadow(0 0 6px rgba(255, 24, 45, 0.36));
+}
+
+.terminal-logo {
+    display: block;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    background: center / contain no-repeat url('../pics/red-triangle.svg');
 }
 
 .footer-logo span {
@@ -2363,8 +2421,7 @@ body::after {
     right: -15px;
     width: 80px;
     height: 80px;
-    background-image: url('../pics/icon.png');
-    /* تأكد أن مسار الصورة صحيح */
+    background-image: url('../pics/red-triangle.svg');
     background-size: contain;
     background-repeat: no-repeat;
     opacity: 0.1;

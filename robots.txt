@@ -1,0 +1,6 @@
+# Keep team portraits out of search results while allowing the site logo.
+User-agent: *
+Disallow: /pics/AZ.jpg
+Disallow: /pics/pro.png
+Disallow: /pics/M2_l.jpg
+Disallow: /pics/A_K1.jpg

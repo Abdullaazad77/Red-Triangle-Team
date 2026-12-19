@@ -149,7 +149,7 @@ function showSecretTerminal() {
     `;
 
     terminal.innerHTML = `
-        <i class='bx bxl-play-store' style='color: #ff0000; font-size: 80px; margin-bottom: 15px; display: block;'></i>
+        <span class="terminal-logo" aria-hidden="true"></span>
         <h2 class="glow-text" style='color: #ff0000; margin-bottom: 20px; font-size: 32px; letter-spacing: 1px;'>تهانينا! لقد اكتشفت السر</h2>
         
         <p style='font-size: 19px; color: #f5f5f5;'>بسبب كتابتك لتسلسل النص <span style="color:#ff0000; font-weight:800; font-size: 22px; text-transform: uppercase;">${SECRET_CONFIG.word}</span> حصلت على خصم <span style="color:#ff0000; font-weight:800; font-size: 22px;">${SECRET_CONFIG.discount}</span> على طلبك!</p>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -10 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">المثلث الأحمر</title>
+  <desc id="desc">مثلث أحمر تلمّح أطرافه إلى هاتف وقبضة ألعاب ومدار للويب. ترتفع قاعدته كذراعين تتوسّطهما شعلة ترمز إلى طاقة الشباب.</desc>
+  <defs>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="165" y1="332" x2="326" y2="54">
+      <stop stop-color="#610019"/>
+      <stop offset=".31" stop-color="#c90029"/>
+      <stop offset=".66" stop-color="#ff1531"/>
+      <stop offset="1" stop-color="#ff2720"/>
+    </linearGradient>
+    <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="150" y1="155" x2="234" y2="204">
+      <stop stop-color="#ffac72" stop-opacity=".55"/>
+      <stop offset=".09" stop-color="#ff7045" stop-opacity=".45"/>
+      <stop offset=".43" stop-color="#ff4326" stop-opacity="0"/>
+      <stop offset="1" stop-color="#830012" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="245" cy="37" r="122">
+      <stop stop-color="#ff542e"/>
+      <stop offset="1" stop-color="#ff4120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="106" y1="259" x2="278" y2="24">
+      <stop stop-color="#ff2749" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#ff9064" stop-opacity=".47"/>
+      <stop offset=".81" stop-color="#ffdb9b" stop-opacity=".71"/>
+      <stop offset="1" stop-color="#ff7a37" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="web-red" xlink:href="#red" gradientTransform="rotate(120 256 292)"/>
+    <linearGradient id="web-silk" xlink:href="#silk" gradientTransform="rotate(120 256 292)"/>
+    <radialGradient id="web-light" xlink:href="#light" gradientTransform="rotate(120 256 292)"/>
+    <linearGradient id="web-glint" xlink:href="#glint" gradientTransform="rotate(120 256 292)"/>
+    <linearGradient id="games-red" xlink:href="#red" gradientTransform="rotate(240 256 292)"/>
+    <linearGradient id="games-silk" xlink:href="#silk" gradientTransform="rotate(240 256 292)"/>
+    <radialGradient id="games-light" xlink:href="#light" gradientTransform="rotate(240 256 292)"/>
+    <linearGradient id="games-glint" xlink:href="#glint" gradientTransform="rotate(240 256 292)"/>
+    <linearGradient id="edge" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#ff5f47" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#ff8a5d" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#ffad5f" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="ember" gradientUnits="userSpaceOnUse" cx="244" cy="249" r="145">
+      <stop stop-color="#ffed91"/>
+      <stop offset=".28" stop-color="#ffab26"/>
+      <stop offset=".58" stop-color="#ff4624"/>
+      <stop offset=".8" stop-color="#ff1e17" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#ff2715" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="250" y1="213" x2="267" y2="308">
+      <stop stop-color="#ffdf65"/>
+      <stop offset=".35" stop-color="#ffb91f"/>
+      <stop offset=".69" stop-color="#ff841b"/>
+      <stop offset="1" stop-color="#ff301b"/>
+    </linearGradient>
+
+    <!-- Each fold and its cutouts share one silhouette. -->
+    <path id="apps-fold" fill-rule="evenodd" d="
+        M173 115 L216 40 Q233 10 261 26 L303 50 Q331 66 315 94 L290 137
+        C258 189 198 192 208 255 Q186 234 201 198 C158 257 109 341 191.05 357.5
+        C137.93 357.5 36.32 351.5 173 115Z
+        M178 151 L225 57 Q236 35 256 46 L286 63 Q305 74 293 94
+        L278 118 Q296 84 280 75 Q275 72 272 77 Q269 82 263 79 L245 68 Q240 65 242 60 C245 53 238 57 230 70Z"/>
+    <path id="games-fold" fill-rule="evenodd" d="
+        M175 432 C112 432 105 477 62 477 C7 477 14 390 46 335 L173 115
+        C58 339 131 347 191.05 357.5
+        C251 368 207 337 174 265 C220 321 276 307 312 246 C300 304 224 356 270 362
+        C294 365 333 346 345 315 C387 388 337 432 265 432Z
+        M78 354 Q78 350 82 350H90 Q94 350 94 354V364 Q94 369 99 369H109 Q113 369 113 373V381
+        Q113 385 109 385H99 Q94 385 94 390V400 Q94 404 90 404H82 Q78 404 78 400V390
+        Q78 385 73 385H63 Q59 385 59 381V373 Q59 369 63 369H73 Q78 369 78 364Z
+        M65 456 C92 415 148 443 159 367 C136 419 82 399 65 456Z"/>
+    <path id="web-fold" fill-rule="evenodd" d="
+        M303 50 C325 63 327 81 362 141 L477 340 C521 415 450 501 370 459 C334 440 298 432 248 432
+        L316 389 Q367 380 345 315
+        C311 279 337 235 306 209 Q301 240 276 251 C293 213 253 193 276 141 L267 139 L307 86Z
+        M339 272 C364 332 444 285 464 365 C477 417 435 455 387 445 C457 440 468 351 404 335 C365 325 349 322 339 272Z
+        M365 399 C359 373 376 347 396 344 Q381 362 385 392Z
+        M399 386 Q395 362 409 346 Q424 349 434 364 Q417 379 399 386Z
+        M404 400 Q423 392 439 377 Q446 407 419 425 Q410 415 404 400Z
+        M371 412 L390 405 Q395 419 408 431 Q385 432 371 412Z"/>
+  </defs>
+
+  <g id="web">
+    <use xlink:href="#web-fold" fill="url(#web-red)"/>
+    <use xlink:href="#web-fold" fill="url(#web-silk)"/>
+    <use xlink:href="#web-fold" fill="url(#web-light)"/>
+    <path fill="url(#web-glint)" d="M322 84 C360 161 457 307 476 347 C512 422 440 482 381 460 C421 473 509 427 461 336 C420 260 367 163 322 84Z"/>
+  </g>
+  <g id="games">
+    <use xlink:href="#games-fold" fill="url(#games-red)"/>
+    <use xlink:href="#games-fold" fill="url(#games-silk)"/>
+    <use xlink:href="#games-fold" fill="url(#games-light)"/>
+    <use xlink:href="#games-fold" fill="url(#ember)"/>
+    <path fill="url(#games-glint)" d="M26 399 C19 445 39 479 75 472 C41 465 39 425 47 387 C54 350 75 327 101 326 C68 321 33 351 26 399Z"/>
+  </g>
+  <g id="apps">
+    <use xlink:href="#apps-fold" fill="url(#red)"/>
+    <use xlink:href="#apps-fold" fill="url(#silk)"/>
+    <use xlink:href="#apps-fold" fill="url(#light)"/>
+    <path fill="url(#glint)" d="M106 253 C118 210 149 166 219 40 Q233 15 260 29 L297 50 Q239 18 216 64 C151 178 158 225 106 253Z"/>
+  </g>
+
+  <!-- The central flame also forms the head between the two raised arms. -->
+  <path fill="url(#flame)" d="M261 209 C235 246 285 252 258 279 C226 304 197 254 261 209Z"/>
+  <path fill="#fff8b4" opacity=".6" d="M261 209 C235 246 285 252 258 279 C272 258 226 246 261 209Z"/>
+  <path fill="url(#edge)" d="M334 250 C350 324 430 266 461 350 C435 286 345 330 334 250Z"/>
+  <path fill="url(#edge)" d="M78 465 C101 429 152 439 169 376 C152 448 104 430 78 465Z"/>
+</svg>

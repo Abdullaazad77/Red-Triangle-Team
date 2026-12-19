@@ -31,10 +31,31 @@
     <meta property="og:title" content="فريق المثلث الأحمر | Red Triangle Team">
     <meta property="og:description" content="نبتكر أنظمة برمجية وهندسية تسبق التوقعات. تصفح أعمالنا واطلب مشروعك الآن!">
 
-    <meta property="og:image" content="https://yourdomain.com/pics/icon.png">
-    <meta property="og:url" content="https://yourdomain.com">
+    <link rel="canonical" href="https://red-triangle-team.vercel.app/">
+    <meta property="og:url" content="https://red-triangle-team.vercel.app/">
+    <meta property="og:image" content="https://red-triangle-team.vercel.app/pics/red-triangle.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:image:alt" content="شعار فريق المثلث الأحمر">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": "https://red-triangle-team.vercel.app/",
+        "primaryImageOfPage": "https://red-triangle-team.vercel.app/pics/red-triangle.png",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "Red Triangle Team",
+            "alternateName": "فريق المثلث الأحمر",
+            "url": "https://red-triangle-team.vercel.app/",
+            "logo": "https://red-triangle-team.vercel.app/pics/red-triangle.png"
+        }
+    }
+    </script>
     <meta name="google-site-verification" content="H9b7tDr-gfukQdNcpCrvuDamnMlU8KrKaav-Gg6K15Y" />
-    <link rel="icon" type="image/png" href="pics/icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="pics/red-triangle-icon.png">
+    <link rel="preload" href="js/hero-intro.js" as="script">
     <link rel="stylesheet" href="css/style.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
@@ -42,7 +63,7 @@
 <body>
     <canvas id="particles-canvas"></canvas>
     <header class="header">
-        <a class="logo" href="#"> <i id="triangle" class='bx bxl-play-store'></i></a>
+        <a class="logo" href="#home" aria-label="المثلث الأحمر — الرئيسية"><img id="triangle" src="pics/red-triangle.svg" width="48" height="48" alt=""></a>
         <nav class="navbar">
             <a href="#home">الرئيسية</a>
             <a href="#about">من نحن</a>
@@ -85,7 +106,11 @@
         </div>
 
         <div class="home-image">
-            <i id="photo1" class='bx bxl-play-store'></i>
+            <div class="hero-mark">
+                <img id="photo1" src="pics/red-triangle.png" srcset="pics/red-triangle.svg" width="1200" height="1200"
+                    alt="شعار فريق المثلث الأحمر" title="في قلب المثلث شاب يرفع ذراعيه، ورأسه شعلة. طاقة واحدة تجمع التطبيقات والمواقع والألعاب.">
+            </div>
+            <script src="js/hero-intro.js"></script>
         </div>
     </section>
 
@@ -375,7 +400,7 @@
     <div class="footer-container">
         <div class="footer-col">
             <div class="footer-logo">
-                <i id="triangle-small" class='bx bxl-play-store'></i>
+                <img id="triangle-small" src="pics/red-triangle.svg" width="32" height="32" alt="">
                 <span>المثلث الأحمر</span>
             </div>
             <p class="footer-about">
@@ -399,7 +424,7 @@
             <ul class="footer-list">
                 <li><a href="pages/projects.html">أرشيف العمليات (Portfolio)</a></li>
                 <li><a href="pages/legal.html">الشروط والأحكام وسياسة الخصوصية</a></li>
-                <li><a href="pages/post-office-game-privacy.html">مسودة سياسة خصوصية لعبة خلف شباك البريد</a></li>
+                <li><a href="pages/post-office-game-privacy.html">سياسة خصوصية لعبة خلف شباك البريد</a></li>
                 <li><a href="#contact">طلب استشارة مجانية</a></li>
                 <li><a href="pages/blog.html">المدونة والمقالات</a></li>
             </ul>
