@@ -51,6 +51,15 @@ const SECRET_CONFIG = {
     endDate: "2024-12-31"     // تاريخ الانتهاء
 };
 
+function todayInBaghdad() {
+    return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Baghdad' }).format(new Date());
+}
+
+function hasActivePromotion() {
+    const today = todayInBaghdad();
+    return SECRET_CONFIG.startDate <= today && today <= SECRET_CONFIG.endDate;
+}
+
 let inputBuffer = "";
 
 // دالة إظهار رسالة "قريباً" للأزرار العادية
@@ -61,6 +70,10 @@ function comingSoon(e) {
 
 // مراقبة ضغطات المفاتيح في الصفحة
 document.addEventListener('keydown', (e) => {
+    if (e.target.isContentEditable || e.target.closest?.('input, select, textarea')) {
+        inputBuffer = '';
+        return;
+    }
     inputBuffer += e.key.toLowerCase();
 
     if (inputBuffer.length > SECRET_CONFIG.word.length) {
@@ -68,7 +81,7 @@ document.addEventListener('keydown', (e) => {
     }
 
     if (inputBuffer === SECRET_CONFIG.word) {
-        showSecretTerminal();
+        if (hasActivePromotion()) showSecretTerminal();
         inputBuffer = ""; // تصفير الذاكرة بعد النجاح
     }
 });
@@ -165,13 +178,14 @@ function showSecretTerminal() {
             * هذا الكود صالح للاستخدام من <br> <span style="color:#d4af37">${SECRET_CONFIG.startDate}</span> إلى <span style="color:#d4af37">${SECRET_CONFIG.endDate}</span>.
         </p>
         
-        <button onclick="document.getElementById('secret-overlay').remove(); document.getElementById('secret-modal').remove();" style="margin-top: 25px; padding: 12px 40px; background: #ff0000; color: #fff; border: none; border-radius: 30px; font-weight: 800; cursor: pointer; font-size: 18px; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(255,0,0,0.4);">
+        <button type="button" style="margin-top: 25px; padding: 12px 40px; background: #ff0000; color: #fff; border: none; border-radius: 30px; font-weight: 800; cursor: pointer; font-size: 18px; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(255,0,0,0.4);">
             استلام الجائزة وإغلاق
         </button>
     `;
 
     // إضافة تأثير hover لزر الإغلاق
     const btn = terminal.querySelector('button');
+    btn.addEventListener('click', () => { overlay.remove(); terminal.remove(); });
     btn.onmouseover = () => { btn.style.transform = 'scale(1.05)'; btn.style.boxShadow = '0 8px 25px rgba(255,0,0,0.6)'; };
     btn.onmouseout = () => { btn.style.transform = 'scale(1)'; btn.style.boxShadow = '0 5px 15px rgba(255,0,0,0.4)'; };
 
@@ -194,6 +208,10 @@ const secret4 = "e,r,r,o,r"; // كود الانهيار الجديد
 
 // مراقبة لوحة المفاتيح
 document.addEventListener('keydown', function (e) {
+    if (e.target.isContentEditable || e.target.closest?.('input, select, textarea')) {
+        keyBuffer = [];
+        return;
+    }
     const key = e.key.toLowerCase();
     keyBuffer.push(key);
 

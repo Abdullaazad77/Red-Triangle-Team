@@ -70,8 +70,10 @@ function animate() {
     requestAnimationFrame(animate);
 }
 
-init();
-animate();
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    init();
+    animate();
+}
 
 window.addEventListener('resize', () => {
     canvas.width = window.innerWidth;

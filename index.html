@@ -2,23 +2,8 @@
 <html lang="ar" dir="rtl">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4YWSR5JXH2"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-4YWSR5JXH2');
-    </script>
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "wu3vs44x23");
-    </script>
     <meta charset="UTF-8">
+    <script src="js/analytics.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Red Triangle Team | فريق المثلث الأحمر للحلول البرمجية</title>
 
@@ -57,7 +42,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="pics/red-triangle-icon.png">
     <link rel="preload" href="js/hero-intro.js" as="script">
     <link rel="stylesheet" href="css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
 </head>
 
 <body>
@@ -85,9 +70,9 @@
 
             <div class="home-sci">
                 <a href="#"><i class="bx bxl-facebook"></i></a>
-                <a href="https://www.instagram.com/2azd0/" target="_blank"><i class="bx bxl-instagram-alt"></i></a>
-                <a href="https://t.me/ll0_n" target="_blank"><i class="bx bxl-telegram"></i></a>
-                <a href="https://wa.me/9647750828279" target="_blank"><i class="bx bxl-whatsapp"></i></a>
+                <a href="https://www.instagram.com/2azd0/" target="_blank" rel="noopener noreferrer"><i class="bx bxl-instagram-alt"></i></a>
+                <a href="https://t.me/ll0_n" target="_blank" rel="noopener noreferrer"><i class="bx bxl-telegram"></i></a>
+                <a href="https://wa.me/9647750828279" target="_blank" rel="noopener noreferrer"><i class="bx bxl-whatsapp"></i></a>
             </div>
 
             <div class="btn-group">
@@ -256,7 +241,7 @@
         <div class="slider-container" style="position: relative; display: flex; align-items: center;">
             <button id="slideRight" class="slider-arrow right-arrow"><i class='bx bx-chevron-right'></i></button>
 
-            <div id="reviewsWrapper" class="reviews-wrapper">
+            <div id="reviewsWrapper" data-clarity-mask="true" class="reviews-wrapper">
 
                 <div class="review-card skeleton-card" style="border-top-color: #333;">
                     <div class="skeleton" style="width: 45px; height: 45px; border-radius: 50%; margin-bottom: 15px;">
@@ -286,6 +271,25 @@
         </div>
     </section>
 
+    <template id="reviewCard">
+        <div class="review-card">
+            <i class="bx bxs-quote-right" style="font-size:35px; color:rgba(212,175,55,0.15); margin-bottom:10px"></i>
+            <div class="stars" style="color:#d4af37; margin-bottom:10px; font-size:18px"></div>
+            <p style="color:#ccc; line-height:1.6; margin-bottom:20px; font-size:14px; flex-grow:1; overflow-wrap:anywhere"></p>
+            <div class="client-info" style="display:flex; align-items:center; gap:15px; margin-bottom:15px">
+                <div class="initials" style="width:45px; height:45px; border-radius:50%; background:#111; display:flex; justify-content:center; align-items:center; font-weight:bold; color:#d4af37; border:1px solid #d4af37"></div>
+                <div style="min-width:0; overflow-wrap:anywhere">
+                    <h4 style="color:#fff; font-size:15px; margin-bottom:3px"></h4>
+                    <span style="color:#888; font-size:11px"></span>
+                </div>
+            </div>
+            <div class="voting-section">
+                <button type="button" class="vote-btn like" aria-label="أعجبني"><i class="bx bx-upvote"></i> <span class="count"></span></button>
+                <button type="button" class="vote-btn dislike" aria-label="لم يعجبني"><i class="bx bx-downvote"></i> <span class="count"></span></button>
+            </div>
+        </div>
+    </template>
+
     <div id="reviewModal" class="cv-modal">
         <div class="cv-content dossier-layout"
             style="flex-direction: column; max-width: 500px; padding: 30px; gap: 15px;">
@@ -293,14 +297,14 @@
             <h2 style="color: #d4af37; margin-bottom: 10px; border-bottom: 1px dashed #333; padding-bottom: 10px;">إضافة
                 تقييم جديد</h2>
 
-            <form id="addReviewForm">
+            <form id="addReviewForm" data-clarity-mask="true">
                 <div class="form-group">
-                    <input type="text" id="revName" required placeholder="الاسم الكريم (أو الحروف الأولى)">
+                    <input type="text" id="revName" maxlength="150" required placeholder="الاسم الكريم (أو الحروف الأولى)">
                 </div>
                 <div class="form-group">
-                    <input type="text" id="revRole" required placeholder="صفتك (مثال: طالب، صاحب شركة)">
+                    <input type="text" id="revRole" maxlength="150" required placeholder="صفتك (مثال: طالب، صاحب شركة)">
                 </div>
-                <div><input type="text" name="bot_catcher" id="bot_catcher" style="display:none;"></div>
+                <div><input type="text" name="bot_catcher" id="bot_catcher" autocomplete="off" tabindex="-1" style="display:none;"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label style="color:#d4af37; display: block; margin-bottom: 8px;">التقييم من 5:</label>
                     <select id="revStars" required
@@ -313,9 +317,10 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <textarea id="revText" required placeholder="رأيك في خدماتنا أو الفائدة التي حصلت عليها..."
+                    <textarea id="revText" maxlength="2500" required placeholder="رأيك في خدماتنا أو الفائدة التي حصلت عليها..."
                         rows="4"></textarea>
                 </div>
+                <p id="reviewStatus" role="status" style="color:#d4af37"></p>
                 <button type="submit" class="submit-btn" id="submitRevBtn" style="width: 100%;">إرسال التقييم
                     للمراجعة</button>
             </form>
@@ -330,12 +335,12 @@
             <p>📞 07750828279</p>
             <div class="contact-icons">
                 <a href="#"><i class="bx bxl-facebook"></i></a>
-                <a href="https://www.instagram.com/2azd0/" target="_blank"><i class="bx bxl-instagram"></i></a>
-                <a href="https://t.me/ll0_n" target="_blank"><i class="bx bxl-telegram"></i></a>
+                <a href="https://www.instagram.com/2azd0/" target="_blank" rel="noopener noreferrer"><i class="bx bxl-instagram"></i></a>
+                <a href="https://t.me/ll0_n" target="_blank" rel="noopener noreferrer"><i class="bx bxl-telegram"></i></a>
             </div>
         </div>
 
-        <form class="contact-form">
+        <form class="contact-form" data-clarity-mask="true">
             <input type="text" placeholder="الاسم الكامل" required>
             <input type="email" placeholder="البريد الإلكتروني" required>
             <textarea placeholder="رسالتك هنا..." rows="5" required></textarea>
@@ -347,14 +352,14 @@
     <div class="last-text">
     </div>
     <a href="https://wa.me/9647750828279?text=مرحباً فريق Red Triangle، لدي استفسار بخصوص خدماتكم."
-        class="floating-whatsapp" target="_blank">
+        class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
         <i class='bx bxl-whatsapp'></i>
     </a>
-    <script src="js/anti-inspect.js"></script>
     <script src="js/main.js"></script>
     <script src="js/neural_network.js"></script>
     <script src="js/cyber-text.js"></script>
     <script src="js/team.js"></script>
+    <script src="js/requests.js"></script>
     <script src="js/reviews.js"></script>
 
 

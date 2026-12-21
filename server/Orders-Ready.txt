@@ -1,0 +1,332 @@
+// خادم طلبات البحوث فقط. نسخة Orders-Ready.txt تشمل RequestGuard بالكامل، لا تضفه مرتين.
+// للتجهيز الأول، اترك ثوابت SHEET_NAME وEMAIL_TO وDRIVE_FOLDER_ID القديمة أعلى هذا الملف.
+// شغّل setupOrders من المحرر ثم احذف الثوابت الثلاثة بعد نجاح التجهيز.
+
+function doGet() {
+    return ContentService.createTextOutput('الخادم يعمل بنجاح! (Red Triangle Server is Online).')
+        .setMimeType(ContentService.MimeType.TEXT);
+}
+
+// Both editor actions resolve the same destinations. Never accept IDs from a request.
+function orderSettings_(existing) {
+    const active = existing.SPREADSHEET_ID ? null : SpreadsheetApp.getActiveSpreadsheet();
+    return {
+        SPREADSHEET_ID: existing.SPREADSHEET_ID || (active && active.getId()),
+        SHEET_NAME: typeof SHEET_NAME === 'string' ? SHEET_NAME : existing.SHEET_NAME || 'Sheet1',
+        EMAIL_TO: typeof EMAIL_TO === 'string' ? EMAIL_TO : existing.EMAIL_TO,
+        DRIVE_FOLDER_ID: typeof DRIVE_FOLDER_ID === 'string' ? DRIVE_FOLDER_ID : existing.DRIVE_FOLDER_ID
+    };
+}
+
+function setupOrders() {
+    const props = PropertiesService.getScriptProperties();
+    const settings = orderSettings_(props.getProperties());
+    const target = orderTarget_(settings);
+    orderFolder_(settings.DRIVE_FOLDER_ID);
+    if (target.sheet.getMaxColumns() < 12) throw new Error('يلزم وجود الأعمدة A إلى L في الورقة.');
+    props.setProperties(settings, false);
+    console.info('تم التحقق من إعدادات الطلبات وحفظها. لم يتم إنشاء طلب أو إرسال بريد.');
+}
+
+function orderAccess_(item) {
+    if (item.isTrashed()) return 'TRASHED';
+    const access = item.getSharingAccess();
+    // Compare the enum value, not the identity of a service wrapper.
+    const value = String(access);
+    const known = ['PRIVATE', 'ANYONE', 'ANYONE_WITH_LINK', 'DOMAIN', 'DOMAIN_WITH_LINK'];
+    return known.includes(value) ? value : 'UNKNOWN';
+}
+
+// Read-only editor diagnostic. Do not expose names, full IDs, email or customer data.
+function checkOrders() {
+    const existing = PropertiesService.getScriptProperties().getProperties();
+    const settings = orderSettings_(existing);
+    function inspect(label, id, source, open) {
+        if (!id) {
+            console.info(label + ' MISSING_ID');
+            return;
+        }
+        const suffix = /^[a-zA-Z0-9_-]{10,}$/.test(id) ? ' ...' + id.slice(-5) : '';
+        let state;
+        try { state = orderAccess_(open(id)); }
+        catch { state = 'ACCESS_ERROR'; }
+        console.info(label + ' ' + state + ' [' + source + ']' + suffix);
+    }
+    inspect('SHEET', settings.SPREADSHEET_ID, existing.SPREADSHEET_ID ? 'property' : 'bound',
+        id => DriveApp.getFileById(id));
+    inspect('FOLDER', settings.DRIVE_FOLDER_ID, typeof DRIVE_FOLDER_ID === 'string' ? 'constant' : 'property',
+        id => DriveApp.getFolderById(id));
+    if (existing.DRIVE_FOLDER_ID && settings.DRIVE_FOLDER_ID !== existing.DRIVE_FOLDER_ID) {
+        console.warn('FOLDER_ID_MISMATCH — ثابت DRIVE_FOLDER_ID يختلف عن الخاصية المحفوظة. يستخدم التجهيز الثابت.');
+    }
+}
+
+function requirePrivate_(item, label) {
+    const access = orderAccess_(item);
+    if (access === 'TRASHED') {
+        throw new Error(label + ' في المهملات. استعده أو حدّد وجهة أخرى ثم أعد تشغيل setupOrders.');
+    }
+    if (access === 'UNKNOWN') throw new Error(label + ' — تعذّر تحديد نوع المشاركة. شغّل checkOrders للتحقق.');
+    if (access !== 'PRIVATE') {
+        const level = access.startsWith('DOMAIN') ? 'المشاركة تشمل نطاق المؤسسة.' : 'الوصول العام غير حصري.';
+        throw new Error(label + ' — ' + access + ' — ' + level + ' راجع المعرّف والمجلد الأب ثم اختر «حصري» في «الوصول العام».');
+    }
+}
+
+function orderFolder_(id) {
+    let folder;
+    try { folder = DriveApp.getFolderById(id); }
+    catch { throw new Error('تعذّر فتح مجلد المرفقات. راجع DRIVE_FOLDER_ID وصلاحية حساب التنفيذ.'); }
+    requirePrivate_(folder, 'مجلد المرفقات (DRIVE_FOLDER_ID)');
+    return folder;
+}
+
+function orderTarget_(settings) {
+    if (!settings.SPREADSHEET_ID) throw new Error('عيّن SPREADSHEET_ID في خصائص النص البرمجي أو شغّل التجهيز من مشروع مرتبط بجدول الطلبات.');
+    if (!settings.DRIVE_FOLDER_ID || !settings.SHEET_NAME ||
+        !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(settings.EMAIL_TO || '')) {
+        throw new Error('تحقّق من اسم الورقة ومجلد المرفقات وبريد التنبيهات في إعدادات المشروع.');
+    }
+    let spreadsheetFile;
+    try { spreadsheetFile = DriveApp.getFileById(settings.SPREADSHEET_ID); }
+    catch { throw new Error('تعذّر فتح جدول الطلبات. راجع SPREADSHEET_ID وصلاحية حساب التنفيذ.'); }
+    requirePrivate_(spreadsheetFile, 'جدول الطلبات (SPREADSHEET_ID)');
+    const sheet = SpreadsheetApp.openById(settings.SPREADSHEET_ID).getSheetByName(settings.SHEET_NAME);
+    if (!sheet) throw new Error('لم يتم العثور على ورقة الطلبات. راجع SHEET_NAME.');
+    return {sheet, email:settings.EMAIL_TO, folderId:settings.DRIVE_FOLDER_ID};
+}
+
+// Short-lived best-effort idempotency for lost responses. No raw form contents in cache.
+function orderKey_(data) {
+    const sha = Utilities.DigestAlgorithm.SHA_256;
+    const attachment = data.fileBytes ?
+        Utilities.base64EncodeWebSafe(Utilities.computeDigest(sha, data.fileBytes)) : '';
+    const summary = JSON.stringify([data.clientName, data.phone, data.university, data.researchTitle,
+        data.serviceType, data.isPractical, data.deadline, data.expectedPrice, data.notes, attachment]);
+    return 'saved:' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(sha, summary, Utilities.Charset.UTF_8));
+}
+
+function saveOrder_(target, data, key) {
+    // RequestGuard releases its separate rate-limit lock before this function is called.
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return {reason:'busy'};
+    let file;
+    let writeStarted = false;
+    try {
+        const cache = CacheService.getScriptCache();
+        if (cache.get(key)) return {duplicate:true};
+        let fileUrl = 'لا يوجد ملف مرفق';
+        if (data.fileBytes) {
+            const folder = orderFolder_(target.folderId);
+            file = folder.createFile(Utilities.newBlob(data.fileBytes, data.fileType, data.fileName));
+            requirePrivate_(file, 'الملف المرفق');
+            fileUrl = file.getUrl();
+            if (!fileUrl) throw new Error('Missing file URL');
+        }
+        const timestamp = Utilities.formatDate(new Date(), 'Asia/Baghdad', 'yyyy-MM-dd HH:mm:ss');
+        // The phone column is plain text to retain initial zeros and international prefixes.
+        const row = [timestamp, data.clientName, "'" + data.phone, data.university, data.department,
+            data.researchTitle, data.serviceType, data.chapters, data.deadline, data.expectedPrice,
+            data.notes, fileUrl];
+        writeStarted = true;
+        target.sheet.appendRow(row);
+        SpreadsheetApp.flush();
+        try {
+            cache.put(key, '1', 600);
+        } catch {
+            console.warn('ORDER_CACHE_UNAVAILABLE');
+        }
+        return {fileUrl};
+    } catch {
+        // After a write starts the result can be ambiguous. Do not trash a possibly linked file.
+        if (file && !writeStarted) {
+            try { file.setTrashed(true); } catch { console.warn('ORDER_ATTACHMENT_CLEANUP_REQUIRED'); }
+        }
+        if (writeStarted) console.warn('ORDER_WRITE_UNCONFIRMED_CHECK_SHEET_AND_FOLDER');
+        return {reason:writeStarted ? 'unknown' : 'attachment'};
+    } finally {
+        lock.releaseLock();
+    }
+}
+
+function doPost(e) {
+    try {
+        const data = RequestGuard.read(e, 'orders');
+        const target = orderTarget_(PropertiesService.getScriptProperties().getProperties());
+        const saved = saveOrder_(target, data, orderKey_(data));
+        if (saved.reason) return RequestGuard.reply(false, saved.reason);
+        if (!saved.duplicate) {
+            try {
+                const subject = '🚀 طلب جديد من: ' + data.clientName;
+                const body = [
+                    'تفاصيل الطلب الجديد', '',
+                    'الاسم: ' + data.clientName,
+                    'نوع الخدمة: ' + data.serviceType,
+                    'الجانب العملي: ' + data.isPractical,
+                    'السعر التقديري: ' + data.expectedPrice,
+                    'رابط الملف: ' + saved.fileUrl, '',
+                    'يرجى مراجعة جدول البيانات للتفاصيل الكاملة.'
+                ].join('\n');
+                MailApp.sendEmail(target.email, subject, body);
+            } catch {
+                // The order is committed. A notification failure must not prompt resubmission.
+                console.warn('ORDER_SAVED_MAIL_FAILED');
+            }
+        }
+        return RequestGuard.reply(true);
+    } catch (error) {
+        if (!error.reason) console.warn('ORDER_PROCESSING_FAILED');
+        return RequestGuard.reply(false, error.reason);
+    }
+}
+
+// Google Apps Script V8. Shared input validation; the order endpoint is in Code.gs.
+const RequestGuard = (() => {
+    const maxFile = 10 * 1024 * 1024;
+    const prices = new Map([
+        ['كتابة بحث كامل (40 ألف)', 40000],
+        ['إعادة صياغة كاملة لتجنب الاستلال (35 ألف)', 35000],
+        ['كتابة أجزاء أو فصول معينة (25 ألف)', 25000],
+        ['تعديل وترتيب وتنسيق فقط (5 آلاف)', 5000]
+    ]);
+    const invalid = (code = 'invalid') => {
+        const error = new Error('Invalid request');
+        error.reason = code;
+        throw error;
+    };
+    function text(value, max, optional = false) {
+        if (typeof value !== 'string' || value.length > max || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value)) invalid();
+        const result = value.trim();
+        if (!optional && !result) invalid();
+        return result.startsWith('=') ? "'" + result : result;
+    }
+
+    // Best effort only. The cache may evict keys early. No raw customer data in keys.
+    function reserve(scope, identifier, limit, seconds) {
+        const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, identifier, Utilities.Charset.UTF_8);
+        const key = scope + ':' + Utilities.base64EncodeWebSafe(digest);
+        const lock = LockService.getScriptLock();
+        lock.waitLock(5000);
+        try {
+            const cache = CacheService.getScriptCache();
+            const now = Date.now();
+            const previous = JSON.parse(cache.get(key) || '[]').filter(t => t > now - seconds * 1000);
+            if (previous.length >= limit) invalid('limited');
+            cache.put(key, JSON.stringify([...previous, now]), seconds);
+        } finally {
+            lock.releaseLock();
+        }
+    }
+
+    function attachment(d) {
+        if (d.fileContent === '' && !d.fileName && !d.fileType) return {fileContent:'',fileName:'',fileType:''};
+        const content = d.fileContent;
+        const extension = /\.([a-z0-9]+)$/i.exec(text(d.fileName, 255));
+        if (!extension || typeof content !== 'string' || !content.length ||
+            content.length > 4 * Math.ceil(maxFile / 3) || content.length % 4 ||
+            /[^a-zA-Z0-9+/=]/.test(content) || content.slice(0,-2).includes('=')) invalid();
+        const ext = extension[1].toLowerCase();
+        const bytes = Utilities.base64Decode(content);
+        if (!bytes.length || bytes.length > maxFile) invalid();
+        const head = String.fromCharCode(...bytes.slice(0,64).map(b => b & 255));
+        const formats = [
+            [['pdf'], 'application/pdf', /^%PDF-/],
+            [['zip'], 'application/zip', /^PK(?:\x03\x04|\x05\x06)/],
+            [['docx'], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', /^PK\x03\x04/],
+            [['jpg','jpeg'], 'image/jpeg', /^\xff\xd8\xff/],
+            [['png'], 'image/png', /^\x89PNG\r\n\x1a\n/],
+            [['gif'], 'image/gif', /^GIF8[79]a/],
+            [['webp'], 'image/webp', /^RIFF[\s\S]{4}WEBP/],
+            [['bmp'], 'image/bmp', /^BM/],
+            [['tif','tiff'], 'image/tiff', /^(II\x2a\x00|MM\x00\x2a)/],
+            [['heif','heic'], 'image/' + ext, /^[\s\S]{4}ftyp(heic|heix|hevc|hevx|mif1|msf1)/],
+            [['avif'], 'image/avif', /^[\s\S]{4}ftyp(avi[fs]|mif1)/]
+        ];
+        const format = formats.find(([extensions,,pattern]) => extensions.includes(ext) && pattern.test(head));
+        if (!format) invalid();
+        if (ext === 'docx') {
+            const directory = Utilities.newBlob(bytes.slice(-1048576)).getDataAsString('ISO-8859-1');
+            if (!directory.includes('word/document.xml') || directory.includes('vbaProject.bin')) invalid();
+        }
+        return {fileContent:content, fileName:Utilities.getUuid() + '.' + ext, fileType:format[1], fileBytes:bytes};
+    }
+
+    function order(d) {
+        const clientName = text(d.clientName,150);
+        const university = text(d.university,250);
+        const phone = text(d.phone,25);
+        if (/[\r\n\u2028\u2029]/.test(clientName + phone)) invalid();
+        const digits = phone.replace(/[\s().-]/g,'').replace(/[٠-٩۰-۹]/g, c => String(c.charCodeAt(0) & 15));
+        const service = prices.get(d.serviceType);
+        const deadline = text(d.deadline,10);
+        const date = Date.parse(deadline + 'T00:00:00Z');
+        const today = Utilities.formatDate(new Date(),'Asia/Baghdad','yyyy-MM-dd');
+        if (!/^\+?[0-9]{7,15}$/.test(digits) || !service || !['نعم','لا'].includes(d.isPractical) ||
+            !Number.isFinite(date) || new Date(date).toISOString().slice(0,10) !== deadline || deadline < today) invalid();
+        let amount = 20000 + service + (d.isPractical === 'نعم' ? 40000 : 0);
+        const days = (date - Date.parse(today + 'T00:00:00Z')) / 86400000;
+        if (days > 0 && days <= 2) amount *= 1.5;
+        else if (days > 2 && days <= 5) amount *= 1.2;
+
+        // A public promotion only. The server owns the code, dates and percentage.
+        let notes = text(d.notes,5200,true);
+        const promo = /\[ملاحظة النظام: العميل استخدم كود الخصم: ([A-Za-z0-9_-]{1,64})\]$/.exec(notes);
+        if (promo) {
+            const config = PropertiesService.getScriptProperties();
+            const percent = Number(config.getProperty('PUBLIC_PROMO_PERCENT'));
+            const start = config.getProperty('PUBLIC_PROMO_FROM');
+            const end = config.getProperty('PUBLIC_PROMO_UNTIL');
+            const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+                Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+            if (promo[1] !== config.getProperty('PUBLIC_PROMO_CODE') || !(percent > 0 && percent <= 100) ||
+                !validDate(start) || !validDate(end) || !(start <= today && today <= end)) invalid('coupon');
+            amount -= amount * (percent / 100);
+            notes = notes.slice(0,promo.index).trim() + '\n[خصم معتمد ' + percent + '%]';
+        }
+        const researchTitle = text(d.researchTitle,500);
+        const number = digits.replace(/^\+/, '').replace(/^00964(?=7\d{9}$)/,'964').replace(/^0(?=7\d{9}$)/,'964');
+        reserve('orders',number,3,600);
+        return {
+            clientName, phone, university, department:university, researchTitle, serviceType:d.serviceType, chapters:4,
+            isPractical:d.isPractical, deadline, expectedPrice:Math.floor(amount).toLocaleString('en-US') + ' د.ع',
+            notes, ...attachment(d)
+        };
+    }
+
+    function review(d) {
+        if (d.action === 'vote') {
+            const id = Number.isSafeInteger(d.id) && d.id > 0 ? String(d.id) : text(d.id,128);
+            if (!/^[a-zA-Z0-9_-]{1,128}$/.test(id) || !['like','dislike'].includes(d.voteType)) invalid();
+            // No voter identity in the current contract. Limit bursts per review, not one vote globally.
+            reserve('vote',id,60,60);
+            return {action:'vote',id,voteType:d.voteType};
+        }
+        const stars = Number.isInteger(d.stars) ? String(d.stars) : d.stars;
+        if (d.action !== 'add_review' || typeof stars !== 'string' || !/^[1-5]$/.test(stars)) invalid();
+        const safe = (value, limit) => text(value, typeof value === 'string' && value.startsWith("'=") ? limit + 1 : limit);
+        const data = {action:'add_review', name:safe(d.name,150), role:safe(d.role,150), text:safe(d.text,2500), stars};
+        if (/[\r\n\u2028\u2029]/.test(data.name + data.role)) invalid();
+        reserve('review',data.name + '\n' + data.text,1,600);
+        return data;
+    }
+
+    function read(event, endpoint) {
+        const body = event && event.postData && event.postData.contents;
+        const maximum = endpoint === 'orders' ? 4 * Math.ceil(maxFile / 3) + 65536 : 24000;
+        if (typeof body !== 'string' || body.length > maximum) invalid();
+        let d;
+        try { d = JSON.parse(body); } catch { invalid(); }
+        if (!d || typeof d !== 'object' || Array.isArray(d) || d.bot_catcher || d.orderWebsite) invalid();
+        if (endpoint === 'orders') return order(d);
+        if (endpoint === 'reviews') return review(d);
+        invalid();
+    }
+
+    function reply(success, reason) {
+        const body = success === true ? {status:'success', success:true} : {status:'error', success:false};
+        if (!body.success && ['invalid','limited','coupon','unavailable','attachment','busy'].includes(reason)) body.reason = reason;
+        return ContentService.createTextOutput(JSON.stringify(body))
+            .setMimeType(ContentService.MimeType.JSON);
+    }
+    return {read, reply};
+})();

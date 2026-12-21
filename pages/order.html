@@ -2,28 +2,14 @@
 <html lang="ar" dir="rtl">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4YWSR5JXH2"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-4YWSR5JXH2');
-    </script>
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "wu3vs44x23");
-    </script>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>طلب بحث تخرج - Red Triangle</title>
     <link rel="icon" type="image/png" sizes="192x192" href="../pics/red-triangle-icon.png">
     <link rel="stylesheet" href="../css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
 </head>
 
 <body>
@@ -58,32 +44,33 @@
             </div>
             <div class="coupon-container"
                 style="display: flex; gap: 10px; justify-content: center; align-items: center;">
-                <input type="text" id="couponInput" placeholder="أدخل كود الخصم (إن وجد)"
+                <input type="text" id="couponInput" maxlength="64" placeholder="أدخل كود الخصم (إن وجد)"
                     style="flex: 1; max-width: 250px; text-align: center; border: 1px solid #444; background: #121212; padding: 12px; color: #fff; border-radius: 8px;">
                 <button type="button" class="btn-box" style="padding: 12px 25px; margin: 0; font-size: 14px;"
-                    onclick="applyDiscount()">تفعيل</button>
+                    id="applyCoupon">تفعيل</button>
             </div>
             <p id="couponMessage"
                 style="font-size: 14px; text-align: center; margin-top: 12px; display: none; font-weight: bold;"></p>
         </div>
 
         <form id="orderForm">
+            <input hidden type="text" id="orderWebsite" autocomplete="off" tabindex="-1">
             <div class="form-step active-step" id="step1">
                 <h3 style="color:#d4af37; margin-bottom: 20px;">الخطوة 1: المعلومات الأساسية</h3>
                 <div class="form-group">
                     <label for="clientName">الاسم الكامل</label>
-                    <input type="text" id="clientName" required placeholder="يرجى إدخال اسمك الثلاثي">
+                    <input type="text" id="clientName" maxlength="150" required placeholder="يرجى إدخال اسمك الثلاثي">
                 </div>
                 <div class="form-group">
                     <label for="phone">رقم الهاتف (واتساب/تليجرام)</label>
-                    <input type="tel" id="phone" required placeholder="07***********">
+                    <input type="tel" id="phone" maxlength="25" required placeholder="07***********">
                 </div>
                 <div class="form-group">
                     <label for="university">ما اسم الجامعة والقسم أو التخصص؟</label>
-                    <input type="text" id="university" required placeholder="مثال: جامعة كركوك — هندسة الحاسبات">
+                    <input type="text" id="university" maxlength="250" required placeholder="مثال: جامعة كركوك — هندسة الحاسبات">
                 </div>
 <div class="step-buttons">
-                    <button type="button" class="btn-box" style="width: 100%;" onclick="validateAndNext(1, 2)">
+                    <button type="button" class="btn-box" style="width: 100%;" data-next="2">
                         التالي: تفاصيل البحث <i class='bx bx-left-arrow-alt'></i>
                     </button>
                 </div>
@@ -96,7 +83,7 @@
                     <label for="projectFile">إرفاق ملفات (المصادر، شعار الجامعة، أو التعليمات)</label>
                     <div class="file-upload-wrapper"
                         style="position: relative; background: rgba(255,255,255,0.05); border: 2px dashed #444; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s;">
-                        <input type="file" id="projectFile"
+                        <input type="file" id="projectFile" accept=".pdf,.docx,.zip,.jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,.heic,.heif,.avif"
                             style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer;">
                         <div id="fileInfo">
                             <i class='bx bx-cloud-upload' style="font-size: 40px; color: #d4af37;"></i>
@@ -106,11 +93,11 @@
                         </div>
                     </div>
                     <p style="font-size: 12px; color: #888; margin-top: 5px;">* الحد الأقصى للحجم: 10 ميجابايت (PDF,
-                        DOCX, ZIP, Images)</p>
+                        DOCX, ZIP، وصور شائعة مثل JPG وPNG وWebP)</p>
                 </div>
                 <div class="form-group">
                     <label for="researchTitle">ما عنوان البحث أو موضوعه المقترح؟</label>
-                    <input type="text" id="researchTitle" required placeholder="العنوان المقترح للبحث">
+                    <input type="text" id="researchTitle" maxlength="500" required placeholder="العنوان المقترح للبحث">
                 </div>
                 <div class="form-group">
                     <label for="serviceType">ما نوع المساعدة المطلوبة في البحث؟</label>
@@ -128,10 +115,10 @@
                     <label for="isPractical" style="margin:0; font-size: 16px;">يوجد جانب عملي أو إحصائي (+40 ألف)</label>
                 </div>
                 <div class="step-buttons">
-                    <button type="button" class="btn-box btn-outline" style="flex: 1;" onclick="goToStep(1)">
+                    <button type="button" class="btn-box btn-outline" style="flex: 1;" data-back="1">
                         <i class='bx bx-right-arrow-alt'></i> السابق
                     </button>
-                    <button type="button" class="btn-box" style="flex: 1;" onclick="validateAndNext(2, 3)">
+                    <button type="button" class="btn-box" style="flex: 1;" data-next="3">
                         التالي: التسليم <i class='bx bx-left-arrow-alt'></i>
                     </button>
                 </div>
@@ -148,15 +135,17 @@
 
                 <div class="form-group">
                     <label for="notes">ملاحظات إضافية</label>
-                    <textarea id="notes" rows="3" placeholder="وضّح حالة البحث الحالية، المصادر المتوفرة، والجانب العملي أو الإحصائي إن وجد..."></textarea>
+                    <textarea id="notes" maxlength="5000" rows="3" placeholder="وضّح حالة البحث الحالية، المصادر المتوفرة، والجانب العملي أو الإحصائي إن وجد..."></textarea>
                 </div>
 
                 <div class="step-buttons">
-                    <button type="button" class="btn-box btn-outline" style="flex: 1;" onclick="goToStep(2)">
+                    <button type="button" class="btn-box btn-outline" style="flex: 1;" data-back="2">
                         <i class='bx bx-right-arrow-alt'></i> السابق
                     </button>
                     <button type="submit" class="submit-btn" style="flex: 2;">تأكيد وإرسال الطلب</button>
                 </div>
+                <p style="font-size: 13px; color: #aaa; margin-top: 12px;">تُرسل بيانات الطلب والمرفق إلى الفريق عبر Google. تجنّب إرفاق كلمات المرور أو وثائق الهوية. <a href="legal.html#privacy" style="color:#d4af37">الخصوصية</a></p>
+                <p id="orderStatus" role="status" style="text-align:center; color:#d4af37;"></p>
                 <p id="loading"
                     style="display:none; text-align:center; color:#d4af37; margin-top:15px; font-weight: bold;">
                     جاري إرسال طلبك...
@@ -165,9 +154,9 @@
         </form>
     </div>
 
-    <script src="../js/anti-inspect.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/parallax_starfield.js"></script>
+    <script src="../js/requests.js"></script>
     <script src="../js/order.js"></script>
 
     <div id="cyberToast" class="cyber-toast">

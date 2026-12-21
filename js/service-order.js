@@ -18,15 +18,23 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     const today = new Date();
     deadline.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
-    function validate(step) {
+    function invalidField(step) {
         for (const field of step.querySelectorAll('input, select, textarea')) {
             field.setCustomValidity('');
             if (field.required && !field.value.trim()) field.setCustomValidity('يرجى تعبئة هذا الحقل.');
-            if (!field.checkValidity()) {
-                field.reportValidity();
-                field.focus();
-                return false;
+            if (field.type === 'tel' && !/^\+?[0-9٠-٩۰-۹]{7,15}$/.test(field.value.replace(/[\s.-]/g, ''))) {
+                field.setCustomValidity('أدخل رقم هاتف صحيحًا، مع رمز الدولة عند الحاجة.');
             }
+            if (!field.checkValidity()) return field;
+        }
+    }
+
+    function validate(step) {
+        const field = invalidField(step);
+        if (field) {
+            field.reportValidity();
+            field.focus();
+            return false;
         }
         return true;
     }
@@ -75,7 +83,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
         }
         for (let i = 0; i < steps.length; i++) {
             // Reveal invalid fields before invoking browser validation.
-            if ([...steps[i].querySelectorAll('input, select, textarea')].some(field => !field.checkValidity())) {
+            if (invalidField(steps[i])) {
                 showStep(i);
                 validate(steps[i]);
                 return;

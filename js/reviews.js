@@ -9,170 +9,171 @@ document.addEventListener("DOMContentLoaded", () => {
     setupModal();
 });
 
-// دالة لتعقيم النصوص ومنع تشغيل الأكواد الخبيثة
-function escapeHTML(str) {
-    return str.replace(/[&<>'"]/g,
-        tag => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            "'": '&#39;',
-            '"': '&quot;'
-        }[tag])
-    );
+function normalizeReview(row) {
+    if (!row || typeof row.name !== 'string' || typeof row.text !== 'string') return null;
+    const count = value => {
+        const n = Number(value);
+        return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+    };
+    const id = typeof row.id === 'number' || typeof row.id === 'string' ? String(row.id) : '';
+    return {
+        id: /^[\w:.+/@ -]{1,128}$/.test(id) ? id.trim() : '',
+        name: row.name.slice(0, 150),
+        role: typeof row.role === 'string' ? row.role.slice(0, 150) : '',
+        text: row.text.slice(0, 5000),
+        likes: count(row.likes),
+        dislikes: count(row.dislikes),
+        stars: Math.min(5, count(row.stars))
+    };
 }
 
-// مثال على الاستخدام قبل طباعة التعليق:
-// بدلاً من: const safeReview = data.review;
-// استخدم: const safeReview = escapeHTML(data.review);
-// 1. جلب التعليقات وفرزها
+function reviewCard(review) {
+    const card = document.getElementById('reviewCard').content.firstElementChild.cloneNode(true);
+    card.querySelector('p').textContent = '"' + review.text + '"';
+    card.querySelector('.initials').textContent = Array.from(review.name).slice(0, 2).join('').toUpperCase();
+    card.querySelector('h4').textContent = review.name;
+    card.querySelector('.client-info span').textContent = review.role;
+    for (let i = 0; i < 5; i++) {
+        const star = document.createElement('i');
+        star.className = i < review.stars ? 'bx bxs-star' : 'bx bx-star';
+        card.querySelector('.stars').append(star);
+    }
+    for (const type of ['like', 'dislike']) {
+        const button = card.querySelector('.' + type);
+        button.querySelector('.count').textContent = review[type + 's'];
+        button.disabled = !review.id;
+        button.addEventListener('click', () => handleVote(review.id, type, button));
+    }
+    return card;
+}
+
 async function loadReviews() {
-    const wrapper = document.getElementById("reviewsWrapper");
+    const wrapper = document.getElementById('reviewsWrapper');
+    const message = document.createElement('p');
+    message.style.cssText = 'text-align:center; color:#888; width:100%';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
     try {
-        const response = await fetch(REVIEWS_API);
-        let reviews = await response.json();
-
-        // خوارزمية الفرز: الأعلى تقييماً (Likes - Dislikes) يظهر أولاً
-        reviews.sort((a, b) => {
-            let scoreA = a.likes - a.dislikes;
-            let scoreB = b.likes - b.dislikes;
-            return scoreB - scoreA; // ترتيب تنازلي
+        const response = await fetch(REVIEWS_API, {
+            credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
         });
-
-        wrapper.innerHTML = ""; // مسح رسالة التحميل
-
-        if (reviews.length === 0) {
-            wrapper.innerHTML = "<p style='text-align:center; color:#888; width:100%;'>لا توجد تقييمات حالياً. كن أول من يقيّمنا!</p>";
+        if (!response.ok) throw new Error();
+        const rows = await response.json();
+        const reviews = rows.map(normalizeReview).filter(Boolean);
+        reviews.sort((a, b) => (b.likes - b.dislikes) - (a.likes - a.dislikes));
+        if (reviews.length) {
+            const cards = document.createDocumentFragment();
+            for (const review of reviews) cards.append(reviewCard(review));
+            wrapper.replaceChildren(cards);
             return;
         }
-
-        reviews.forEach(rev => {
-            const safeName = escapeHTML(rev.name);
-            const safeRole = escapeHTML(rev.role);
-            const safeText = escapeHTML(rev.text);
-
-            // توليد النجوم
-            let starsHtml = "";
-            for (let i = 0; i < 5; i++) {
-                if (i < rev.stars) starsHtml += "<i class='bx bxs-star'></i>";
-                else starsHtml += "<i class='bx bx-star'></i>";
-            }
-
-            // أخذ أول حرفين من الاسم المُعقم للأيقونة
-            let shortName = safeName.substring(0, 2).toUpperCase();
-
-            // إنشاء بطاقة التعليق
-            const card = document.createElement("div");
-            card.className = "review-card";
-
-            // ---> لاحظ أننا نستخدم المتغيرات المعقمة (safeName, safeRole, safeText) هنا <---
-            card.innerHTML = `
-                <i class='bx bxs-quote-right' style="font-size: 35px; color: rgba(212, 175, 55, 0.15); margin-bottom: 10px;"></i>
-                <div class="stars" style="color: #d4af37; margin-bottom: 10px; font-size: 18px;">${starsHtml}</div>
-                <p style="color: #ccc; line-height: 1.6; margin-bottom: 20px; font-size: 14px; flex-grow: 1;">"${safeText}"</p>
-                
-                <div class="client-info" style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                    <div style="width: 45px; height: 45px; border-radius: 50%; background: #111; display: flex; justify-content: center; align-items: center; font-weight: bold; color: #d4af37; border: 1px solid #d4af37;">${shortName}</div>
-                    <div>
-                        <h4 style="color: #fff; font-size: 15px; margin-bottom: 3px;">${safeName}</h4>
-                        <span style="color: #888; font-size: 11px;">${safeRole}</span>
-                    </div>
-                </div>
-
-                <div class="voting-section">
-                    <button class="vote-btn like" onclick="handleVote('${rev.id}', 'like', this)">
-                        <i class='bx bx-upvote'></i> <span class="count">${rev.likes}</span>
-                    </button>
-                    <button class="vote-btn dislike" onclick="handleVote('${rev.id}', 'dislike', this)">
-                        <i class='bx bx-downvote'></i> <span class="count">${rev.dislikes}</span>
-                    </button>
-                </div>
-            `;
-            wrapper.appendChild(card);
-        });
-
-
-    } catch (error) {
-        wrapper.innerHTML = "<p style='text-align:center; color:#ff0000; width:100%;'>حدث خطأ في تحميل التقييمات. يرجى المحاولة لاحقاً.</p>";
+        message.textContent = 'لا توجد تقييمات حالياً. كن أول من يقيّمنا!';
+    } catch {
+        message.style.color = '#ff0000';
+        message.textContent = 'حدث خطأ في تحميل التقييمات. يرجى المحاولة لاحقاً.';
+    } finally {
+        clearTimeout(timer);
     }
+    wrapper.replaceChildren(message);
 }
 
-// 2. نظام التصويت الذكي (Optimistic UI)
-function handleVote(id, type, btnElement) {
-    // التأكد أن المستخدم لم يصوت مسبقاً (تخزين في المتصفح)
-    if (localStorage.getItem(`voted_${id}`)) {
-        showNotification("لقد قمت بالتصويت على هذا التعليق مسبقاً!");
+// These guards prevent double clicks even when browser storage is unavailable.
+const votesInProgress = new Set();
+const confirmedVotes = new Set();
+async function handleVote(id, type, button) {
+    if (!id || votesInProgress.has(id)) return;
+    const key = 'voted_' + id;
+    try {
+        if (localStorage.getItem(key)) confirmedVotes.add(id);
+    } catch { /* Storage disabled. */ }
+    if (confirmedVotes.has(id)) {
+        showNotification('لقد قمت بالتصويت على هذا التعليق مسبقاً!', false);
         return;
     }
-
-    // أ- التحديث الفوري للواجهة لكي لا يشعر المستخدم بالبطء
-    const countSpan = btnElement.querySelector('.count');
-    countSpan.innerText = parseInt(countSpan.innerText) + 1;
-    btnElement.style.color = type === 'like' ? '#00fa65' : '#ff0000';
-    localStorage.setItem(`voted_${id}`, true); // تسجيل التصويت
-
-    // ب- إرسال البيانات للخلفية (صامتاً)
-    fetch(REVIEWS_API, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "vote", id: id, voteType: type })
-    }).catch(err => console.error("Vote Error: ", err));
+    votesInProgress.add(id);
+    const buttons = button.parentElement.querySelectorAll('button');
+    buttons.forEach(node => node.disabled = true);
+    try {
+        let reason;
+        const confirmed = await requestTools.send(REVIEWS_API, { action: 'vote', id, voteType: type }, 45000, code => { reason = code; });
+        if (!confirmed) {
+            const messages = new Map([
+                ['unavailable', 'التقييم غير متاح للتصويت حاليًا. حدّث الصفحة.'],
+                ['busy', 'الخادم مشغول. حاول لاحقًا.'],
+                ['limited', 'توجد تصويتات كثيرة على هذا التقييم. انتظر دقيقة وحاول مجددًا.']
+            ]);
+            showNotification(messages.get(reason) || 'تعذّر تأكيد التصويت. حدّث الصفحة للتحقق قبل تكراره.', false);
+            return;
+        }
+        confirmedVotes.add(id);
+        try { localStorage.setItem(key, 'true'); } catch { /* In-memory guard still active. */ }
+        const count = button.querySelector('.count');
+        count.textContent = Number(count.textContent) + 1;
+        button.style.color = type === 'like' ? '#00fa65' : '#ff0000';
+    } finally {
+        votesInProgress.delete(id);
+        buttons.forEach(node => node.disabled = false);
+    }
 }
 
-// 3. إضافة تقييم جديد
-document.getElementById("addReviewForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    // ---> فحص فخ الروبوتات (Honeypot) <---
-    const botCatcher = document.getElementById("bot_catcher").value;
-    if (botCatcher !== "") {
-        console.log("تم اكتشاف روبوت! إيقاف الإرسال.");
-        return; // الخروج فوراً دون إرسال البيانات
+document.getElementById('addReviewForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const button = document.getElementById('submitRevBtn');
+    if (button.disabled || document.getElementById('bot_catcher').value) return;
+    const status = document.getElementById('reviewStatus');
+    const fields = [...this.querySelectorAll('[required]')];
+    const invalid = fields.find(field => !field.value.trim() ||
+        (field.maxLength > 0 && field.value.length > field.maxLength) || !field.checkValidity());
+    const stars = document.getElementById('revStars').value;
+    if (invalid || !/^[1-5]$/.test(stars)) {
+        status.textContent = 'تحقّق من إدخال الاسم والصفة ونص التقييم وعدد النجوم.';
+        invalid?.focus();
+        return;
     }
-
-    const submitBtn = document.getElementById("submitRevBtn");
-    submitBtn.innerText = "جاري الإرسال...";
-    submitBtn.disabled = true;
-
-    // استكمال باقي الكود كما هو...
-
     const data = {
-        action: "add_review",
-        name: document.getElementById("revName").value,
-        role: document.getElementById("revRole").value,
-        stars: document.getElementById("revStars").value,
-        text: document.getElementById("revText").value
+        action: 'add_review',
+        name: requestTools.sheetText(document.getElementById('revName').value),
+        role: requestTools.sheetText(document.getElementById('revRole').value),
+        stars,
+        text: requestTools.sheetText(document.getElementById('revText').value)
     };
-
-    fetch(REVIEWS_API, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-    }).then(() => {
-        showNotification("تم إرسال تقييمك بنجاح! سيتم عرضه بعد مراجعته.");
-        document.getElementById("reviewModal").classList.remove("show");
-        this.reset();
-        submitBtn.innerText = "إرسال التقييم للمراجعة";
-        submitBtn.disabled = false;
-    }).catch(err => {
-        showNotification("حدث خطأ، يرجى المحاولة لاحقاً.");
-        submitBtn.innerText = "إرسال التقييم للمراجعة";
-        submitBtn.disabled = false;
-    });
+    status.textContent = '';
+    button.textContent = 'جاري الإرسال...';
+    button.disabled = true;
+    fields.forEach(field => field.disabled = true);
+    try {
+        let reason;
+        if (await requestTools.send(REVIEWS_API, data, 45000, code => { reason = code; })) {
+            showNotification('تم إرسال تقييمك! سيتم عرضه بعد مراجعته.');
+            document.getElementById('reviewModal').classList.remove('show');
+            this.reset();
+        } else if (reason === 'limited') {
+            status.textContent = 'تلقّى الخادم محاولة مماثلة مؤخرًا. تحقّق منها قبل إعادة المحاولة بعد عشر دقائق.';
+        } else if (reason === 'invalid') {
+            status.textContent = 'تحقّق من الاسم والصفة ونص التقييم واختر عدد النجوم من 1 إلى 5.';
+        } else if (reason === 'busy') {
+            status.textContent = 'الخادم مشغول. احتفظنا بما كتبت في النموذج، حاول لاحقًا.';
+        } else {
+            status.textContent = 'تعذّر تأكيد الاستلام. قد يكون التقييم قيد المراجعة، تحقّق قبل إعادة الإرسال.';
+        }
+    } finally {
+        button.textContent = 'إرسال التقييم للمراجعة';
+        button.disabled = false;
+        fields.forEach(field => field.disabled = false);
+    }
 });
 
-// 4. تشغيل أزرار السلايدر والنافذة المنبثقة
 function setupSlider() {
-    const wrapper = document.getElementById("reviewsWrapper");
-    document.getElementById("slideRight").onclick = () => { wrapper.scrollBy({ left: 340, behavior: 'smooth' }); };
-    document.getElementById("slideLeft").onclick = () => { wrapper.scrollBy({ left: -340, behavior: 'smooth' }); };
+    const wrapper = document.getElementById('reviewsWrapper');
+    document.getElementById('slideRight').addEventListener('click', () => wrapper.scrollBy({ left: 340, behavior: 'smooth' }));
+    document.getElementById('slideLeft').addEventListener('click', () => wrapper.scrollBy({ left: -340, behavior: 'smooth' }));
 }
 
 function setupModal() {
-    const modal = document.getElementById("reviewModal");
-    document.getElementById("openReviewModal").onclick = () => modal.classList.add("show");
-    document.getElementById("closeReviewModal").onclick = () => modal.classList.remove("show");
-    window.onclick = (e) => { if (e.target == modal) modal.classList.remove("show"); };
+    const modal = document.getElementById('reviewModal');
+    document.getElementById('openReviewModal').addEventListener('click', () => modal.classList.add('show'));
+    document.getElementById('closeReviewModal').addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', event => {
+        if (event.target === modal) modal.classList.remove('show');
+    });
 }

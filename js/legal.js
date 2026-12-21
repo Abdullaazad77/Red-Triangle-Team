@@ -19,4 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById(targetTab).classList.add('active');
         });
     });
+    if (location.hash === '#privacy') {
+        document.querySelector('[data-tab="privacy"]').click();
+    }
 });

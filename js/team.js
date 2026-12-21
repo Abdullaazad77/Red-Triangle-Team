@@ -34,14 +34,17 @@ document.addEventListener('DOMContentLoaded', () => {
             cvRole.innerText = role;
             cvExperience.innerText = experience;
 
-            // تفريغ وتعبئة القوائم
-            cvProjects.innerHTML = "";
-            cvCertificates.innerHTML = "";
-            cvTags.innerHTML = "";
-
-            projects.forEach(proj => { cvProjects.innerHTML += `<li>${proj}</li>`; });
-            certs.forEach(cert => { cvCertificates.innerHTML += `<li>${cert}</li>`; });
-            tags.forEach(tag => { cvTags.innerHTML += `<span class="tech-tag">${tag.trim()}</span>`; });
+            function renderList(container, values, isTag = false) {
+                container.replaceChildren(...values.map(value => {
+                    const node = document.createElement(isTag ? 'span' : 'li');
+                    if (isTag) node.className = 'tech-tag';
+                    node.textContent = String(value).trim();
+                    return node;
+                }));
+            }
+            renderList(cvProjects, projects);
+            renderList(cvCertificates, certs);
+            renderList(cvTags, tags, true);
 
             // إظهار النافذة
             modal.classList.add('show');
