@@ -1,29 +1,6 @@
 // All enhancements are optional. Navigation and page content work without this file.
 document.addEventListener('DOMContentLoaded', () => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    // Let the browser follow links immediately, including when the next page is slow.
-    function arrive() {
-        document.body.classList.remove('page-departure');
-        if (!reduced.matches && !document.querySelector('.hero-mark.assembling')) {
-            document.body.classList.add('page-arrival');
-        }
-    }
-    document.addEventListener('click', event => {
-        if (reduced.matches || event.defaultPrevented || event.button !== 0 ||
-            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const link = event.target.closest('a[href]');
-        if (!link || link.target || link.hasAttribute('download') ||
-            link.origin !== location.origin || link.pathname === location.pathname) return;
-        document.body.classList.remove('page-arrival');
-        document.body.classList.add('page-departure');
-    });
-    document.body.addEventListener('animationend', event => {
-        if (event.target === document.body && ['arrival','departure'].includes(event.animationName)) {
-            document.body.classList.remove('page-' + event.animationName);
-        }
-    });
-    window.addEventListener('pageshow', event => { if (event.persisted) arrive(); });
-    if (!document.querySelector('.hero-mark')) arrive();
     const line = document.createElement('div');
     const up = document.createElement('button');
     line.className = 'reading-progress';
