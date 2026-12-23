@@ -50,22 +50,6 @@ body:has(.cv-modal.show,dialog[open],.nav-toggle[aria-expanded=true]) .back-to-t
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .page-arrival::before, .page-departure::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: 10000;
-        pointer-events: none;
-        background: radial-gradient(ellipse at 50% 100%,#570910,transparent 70%),#090909;
-        visibility: hidden;
-        animation: arrival .24s ease-out;
-    }
-    .page-departure::before { animation: departure .35s ease-in-out; }
-    @keyframes departure {
-        from, to { visibility: visible; opacity: 0; }
-        40% { opacity: .6; }
-    }
-    @keyframes arrival { from { visibility: visible; opacity: .58; } to { visibility: visible; opacity: 0; } }
     .enter-view { animation: enter-section .44s cubic-bezier(.2,.7,.35,1); }
     @keyframes enter-section { from { opacity: .25; translate: 0 12px; } }
 }
