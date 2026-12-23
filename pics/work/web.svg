@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#253d77"/><stop offset="1" stop-color="#101421"/></radialGradient>
+ <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#89b8ff"/><stop offset="1" stop-color="#253d77"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#89b8ff" stroke-opacity=".15"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h600v300H0z"/>
+<path fill="url(#grid)" d="M0 0h600v300H0z"/>
+<g stroke-linejoin="round" stroke-linecap="round" color="#89b8ff">
+<g transform="translate(90 36) rotate(-3 211 115)">
+<rect width="420" height="237" rx="14" fill="#10172a" stroke="url(#metal)" stroke-width="3"/>
+<path d="M0 35H420M97 35v202" stroke="#37517e" stroke-width="2"/>
+<path d="M16 17h32" stroke="#fdab72" stroke-width="7" stroke-dasharray="1 11"/>
+<path d="M143 17h138m-264 50h57m-57 25h47m-47 25h40m-40 25h55m-55 25h35" stroke="#6283b6" stroke-width="7"/>
+<rect x="119" y="55" width="176" height="160" rx="9" fill="#203351"/>
+<path d="M314 56h83v68h-83zm0 88h83v70h-83z" fill="#354c79"/>
+<path d="M327 106V88m18 18V76m18 30V98m18 8V70" stroke="currentColor" stroke-width="9"/>
+<path d="M326 162h51m-51 16h31m-31 16h45" stroke="#91aff6" stroke-width="5"/>
+</g>
+</g></svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#82451d"/><stop offset="1" stop-color="#1c1110"/></radialGradient>
+ <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ffcc78"/><stop offset="1" stop-color="#82451d"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#ffcc78" stroke-opacity=".15"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h600v300H0z"/>
+<path fill="url(#grid)" d="M0 0h600v300H0z"/>
+<g stroke-linejoin="round" stroke-linecap="round" color="#ffcc78">
+<defs>
+<linearGradient id="glass"><stop stop-color="#fff9ce"/><stop offset=".08" stop-color="#af6823"/><stop offset=".19" stop-color="#ffae27"/><stop offset=".6" stop-color="#823409"/><stop offset=".87" stop-color="#4e1807"/><stop offset=".97" stop-color="#e59732"/><stop offset="1" stop-color="#fff0af"/></linearGradient>
+</defs>
+<circle cx="387" cy="150" r="171" fill="none" stroke="#ffd475" opacity=".25"/>
+<g transform="translate(96 36) rotate(-4 200 110)">
+ <rect width="408" height="226" rx="13" fill="#1c1514" stroke="#b88250" stroke-width="2"/>
+ <path d="M0 26h408" stroke="#775632"/><path d="M16 13h26" stroke="currentColor" stroke-width="6" stroke-dasharray="1 10"/>
+ <path d="M134 13h134" stroke="#d4ac75" stroke-width="5" opacity=".3"/>
+ <path d="M35 73h48" stroke="currentColor" stroke-width="4"/>
+ <text x="31" y="117" fill="#ffd998" font-family="Georgia,serif" font-size="36" letter-spacing="6">OUD</text>
+ <path d="M35 139h128m-128 12h94" stroke="#e5ccad" stroke-width="5" opacity=".6"/>
+ <rect x="32" y="174" width="84" height="20" rx="10" fill="currentColor"/>
+ <path d="M64 184h18m-6-5 6 5-6 5" stroke="#351c10" stroke-width="2"/>
+ <circle cx="290" cy="122" r="91" fill="#a36932" opacity=".34"/>
+</g>
+<ellipse cx="386" cy="267" rx="82" ry="8" fill="#0c0705" opacity=".54"/>
+<g transform="translate(312 34)">
+ <rect x="40" width="73" height="39" rx="4" fill="#201b16" stroke="currentColor"/><path d="M48 6v25m6-25v25m6-25v25" stroke="#605340" stroke-width="3"/>
+ <rect x="49" y="38" width="55" height="24" fill="url(#glass)"/>
+ <rect x="5" y="58" width="142" height="173" rx="25" fill="url(#glass)" stroke="url(#metal)" stroke-width="4"/>
+ <path d="M22 80h107v132H22z" stroke="currentColor" stroke-width="2" opacity=".6"/>
+ <path d="M25 106h102v85H25z" fill="#19100e" stroke="currentColor"/>
+ <path d="M76 117 88 138H64Z" stroke="currentColor" stroke-width="2"/>
+ <text x="76" y="165" fill="#ffe0ab" font-size="17" font-family="Georgia,serif" text-anchor="middle" letter-spacing="4">OUD</text>
+ <path d="M61 178h30" stroke="#fac66c"/>
+</g>
+</g></svg>

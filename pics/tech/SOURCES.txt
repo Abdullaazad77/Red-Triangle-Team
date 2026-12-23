@@ -1,0 +1,11 @@
+Technology marks
+Flutter, Python, JavaScript, Firebase, Arduino, Unity, C++ and Figma
+Devicon v2.17.0 (original SVG variants)
+https://github.com/devicons/devicon/tree/v2.17.0/icons
+See Devicon-LICENSE.txt.
+
+ESP32 uses the Espressif mark from Simple Icons 13.21.0 with its red fill.
+https://github.com/simple-icons/simple-icons/blob/13.21.0/icons/espressif.svg
+https://github.com/simple-icons/simple-icons/blob/13.21.0/LICENSE
+
+All trademarks belong to their respective owners.

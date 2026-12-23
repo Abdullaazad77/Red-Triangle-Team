@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#8d2432"/><stop offset="1" stop-color="#190e1b"/></radialGradient>
+ <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ff967a"/><stop offset="1" stop-color="#8d2432"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#ff967a" stroke-opacity=".15"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h600v300H0z"/>
+<path fill="url(#grid)" d="M0 0h600v300H0z"/>
+<g stroke-linejoin="round" stroke-linecap="round" color="#ff967a">
+<g transform="translate(300 150)" stroke="currentColor">
+<circle r="124" stroke-dasharray="20 12"/><circle r="144" stroke-dasharray="1 8" stroke-width="3"/>
+<path d="M-300 60-214-31-139 62-202 80-214-31-143-119-85-54-146-28-139 62-85 54-202 80-171 150m32-88-4-181 75-42M300-98 225-5 148-68 204-88 225-5 162 110 85 54 146 28 148-68 85-54 204-88 171-150m-23 82 14 178 74 40"/>
+<g fill="#ffceb2"><circle cx="-214" cy="-31" r="5"/><circle cx="-139" cy="62" r="5"/><circle cx="-202" cy="80" r="5"/><circle cx="-143" cy="-119" r="5"/><circle cx="-85" cy="-54" r="5"/><circle cx="-146" cy="-28" r="5"/><circle cx="225" cy="-5" r="5"/><circle cx="148" cy="-68" r="5"/><circle cx="204" cy="-88" r="5"/><circle cx="162" cy="110" r="5"/><circle cx="85" cy="54" r="5"/><circle cx="146" cy="28" r="5"/></g>
+<path d="m0-104 90 52V52L0 104-90 52V-52Z" fill="#270e1a" stroke="url(#metal)" stroke-width="4"/>
+</g>
+</g></svg>
