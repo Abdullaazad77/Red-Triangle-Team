@@ -1,0 +1,21 @@
+siteLocale.register({
+  "المثلث الأحمر — الرئيسية": "Red Triangle — Home",
+  "العودة للرئيسية": "Home",
+  "حساسات لمشاريع الأردوينو الذكية | المثلث الأحمر": "Top sensors for smart Arduino projects in 2026 | Red Triangle",
+  "يشهد مجال إنترنت الأشياء (IoT) والأنظمة المدمجة (Embedded Systems) تطوراً متسارعاً يفرض على طلاب هندسة الحاسبات الابتعاد عن المشاريع التقليدية المكررة. لبناء مشاريع تخرج مبتكرة لعام 2026، يجب الانتقال من الحساسات الأساسية (مثل Ultrasonic HC-SR04) إلى وحدات استشعار صناعية وذكية توفر دقة عالية وموثوقية.": "IoT and embedded systems are evolving quickly. For a distinctive engineering project in 2026, look beyond basic sensors such as the HC-SR04 and consider modules designed for precise and reliable measurements.",
+  "1. حساس المسافات الدقيق (LiDAR - VL53L1X)": "1. Precision distance sensing (VL53L1X LiDAR)",
+  "بدلاً من الموجات فوق الصوتية التي تتأثر بالحرارة وتشويش البيئة، تستخدم حساسات": "Unlike ultrasound, which can be affected by temperature and environmental noise,",
+  "نبضات ليزر غير مرئية لقياس الزمن المستغرق لارتداد الضوء. يوفر طراز VL53L1X دقة بالمليمتر حتى مسافة 4 أمتار، مما يجعله مثالياً لمشاريع الروبوتات وتجنب العوائق (Obstacle Avoidance) بدقة متناهية.": "sensors measure the return time of invisible laser pulses. The VL53L1X reports distance in millimeters at ranges up to four meters, making it useful for robotics and obstacle avoidance.",
+  "2. وحدة القياس بالقصور الذاتي (IMU - BNO055)": "2. Inertial measurement (BNO055 IMU)",
+  "في مشاريع التوازن أو تتبع الحركة، حساس MPU6050 يعتبر قديماً ويحتاج لفلترة رياضية معقدة (Kalman Filter) داخل الكود. حساس": "For balancing and motion tracking, the MPU6050 often requires filtering in software, such as a Kalman filter. The",
+  "يحل هذه المشكلة لاحتوائه على معالج مدمج بـ 9 محاور (9-DOF) يقوم بحساب زوايا (Euler Angles) وتوجيه الفضاء (Quaternions) وإرسالها جاهزة للمتحكم، مما يفرغ معالج الأردوينو لمهام أخرى.": "integrates nine-axis sensor fusion. It sends Euler angles and quaternions to the controller, freeing the Arduino for other tasks.",
+  "BNO055 من Bosch": "Bosch BNO055",
+  "3. المستشعر البيئي الشامل (BME680)": "3. Environmental sensing (BME680)",
+  "لمشاريع المدن الذكية (Smart Cities) ومراقبة جودة الهواء، يوفر هذا الحساس قراءة دقيقة لأربعة متغيرات في شريحة واحدة: درجة الحرارة، الرطوبة، الضغط الجوي، ومستوى المركبات العضوية المتطايرة (VOC) لقياس جودة الهواء الفعلي، وهو يعمل عبر بروتوكول I2C لتوفير منافذ التوصيل.": "For smart cities and air monitoring, the BME680 combines temperature, humidity, pressure and gas sensing on one chip. Its gas response helps assess volatile organic compounds. The I2C interface reduces wiring.",
+  "4. كاميرا الرؤية الحاسوبية (ESP32-CAM)": "4. Computer vision (ESP32-CAM)",
+  "الأنظمة المدمجة الحديثة تتجه نحو (Edge AI). وحدة ESP32-CAM لا تقدم قدرات اتصال Wi-Fi/Bluetooth فحسب، بل يمكن تدريبها عبر بيئة الأردوينو للقيام بمهام الرؤية الحاسوبية مثل التعرف على الوجوه (Face Recognition) أو مسح أكواد QR، بتكلفة اقتصادية جداً.": "Embedded systems increasingly run AI at the edge. The affordable ESP32-CAM combines Wi-Fi and Bluetooth with a camera. Developers can use the Arduino environment to build applications such as face recognition and QR scanning.",
+  "اختيار الهاردوير المتقدم لا يرفع من قيمة مشروعك الأكاديمي فحسب، بل يبرز قدرتك كمهندس على مواكبة أحدث التقنيات الصناعية وتحويلها إلى حلول عملية قابلة للتطبيق.": "Choosing appropriate hardware helps you demonstrate how industrial technology can solve a practical problem.",
+  "هل تعاني من أخطاء في التوصيل أو مشاكل في برمجة الحساسات؟": "Trouble wiring or programming sensors?",
+  "المهندس \"علي\" وفريق الهاردوير في المثلث الأحمر متخصصون في تصميم الدوائر الإلكترونية (Schematics) وبرمجة أعقد الحساسات وربطها بأنظمة IoT والتطبيقات الذكية. اترك تعقيدات الهاردوير لنا.": "Ali and the Red Triangle hardware team design schematics, program sensors and connect them to IoT systems and mobile apps.",
+  "اطلب برمجة الهاردوير الخاص بك": "Request hardware programming"
+});

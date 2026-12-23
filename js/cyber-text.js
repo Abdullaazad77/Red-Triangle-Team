@@ -4,6 +4,7 @@
    ========================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // الرموز التي ستظهر أثناء التشفير (يمكنك تعديلها)
     const letters = "!<>-_\\/[]{}—=+*^?#_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -23,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     elements.forEach(el => {
         // حفظ النص الأصلي كبيانات مخفية لكي لا نفقده
         if (!el.dataset.targetText) {
-            el.dataset.targetText = el.innerText;
+            el.dataset.targetText = el.textContent.trim();
         }
 
         // مراقبة العنصر عند النزول (Scroll)
@@ -44,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearInterval(element.decryptInterval);
 
         element.decryptInterval = setInterval(() => {
-            element.innerText = targetText
+            element.textContent = targetText
                 .split("")
                 .map((letter, index) => {
                     // إذا وصل المؤشر للحرف، أظهر الحرف الحقيقي

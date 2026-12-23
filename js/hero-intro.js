@@ -4,7 +4,8 @@
 
     const mark = document.querySelector('.home-image .hero-mark');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!mark || motion.matches || !('IntersectionObserver' in window)) return;
+    if (!mark || !('IntersectionObserver' in window)) return;
+    const replay = mark.querySelector('.hero-replay');
 
     // Keep the artwork local so this also works when index.html is opened via file://.
     const template = document.createElement('template');
@@ -229,7 +230,11 @@
         };
     });
 
-    const duration = 5;
+    const floatSeconds = 2;
+    const splitSeconds = 1.8;
+    const windupStart = 1.7;
+    const timelineEnd = 5;
+    const mergeSeconds = timelineEnd - windupStart;
     function ease(time, start, end) {
         const x = Math.max(0, Math.min(1, (time - start) / (end - start)));
         return x * x * (3 - 2 * x);
@@ -266,18 +271,31 @@
         return path;
     }
 
-    function render(time) {
+    let splitDuration = 0;
+    let startOffset = 0;
+    let separated = false;
+    function render(seconds) {
+        // Reverse the same contours on replay. The icons keep floating and
+        // the globe keeps turning forward even when the orbit is reversed.
+        const time = seconds < splitDuration
+            ? timelineEnd - mergeSeconds * seconds / splitDuration
+            : windupStart + Math.max(0, seconds - splitDuration - floatSeconds);
+        if (startOffset) {
+            const offset = startOffset * (1 - ease(seconds, 0, .8));
+            svg.style.transform = offset ? 'translateY(' + offset + 'px)' : '';
+            if (!offset) startOffset = 0;
+        }
         const orbit = ease(time, 1.95, 4.18);
-        const windup = ease(time, 1.7, 2.15) * (1 - ease(time, 2.15, 2.55));
+        const windup = ease(time, windupStart, 2.15) * (1 - ease(time, 2.15, 2.55));
         const spin = -360 * (1 - orbit) - 6 * windup;
         const tuck = ease(time, 1.96, 2.78) * (1 - ease(time, 3.6, 4.45));
         const ignite = ease(time, 4.12, 4.78);
         const flare = 4 * ignite * (1 - ignite);
-        const scale = 1 - .19 * tuck + .035 * (ignite - ease(time, 4.44, duration));
+        const scale = 1 - .19 * tuck + .035 * (ignite - ease(time, 4.44, timelineEnd));
 
         ring.setAttribute('transform', `translate(256 246) scale(${scale}) rotate(${spin}) translate(-256 -246)`);
         trails.setAttribute('opacity', .68 * ease(time, 2.05, 2.7) * (1 - ease(time, 3.25, 3.93)));
-        if (time < 3.75) meridians.setAttribute('d', longitude(time));
+        if (time < 3.75) meridians.setAttribute('d', longitude(seconds));
 
         // Keep the faces upright through the orbit, then align each one with its fold.
         const counterTurn = -spin * (1 - ease(time, 3, 3.9));
@@ -285,12 +303,12 @@
             const { phase, x, y, dx, dy, tilt, group, path, shape } = piece;
             const progress = ease(time, 3.34 + phase * .02, 4.5 + phase * .012);
             const free = 1 - progress;
-            const wave = time * 2.35 + phase;
+            const wave = seconds * 2.35 + phase;
             const tx = (dx + 4 * Math.sin(wave)) * free;
             const ty = (dy + 10 * Math.cos(wave)) * free;
             const angle = counterTurn + (tilt + 4 * Math.sin(wave)) * free;
             group.setAttribute('transform', `translate(${tx} ${ty}) rotate(${angle} ${x} ${y})`);
-            if (time === 0 || time >= 3.3) {
+            if (!separated || time >= 3.3) {
                 path.setAttribute('d', shape(progress));
                 piece.details.setAttribute('opacity', 1 - ease(time, 3.3, 3.74));
                 piece.paint.setAttribute('opacity', 1 - ease(time, 3.7, 4.34));
@@ -298,11 +316,12 @@
             }
         }
 
+        separated = time < 3.3;
         spark.setAttribute('opacity', ignite);
         spark.setAttribute('transform', `translate(245 292) scale(${ignite + .15 * flare}) translate(-245 -292)`);
         flash.setAttribute('opacity', flare * .62);
         highlights.setAttribute('opacity', ease(time, 4.15, 4.5));
-        if (time >= 4.4) svg.classList.add('assembled');
+        svg.classList.toggle('assembled', time >= 4.4);
     }
 
     // Only count visible frames. On narrow screens the hero can start below the fold.
@@ -319,15 +338,16 @@
         cancelAnimationFrame(request);
         observer.disconnect();
         document.removeEventListener('visibilitychange', syncPlayback);
-        motion.removeEventListener('change', finish);
         svg.remove();
         mark.classList.remove('assembling');
+        replay.hidden = motion.matches;
+        replay.removeAttribute('aria-disabled');
     }
 
     function tick(now) {
         if (lastTime !== undefined) elapsed += (now - lastTime) / 1000;
         lastTime = now;
-        if (elapsed >= duration) {
+        if (elapsed >= splitDuration + floatSeconds + mergeSeconds) {
             finish();
             return;
         }
@@ -341,10 +361,26 @@
         if (visible && !document.hidden) request = requestAnimationFrame(tick);
     }
 
-    render(0);
-    observer.observe(mark);
-    document.addEventListener('visibilitychange', syncPlayback);
+    function play(split) {
+        if (motion.matches || svg.isConnected) return;
+        visible = false;
+        elapsed = 0;
+        lastTime = undefined;
+        separated = false;
+        splitDuration = split ? splitSeconds : 0;
+        // Match the floating logo's current height before swapping in the SVG.
+        startOffset = split ? mark.querySelector('#photo1').getBoundingClientRect().top
+            - mark.getBoundingClientRect().top : 0;
+        svg.style.transform = '';
+        render(0);
+        replay.setAttribute('aria-disabled', 'true');
+        mark.append(svg);
+        mark.classList.add('assembling');
+        observer.observe(mark);
+        document.addEventListener('visibilitychange', syncPlayback);
+    }
+
+    replay.addEventListener('click', () => play(true));
     motion.addEventListener('change', finish);
-    mark.append(svg);
-    mark.classList.add('assembling');
+    play(false);
 })();

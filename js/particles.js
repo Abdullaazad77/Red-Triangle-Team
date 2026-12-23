@@ -7,7 +7,7 @@ canvas.height = window.innerHeight;
 let particlesArray = [];
 
 // إعدادات الجزيئات
-const numberOfParticles = 90;
+const galleryPage = document.body.classList.contains('projects-page');
 const colors = ['rgba(255, 0, 0, 0.6)', 'rgba(212, 175, 55, 0.4)', 'rgba(255, 50, 50, 0.3)'];
 
 class Particle {
@@ -55,6 +55,7 @@ class Particle {
 }
 
 function init() {
+    const numberOfParticles = galleryPage && canvas.width <= 768 ? 34 : 90;
     particlesArray = [];
     for (let i = 0; i < numberOfParticles; i++) {
         particlesArray.push(new Particle());
@@ -69,9 +70,24 @@ function animate() {
         particlesArray[i].update();
         particlesArray[i].draw();
     }
-    requestAnimationFrame(animate);
+    if (!motion.matches && !covered) frame = requestAnimationFrame(animate);
 }
 
+let frame;
+let covered = false;
+if (galleryPage) {
+    const overlay = document.querySelector('.project-dialog');
+    new MutationObserver(() => {
+        covered = overlay.open;
+        cancelAnimationFrame(frame);
+        if (!covered) animate();
+    }).observe(overlay, {attributes:true, attributeFilter:['open']});
+}
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+motion.addEventListener('change', () => {
+    cancelAnimationFrame(frame);
+    animate();
+});
 init();
 animate();
 
@@ -79,4 +95,5 @@ window.addEventListener('resize', function () {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     init();
+    if (motion.matches) animate();
 });

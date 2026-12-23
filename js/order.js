@@ -1,9 +1,9 @@
+const orderText = text => globalThis.siteLocale?.t(text) ?? text;
 // =========================================
 // ثوابت الأسعار والإعدادات
 // =========================================
 const BASE_PRICE = 20000;
 const PRACTICAL_PRICE = 40000; // سعر الجانب العملي
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxY0JJ4KT1RpYPEjwaLeuU3FLJM9-aBUzdlIg8MGLCUwuAyBRiKjkgGEMq8NeUQ7Uf1/exec";
 
 let isDiscountApplied = false;
 
@@ -22,19 +22,26 @@ function goToStep(number) {
     currentStep = number;
     form.querySelectorAll('.form-step').forEach(step => step.classList.toggle('active-step', step.id === 'step' + number));
     const steps = document.querySelectorAll('.progress-step');
-    steps.forEach((step, i) => step.classList.toggle('active', i < number));
+    steps.forEach((step, i) => {
+        step.classList.toggle('active', i < number);
+        if (i === number - 1) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+    });
     field('progressBar').style.width = (number - 1) / (steps.length - 1) * 100 + '%';
+    const heading = field('step' + number).querySelector('h3');
+    heading.focus({preventScroll: true});
+    if (matchMedia('(max-width: 768px)').matches) heading.scrollIntoView({block: 'start', behavior: 'instant'});
 }
 
 function validateStep(number) {
     field('deadline').min = todayInBaghdad();
     for (const input of field('step' + number).querySelectorAll('input,textarea,select')) {
         input.setCustomValidity('');
-        if (input.required && !input.value.trim()) input.setCustomValidity('يرجى تعبئة هذا الحقل.');
-        if (input.maxLength > 0 && input.value.length > input.maxLength) input.setCustomValidity('النص أطول من الحد المسموح.');
-        if (input === service && !services.has(input.value)) input.setCustomValidity('اختر الخدمة المطلوبة.');
+        if (input.required && !input.value.trim()) input.setCustomValidity(orderText('يرجى تعبئة هذا الحقل.'));
+        if (input.maxLength > 0 && input.value.length > input.maxLength) input.setCustomValidity(orderText('النص أطول من الحد المسموح.'));
+        if (input === service && !services.has(input.value)) input.setCustomValidity(orderText('اختر الخدمة المطلوبة.'));
         if (input.id === 'phone' && !/^\+?[0-9٠-٩۰-۹]{7,15}$/.test(input.value.replace(/[\s().-]/g, ''))) {
-            input.setCustomValidity('أدخل رقم هاتف صحيحًا، مع رمز الدولة عند الحاجة.');
+            input.setCustomValidity(orderText('أدخل رقم هاتف صحيحًا، مع رمز الدولة عند الحاجة.'));
         }
         if (!input.checkValidity()) {
             goToStep(number);
@@ -63,7 +70,8 @@ function calculate() {
     else if (days > 2 && days <= 5) total *= 1.2;
     if (isDiscountApplied) total -= total * (parseFloat(SECRET_CONFIG.discount) / 100);
     const estimate = Math.floor(total).toLocaleString() + ' د.ع';
-    field('priceValue').textContent = estimate;
+    field('priceValue').textContent = window.siteLocale?.isEnglish()
+        ? 'IQD ' + Math.floor(total).toLocaleString('en-US') : estimate;
     return estimate;
 }
 
@@ -72,8 +80,8 @@ field('applyCoupon').addEventListener('click', () => {
     const active = hasActivePromotion();
     isDiscountApplied = active && !!input && input.toUpperCase() === SECRET_CONFIG.code.toUpperCase();
     const message = field('couponMessage');
-    message.textContent = isDiscountApplied ? 'تم تفعيل خصم ' + SECRET_CONFIG.discount + ' بنجاح!' :
-        active ? 'كود الخصم غير صحيح!' : 'لا يوجد عرض خصم ساري حاليًا.';
+    message.textContent = isDiscountApplied ? orderText('تم تفعيل خصم ') + SECRET_CONFIG.discount + orderText(' بنجاح!') :
+        active ? orderText('كود الخصم غير صحيح!') : orderText('لا يوجد عرض خصم ساري حاليًا.');
     message.style.color = isDiscountApplied ? '#00ff00' : '#ff0000';
     message.style.display = 'block';
     if (isDiscountApplied) {
@@ -89,10 +97,17 @@ field('couponInput').addEventListener('input', () => {
 });
 form.addEventListener('change', calculate);
 calculate();
+document.addEventListener('site-language', () => {
+    calculate();
+    const file = fileInput.files[0];
+    if (file && /^(تم اختيار: |Selected: )/.test(field('fileNameDisplay').textContent)) {
+        field('fileNameDisplay').textContent = orderText('تم اختيار: ') + file.name;
+    }
+});
 
 // Screen common file signatures before reading the whole file. Archives remain untrusted.
 async function attachmentInfo(file) {
-    if (!file.size || file.size > 10 * 1024 * 1024) throw new Error('اختر ملفًا غير فارغ بحجم لا يتجاوز 10 ميجابايت.');
+    if (!file.size || file.size > 10 * 1024 * 1024) throw new Error(orderText('اختر ملفًا غير فارغ بحجم لا يتجاوز 10 ميجابايت.'));
     const extension = /\.([a-z0-9]+)$/i.exec(file.name)?.[1].toLowerCase();
     const bytes = new Uint8Array(await file.slice(0, 64).arrayBuffer());
     const head = String.fromCharCode(...bytes);
@@ -112,12 +127,12 @@ async function attachmentInfo(file) {
     };
     const format = types[extension === 'jpeg' ? 'jpg' : extension === 'tiff' ? 'tif' : extension];
     const type = extension === 'heif' ? [types.heic[0], 'image/heif'] : format;
-    if (!type?.[0]) throw new Error('صيغة الملف غير مدعومة أو لا تطابق محتواه. اختر PDF أو DOCX أو ZIP أو صورة مدعومة.');
+    if (!type?.[0]) throw new Error(orderText('صيغة الملف غير مدعومة أو لا تطابق محتواه. اختر PDF أو DOCX أو ZIP أو صورة مدعومة.'));
     // DOCX is a ZIP container. Check for the main document entry without extracting it.
     if (extension === 'docx') {
         const directory = await file.slice(-1048576).text();
         if (!directory.includes('word/document.xml') || directory.includes('vbaProject.bin')) {
-            throw new Error('تعذّر التحقق من مستند Word. اختر ملف DOCX صالحًا بدون وحدات ماكرو.');
+            throw new Error(orderText('تعذّر التحقق من مستند Word. اختر ملف DOCX صالحًا بدون وحدات ماكرو.'));
         }
     }
     const random = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, '0')).join('');
@@ -128,14 +143,14 @@ function toBase64(file) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reader.onabort = () => reject(new Error('تعذّرت قراءة المرفق. أعد اختيار الملف.'));
+        reader.onerror = reader.onabort = () => reject(new Error(orderText('تعذّرت قراءة المرفق. أعد اختيار الملف.')));
         reader.readAsDataURL(file);
     });
 }
 
 fileInput.addEventListener('change', () => {
     const file = fileInput.files[0];
-    field('fileNameDisplay').textContent = file ? 'تم اختيار: ' + file.name : 'لم يتم اختيار ملف';
+    field('fileNameDisplay').textContent = file ? orderText('تم اختيار: ') + file.name : orderText('لم يتم اختيار ملف');
     document.querySelector('.file-upload-wrapper').style.borderColor = file ? '#d4af37' : '#444';
 });
 
@@ -163,7 +178,7 @@ form.addEventListener('submit', async event => {
     for (let i = 1; i <= 3; i++) if (!validateStep(i)) return;
     if (isDiscountApplied && !hasActivePromotion()) {
         field('couponInput').dispatchEvent(new Event('input'));
-        statusLine.textContent = 'انتهى العرض. راجع السعر الجديد قبل تأكيد الطلب.';
+        statusLine.textContent = orderText('انتهى العرض. راجع السعر الجديد قبل تأكيد الطلب.');
         return;
     }
     sending = true;
@@ -179,16 +194,16 @@ form.addEventListener('submit', async event => {
             data.fileContent = await toBase64(file);
         }
         let reason;
-        if (!await requestTools.send(WEB_APP_URL, data, 120000, code => { reason = code; })) {
+        if (!await requestTools.send(requestTools.ordersUrl, data, 120000, code => { reason = code; })) {
             const messages = new Map([
-                ['coupon', 'لم يُقبل الخصم. راجع الكود أو امسحه وراجع السعر قبل تأكيد الطلب مجددًا.'],
-                ['limited', 'بلغت الحد المؤقت للطلبات. تحقّق من طلباتك السابقة وانتظر عشر دقائق قبل المحاولة مجددًا.'],
-                ['attachment', 'تعذّر حفظ المرفق. لم يُسجّل الطلب. تواصل مع الفريق إذا تكررت المشكلة.'],
-                ['busy', 'الخادم مشغول حاليًا. لم يُسجّل الطلب، حاول لاحقًا.'],
-                ['invalid', 'لم يُقبل الطلب. راجع بياناتك وموعد التسليم وصيغة الملف.']
+                ['coupon', orderText('لم يُقبل الخصم. راجع الكود أو امسحه وراجع السعر قبل تأكيد الطلب مجددًا.')],
+                ['limited', orderText('بلغت الحد المؤقت للطلبات. تحقّق من طلباتك السابقة وانتظر عشر دقائق قبل المحاولة مجددًا.')],
+                ['attachment', orderText('تعذّر حفظ المرفق. لم يُسجّل الطلب. تواصل مع الفريق إذا تكررت المشكلة.')],
+                ['busy', orderText('الخادم مشغول حاليًا. لم يُسجّل الطلب، حاول لاحقًا.')],
+                ['invalid', orderText('لم يُقبل الطلب. راجع بياناتك وموعد التسليم وصيغة الملف.')]
             ]);
-            statusLine.textContent = messages.get(reason) || 'تعذّر تأكيد استلام الطلب. بياناتك باقية في النموذج. تحقّق مع الفريق قبل إعادة الإرسال لتجنّب التكرار.';
-            showNotification(messages.get(reason) || 'تعذّر تأكيد الطلب. تحقّق قبل إعادة الإرسال.', false);
+            statusLine.textContent = messages.get(reason) || orderText('تعذّر تأكيد استلام الطلب. بياناتك باقية في النموذج. تحقّق مع الفريق قبل إعادة الإرسال لتجنّب التكرار.');
+            showNotification(messages.get(reason) || orderText('تعذّر تأكيد الطلب. تحقّق قبل إعادة الإرسال.'), false);
             return;
         }
         form.reset();
@@ -196,10 +211,10 @@ form.addEventListener('submit', async event => {
         field('couponInput').dispatchEvent(new Event('input'));
         fileInput.dispatchEvent(new Event('change'));
         goToStep(1);
-        showNotification('تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد التفاصيل.');
+        showNotification(orderText('تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد التفاصيل.'));
     } catch (error) {
         goToStep(2);
-        field('fileNameDisplay').textContent = error instanceof DOMException ? 'تعذّرت قراءة الملف. أعد اختياره.' : error.message;
+        field('fileNameDisplay').textContent = error instanceof DOMException ? orderText('تعذّرت قراءة الملف. أعد اختياره.') : error.message;
         showNotification(field('fileNameDisplay').textContent, false);
     } finally {
         controls.forEach(node => node.disabled = false);

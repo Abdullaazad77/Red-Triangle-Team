@@ -2,19 +2,29 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; form-action 'none'; connect-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>طلب مشروع إلكتروني | المثلث الأحمر</title>
     <meta name="description" content="صف فكرة مشروعك والمكونات المتوفرة لديك لنحدّد متطلبات التصميم والتنفيذ.">
     <link rel="icon" type="image/png" sizes="192x192" href="../pics/red-triangle-icon.png">
+    <link rel="stylesheet" href="../fonts/tajawal.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/service-order.css">
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel="stylesheet">
+    <link rel="stylesheet" href="../fonts/icons.css">
+    <script src="../js/project-rates.js" defer></script>
+    <script src="../js/project-pricing.js" defer></script>
+    <script src="../js/requests.js" defer></script>
     <script src="../js/service-order.js" defer></script>
+    <link rel="stylesheet" href="../css/language.css">
+    <link rel="stylesheet" href="../css/effects.css">
+    <script defer src="../js/effects.js"></script>
+    <script defer src="../js/language.js" data-page="electronics-order"></script>
+    <script defer src="../js/similar-project.js"></script>
 </head>
 <body class="service-order-page">
     <header class="header">
         <a class="logo" href="../index.html" aria-label="المثلث الأحمر — الرئيسية"><img id="triangle" src="../pics/red-triangle.svg" width="48" height="48" alt=""></a>
+        <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
         <a class="btn-box btn-outline" href="../index.html">العودة للرئيسية <i class="bx bx-arrow-back" aria-hidden="true"></i></a>
     </header>
     <canvas id="particles-canvas" aria-hidden="true"></canvas>
@@ -27,9 +37,9 @@
             <span class="progress-step" aria-label="2: تفاصيل المشروع">2</span>
             <span class="progress-step" aria-label="3: المراجعة والتواصل">3</span>
         </div>
-        <aside class="quote-note"><strong>السعر بعد مراجعة المتطلبات</strong>تختلف التكلفة ومدة التنفيذ بحسب حجم المشروع. يراجع الفريق التفاصيل معك قبل الاتفاق.</aside>
         <noscript><p class="order-help">يحتاج النموذج إلى JavaScript. يمكنك التواصل مباشرة عبر <a href="https://wa.me/9647750828279">واتساب الفريق</a>.</p></noscript>
-        <form id="serviceOrderForm" data-service="طلب مشروع إلكتروني">
+        <form id="serviceOrderForm" data-kind="electronics" data-service="طلب مشروع إلكتروني">
+            <div id="estimatePreview"></div>
             <section class="form-step active-step" aria-labelledby="clientHeading">
                 <h2 id="clientHeading" tabindex="-1">الخطوة 1: بيانات العميل</h2>
                 <div class="form-group"><label for="clientName">الاسم الكامل <span aria-hidden="true">*</span></label><input type="text" id="clientName" name="clientName" data-label="الاسم الكامل" autocomplete="name" required maxlength="150" placeholder="اسمك الكامل"></div>
@@ -39,16 +49,37 @@
             </section>
             <section class="form-step" hidden aria-labelledby="detailsHeading">
                 <h2 id="detailsHeading" tabindex="-1">الخطوة 2: تفاصيل المشروع</h2>
-<div class="form-group"><label for="projectName">ما اسم المشروع وما وظيفته الأساسية؟ <span aria-hidden="true">*</span></label><input type="text" id="projectName" name="projectName" data-label="ما اسم المشروع وما وظيفته الأساسية؟" maxlength="200" placeholder="مثال: نظام ري يعمل حسب رطوبة التربة" required></div>
-
-                <div class="form-group"><label for="projectType">ما نوع المشروع أو المنصة الإلكترونية المطلوبة؟ <span aria-hidden="true">*</span></label><select id="projectType" name="projectType" data-label="ما نوع المشروع أو المنصة الإلكترونية المطلوبة؟" required><option value="">اختر نوع المشروع</option><option>Arduino</option><option>ESP32 أو ESP8266 / إنترنت الأشياء</option><option>أنظمة تحكم وحساسات</option><option>تصميم دوائر إلكترونية</option><option>روبوتات</option><option>أخرى</option></select></div>
-<div class="form-group"><label for="deliverable">ما العمل المطلوب من الفريق؟ <span aria-hidden="true">*</span></label><select id="deliverable" name="deliverable" data-label="ما العمل المطلوب من الفريق؟" required><option value="">اختر الخدمة المطلوبة</option><option>تصميم وبرمجة وتنفيذ كامل</option><option>برمجة فقط</option><option>تصميم دائرة وتحديد المكونات</option><option>تطوير أو إصلاح مشروع موجود</option><option>استشارة تقنية</option></select></div>
-<div class="form-group"><label for="components">هل المكونات الإلكترونية متوفرة لديك؟ <span aria-hidden="true">*</span></label><select id="components" name="components" data-label="هل المكونات الإلكترونية متوفرة لديك؟" required><option value="">اختر توفر المكونات</option><option>لا توجد مكونات وأحتاج إلى توفيرها</option><option>لدي بعض المكونات</option><option>جميع المكونات متوفرة</option></select></div>
-<div class="form-group"><label for="delivery">ما الذي تريد استلامه عند اكتمال المشروع؟ <span aria-hidden="true">*</span></label><select id="delivery" name="delivery" data-label="ما الذي تريد استلامه عند اكتمال المشروع؟" required><option value="">اختر طريقة التسليم المطلوبة</option><option>ملفات الكود والمخططات فقط</option><option>نموذج عملي مع الكود والمخططات</option><option>أحددها مع الفريق</option></select></div><div class="form-group"><label for="availableParts">ما أسماء المكونات المتوفرة أو المطلوبة؟ (اختياري)</label><input type="text" id="availableParts" name="availableParts" data-label="ما أسماء المكونات المتوفرة أو المطلوبة؟" maxlength="200" placeholder="مثال: ESP32، حساس رطوبة، مضخة 12V؛ أو أحتاج إلى اقتراح"></div>
-<div class="form-group"><label for="powerSupply">ما مصدر الطاقة أو جهد التشغيل المطلوب؟ (اختياري)</label><select id="powerSupply" name="powerSupply" data-label="ما مصدر الطاقة أو جهد التشغيل المطلوب؟"><option value="">اختر إجابتك</option><option>USB أو 5V</option><option>بطارية</option><option>مزود 12V أو 24V</option><option>مصدر آخر — أوضحه في التفاصيل</option><option>أحتاج إلى تحديده مع الفريق</option></select></div>
-<div class="form-group"><label for="connectivity">هل يحتاج المشروع إلى اتصال أو تحكم عن بُعد؟ <span aria-hidden="true">*</span></label><select id="connectivity" name="connectivity" data-label="هل يحتاج المشروع إلى اتصال أو تحكم عن بُعد؟" required><option value="">اختر إجابتك</option><option>لا يحتاج إلى اتصال</option><option>Wi-Fi أو إنترنت</option><option>Bluetooth</option><option>GSM أو شبكة الهاتف</option><option>نوع آخر — أوضحه في التفاصيل</option><option>أحتاج إلى استشارة</option></select></div>
-<div class="form-group"><label for="deliveryCity">في أي مدينة تريد استلام النموذج العملي؟ (اختياري)</label><input type="text" id="deliveryCity" name="deliveryCity" data-label="في أي مدينة تريد استلام النموذج العملي؟" maxlength="200" placeholder="اكتب المدينة إذا كنت تحتاج إلى تسليم جهاز فعلي"></div>
-<div class="form-group"><label for="requirements">كيف يجب أن يعمل المشروع وما المواصفات المطلوبة؟ <span aria-hidden="true">*</span></label><textarea id="requirements" name="requirements" data-label="كيف يجب أن يعمل المشروع وما المواصفات المطلوبة؟" rows="5" maxlength="1500" placeholder="اذكر وظيفة المشروع والحساسات والمحركات والاتصال ومصدر الطاقة وأي قيود للحجم أو بيئة التشغيل. لا ترسل بيانات سرية." required></textarea></div>
+                <div id="estimateSlot">
+                    <div class="cost-panel" data-pricing="electronics">
+                        <div class="cost-header">
+                            <div><span>التكلفة التقديرية</span><output id="estimateTotal" aria-live="polite" aria-atomic="true" dir="auto">—</output></div>
+                            <button type="button" aria-controls="estimateOptions" aria-expanded="false" id="toggleEstimate" hidden>احسب التكلفة</button>
+                        </div>
+                        <div id="estimateOptions">
+                            <div class="form-group"><label for="deliverable">ما العمل المطلوب من الفريق؟ <span aria-hidden="true">*</span></label><select id="deliverable" name="deliverable" data-label="ما العمل المطلوب من الفريق؟" required><option value="">اختر الخدمة المطلوبة</option><option data-rate="full" data-code="full">تصميم وبرمجة وتنفيذ كامل</option><option data-rate="software" data-code="software">برمجة فقط</option><option data-rate="circuit" data-code="circuit">تصميم دائرة وتحديد المكونات</option><option data-rate="repair" data-code="repair">تطوير أو إصلاح مشروع موجود</option><option data-rate="consultation" data-code="consultation">استشارة تقنية</option></select></div>
+                            <div class="form-group"><label for="controller">نوع المتحكم <span aria-hidden="true">*</span></label><select id="controller" name="controller" data-label="نوع المتحكم" required><option value="">اختر المتحكم</option><option data-rate="arduino" data-code="arduino">Arduino</option><option data-rate="esp32" data-code="esp32">ESP32</option><option data-rate="esp8266" data-code="esp8266">ESP8266</option><option data-rate="stm32" data-code="stm32">STM32</option><option data-rate="none" data-code="none">بدون متحكم</option><option data-rate="other" data-code="other">أخرى</option><option data-rate="advice" data-code="advice">أحتاج إلى استشارة</option></select></div>
+                            <div class="form-group"><label for="sensorCount">عدد المستشعرات <span aria-hidden="true">*</span></label><input type="number" inputmode="numeric" name="sensorCount" id="sensorCount" data-label="عدد المستشعرات" value="0" min="0" max="999" step="1" required><small data-unit></small></div>
+                            <div class="form-group"><label for="components">هل المكونات الإلكترونية متوفرة لديك؟ <span aria-hidden="true">*</span></label><select id="components" name="components" data-label="هل المكونات الإلكترونية متوفرة لديك؟" required><option value="">اختر توفر المكونات</option><option data-rate="all" data-code="all">لا توجد مكونات وأحتاج إلى توفيرها</option><option data-rate="some" data-code="some">لدي بعض المكونات</option><option data-rate="none" data-code="none">جميع المكونات متوفرة</option></select></div>
+                            <div class="form-group"><label for="delivery">ما الذي تريد استلامه عند اكتمال المشروع؟ <span aria-hidden="true">*</span></label><select id="delivery" name="delivery" data-label="ما الذي تريد استلامه عند اكتمال المشروع؟" required><option value="">اختر طريقة التسليم المطلوبة</option><option data-rate="files" data-code="files">ملفات الكود والمخططات فقط</option><option data-rate="prototype" data-code="prototype">نموذج عملي مع الكود والمخططات</option><option data-rate="advice" data-code="advice">أحددها مع الفريق</option></select></div>
+                            <div class="form-group"><label for="connectivity">هل يحتاج المشروع إلى اتصال أو تحكم عن بُعد؟ <span aria-hidden="true">*</span></label><select id="connectivity" name="connectivity" data-label="هل يحتاج المشروع إلى اتصال أو تحكم عن بُعد؟" required><option value="">اختر إجابتك</option><option data-rate="offline" data-code="offline">لا يحتاج إلى اتصال</option><option data-rate="internet" data-code="internet">Wi-Fi أو إنترنت</option><option data-rate="bluetooth" data-code="bluetooth">Bluetooth</option><option data-rate="gsm" data-code="gsm">GSM أو شبكة الهاتف</option><option data-rate="other" data-code="other">نوع آخر — أوضحه في التفاصيل</option><option data-rate="advice" data-code="advice">أحتاج إلى استشارة</option></select></div>
+                            <label class="cost-choice"><input type="checkbox" id="companionApp" name="companionApp" data-label="تطبيق مرافق للتحكم"><span>تطبيق مرافق للتحكم</span><bdi></bdi></label>
+                            <details class="cost-breakdown">
+                                <summary>تفاصيل التكلفة</summary>
+                                <dl></dl>
+                            </details>
+                            <p id="estimateNote">مبلغ القطع تقريبي ويُضاف عند طلب نموذج عملي فقط. لا يشمل التقدير الشحن.</p>
+                            <p id="consultationNote" hidden>للاستشارة سعر ثابت. يمكن تحديد المواصفات لمناقشتها مع الفريق.</p>
+                            <button type="button" id="finishEstimate" hidden>متابعة إلى بيانات العميل</button>
+                        </div>
+                        <p class="cost-notice">سيؤكد الفريق السعر النهائي بعد مراجعة المتطلبات.</p>
+                    </div>
+                </div>
+                <div class="form-group"><label for="projectName">ما اسم المشروع وما وظيفته الأساسية؟ <span aria-hidden="true">*</span></label><input type="text" id="projectName" name="projectName" data-label="ما اسم المشروع وما وظيفته الأساسية؟" maxlength="200" placeholder="مثال: نظام ري يعمل حسب رطوبة التربة" required></div>
+                <div class="form-group"><label for="projectType">ما نوع المشروع أو المنصة الإلكترونية المطلوبة؟ <span aria-hidden="true">*</span></label><select id="projectType" name="projectType" data-label="ما نوع المشروع أو المنصة الإلكترونية المطلوبة؟" required><option value="">اختر نوع المشروع</option><option data-code="opt1">إنترنت الأشياء</option><option data-code="opt2">أنظمة تحكم وحساسات</option><option data-code="opt3">تصميم دوائر إلكترونية</option><option data-code="opt4">روبوتات</option><option data-code="opt5">أخرى</option></select></div>
+                <div class="form-group"><label for="availableParts">ما أسماء المكونات المتوفرة أو المطلوبة؟ (اختياري)</label><input type="text" id="availableParts" name="availableParts" data-label="ما أسماء المكونات المتوفرة أو المطلوبة؟" maxlength="200" placeholder="مثال: ESP32، حساس رطوبة، مضخة 12V؛ أو أحتاج إلى اقتراح"></div>
+                <div class="form-group"><label for="powerSupply">ما مصدر الطاقة أو جهد التشغيل المطلوب؟ (اختياري)</label><select id="powerSupply" name="powerSupply" data-label="ما مصدر الطاقة أو جهد التشغيل المطلوب؟"><option value="">اختر إجابتك</option><option data-code="opt1">USB أو 5V</option><option data-code="opt2">بطارية</option><option data-code="opt3">مزود 12V أو 24V</option><option data-code="opt4">مصدر آخر — أوضحه في التفاصيل</option><option data-code="opt5">أحتاج إلى تحديده مع الفريق</option></select></div>
+                <div class="form-group"><label for="deliveryCity">في أي مدينة تريد استلام النموذج العملي؟ (اختياري)</label><input type="text" id="deliveryCity" name="deliveryCity" data-label="في أي مدينة تريد استلام النموذج العملي؟" maxlength="200" placeholder="اكتب المدينة إذا كنت تحتاج إلى تسليم جهاز فعلي"></div>
+                <div class="form-group"><label for="requirements">كيف يجب أن يعمل المشروع وما المواصفات المطلوبة؟ <span aria-hidden="true">*</span></label><textarea id="requirements" name="requirements" data-label="كيف يجب أن يعمل المشروع وما المواصفات المطلوبة؟" rows="5" maxlength="1500" placeholder="اذكر وظيفة المشروع والحساسات والمحركات والاتصال ومصدر الطاقة وأي قيود للحجم أو بيئة التشغيل. لا ترسل بيانات سرية." required></textarea></div>
                 <div class="form-group"><label for="budget">الميزانية التقريبية (اختياري)</label><input type="text" id="budget" name="budget" data-label="الميزانية التقريبية" maxlength="150" placeholder="مثال: 500 ألف دينار، أو تُحدد بعد الاستشارة"></div>
                 <div class="form-group"><label for="deadline">موعد التسليم المفضّل (اختياري)</label><input type="date" id="deadline" name="deadline" data-label="موعد التسليم المفضّل" placeholder=""></div>
                 <p class="order-help">الموعد المطلوب مبدئي، وتُؤكَّد إمكانية تنفيذه بعد مراجعة الفريق.</p>
@@ -57,10 +88,12 @@
             <section class="form-step" hidden aria-labelledby="reviewHeading">
                 <h2 id="reviewHeading" tabindex="-1">الخطوة 3: المراجعة والتواصل</h2>
                 <dl id="requestSummary" class="request-summary"></dl>
-                <p class="order-help">راجع بياناتك، ثم جهّز رسالة الطلب لفتحها في واتساب. يمكنك مشاركة الملفات المرجعية لاحقًا في المحادثة. لا يُحفظ الطلب في الموقع ولا يُرسل تلقائيًا.</p>
-                <p class="order-help">فتح الرسالة الجاهزة يضع بياناتك في رابط واتساب وقد يظهر في سجل المتصفح. تجنّب كتابة كلمات المرور والبيانات الحساسة. <a href="legal.html#privacy">اطّلع على الشروط وسياسة الخصوصية</a>.</p>
-                <div class="step-buttons"><button type="button" class="btn-box btn-outline" data-back>تعديل التفاصيل</button><button type="submit" class="submit-btn">تجهيز رسالة الطلب</button></div>
-                <p id="requestStatus" role="status" aria-live="polite"></p>
+                <p class="order-help">راجع بياناتك. عند الضغط على «إرسال الطلب» تُحفظ تفاصيله في Google Sheets لدى الفريق. ستتلقى رقم الطلب بعد تأكيد الحفظ.</p>
+                <p class="order-help">لا ترسل بيانات حساسة. يمكنك استخدام واتساب بدلًا من الحفظ، وقد تبقى تفاصيل الرسالة في سجل المتصفح. <a href="legal.html#privacy">اطّلع على الشروط وسياسة الخصوصية</a>.</p>
+                <div class="step-buttons"><button type="button" class="btn-box btn-outline" data-back>تعديل التفاصيل</button><button type="submit" class="submit-btn">إرسال الطلب</button></div>
+                <p id="requestStatus" role="status" tabindex="-1" aria-live="polite"></p>
+                <a class="btn-box" id="newRequest" href="electronics-order.html" hidden>بدء طلب جديد</a>
+                <button class="btn-box btn-outline" id="prepareWhatsapp" type="button">تجهيز رسالة واتساب فقط</button>
                 <a id="whatsappRequest" class="btn-box" target="_blank" rel="noopener noreferrer" hidden>فتح واتساب لإرسال الطلب <i class="bx bxl-whatsapp" aria-hidden="true"></i></a>
                 <p class="order-help">تفضّل إدخال التفاصيل بنفسك؟ <a href="https://wa.me/9647750828279" target="_blank" rel="noopener noreferrer">افتح واتساب بدون بيانات الطلب</a></p>
             </section>

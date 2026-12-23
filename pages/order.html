@@ -8,20 +8,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>طلب بحث تخرج - Red Triangle</title>
     <link rel="icon" type="image/png" sizes="192x192" href="../pics/red-triangle-icon.png">
+    <link rel="stylesheet" href="../fonts/tajawal.css">
     <link rel="stylesheet" href="../css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <link rel="stylesheet" href="../fonts/icons.css">
+    <link rel="stylesheet" href="../css/language.css">
+    <link rel="stylesheet" href="../css/effects.css">
+    <script defer src="../js/effects.js"></script>
+    <script defer src="../js/language.js" data-page="order"></script>
+    <script defer src="../js/similar-project.js"></script>
 </head>
 
 <body>
 
     <header class="header">
         <a class="logo" href="../index.html" aria-label="المثلث الأحمر — الرئيسية"><img id="triangle" src="../pics/red-triangle.svg" width="48" height="48" alt=""></a>
+        <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
         <a href="../index.html" style="color:#d4af37; text-decoration:none; font-weight:bold; font-size: 20px;">
             العودة للرئيسية <i class='bx bx-arrow-back'></i>
         </a>
     </header>
 
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
 
 
@@ -30,7 +37,7 @@
 
         <div class="progress-container">
             <div class="progress-bar" id="progressBar"></div>
-            <div class="progress-step active" id="stepIndicator1">1</div>
+            <div class="progress-step active" aria-current="step" id="stepIndicator1">1</div>
             <div class="progress-step" id="stepIndicator2">2</div>
             <div class="progress-step" id="stepIndicator3">3</div>
         </div>
@@ -56,14 +63,14 @@
         <form id="orderForm">
             <input hidden type="text" id="orderWebsite" autocomplete="off" tabindex="-1">
             <div class="form-step active-step" id="step1">
-                <h3 style="color:#d4af37; margin-bottom: 20px;">الخطوة 1: المعلومات الأساسية</h3>
+                <h3 tabindex="-1" style="color:#d4af37; margin-bottom: 20px;">الخطوة 1: المعلومات الأساسية</h3>
                 <div class="form-group">
                     <label for="clientName">الاسم الكامل</label>
-                    <input type="text" id="clientName" maxlength="150" required placeholder="يرجى إدخال اسمك الثلاثي">
+                    <input type="text" id="clientName" autocomplete="name" maxlength="150" required placeholder="يرجى إدخال اسمك الثلاثي">
                 </div>
                 <div class="form-group">
                     <label for="phone">رقم الهاتف (واتساب/تليجرام)</label>
-                    <input type="tel" id="phone" maxlength="25" required placeholder="07***********">
+                    <input type="tel" id="phone" autocomplete="tel" inputmode="tel" dir="ltr" maxlength="25" required placeholder="07***********">
                 </div>
                 <div class="form-group">
                     <label for="university">ما اسم الجامعة والقسم أو التخصص؟</label>
@@ -77,7 +84,7 @@
             </div>
 
             <div class="form-step" id="step2">
-                <h3 style="color:#d4af37; margin-bottom: 20px;">الخطوة 2: تفاصيل البحث</h3>
+                <h3 tabindex="-1" style="color:#d4af37; margin-bottom: 20px;">الخطوة 2: تفاصيل البحث</h3>
 
                 <div class="form-group" style="margin-top: 20px;">
                     <label for="projectFile">إرفاق ملفات (المصادر، شعار الجامعة، أو التعليمات)</label>
@@ -125,7 +132,7 @@
             </div>
 
             <div class="form-step" id="step3">
-                <h3 style="color:#d4af37; margin-bottom: 20px;">الخطوة 3: التسليم والتأكيد</h3>
+                <h3 tabindex="-1" style="color:#d4af37; margin-bottom: 20px;">الخطوة 3: التسليم والتأكيد</h3>
                 <div class="form-group">
                     <label for="deadline">موعد التسليم النهائي المطلوب</label>
                     <input type="date" id="deadline" required>
@@ -159,7 +166,7 @@
     <script src="../js/requests.js"></script>
     <script src="../js/order.js"></script>
 
-    <div id="cyberToast" class="cyber-toast">
+    <div id="cyberToast" class="cyber-toast" role="status">
         <div class="toast-icon"><i class='bx bx-check-shield'></i></div>
         <div class="toast-message" id="toastMessage">تمت العملية بنجاح!</div>
     </div>

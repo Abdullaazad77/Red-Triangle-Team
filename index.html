@@ -41,20 +41,40 @@
     <meta name="google-site-verification" content="H9b7tDr-gfukQdNcpCrvuDamnMlU8KrKaav-Gg6K15Y" />
     <link rel="icon" type="image/png" sizes="192x192" href="pics/red-triangle-icon.png">
     <link rel="preload" href="js/hero-intro.js" as="script">
+    <link rel="preload" href="fonts/Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/tajawal.css">
     <link rel="stylesheet" href="css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <link rel="stylesheet" href="css/home-sections.css">
+    <link rel="stylesheet" href="css/vision.css">
+    <link rel="stylesheet" href="fonts/icons.css">
+    <noscript><style>
+        @media (max-width:1024px) {
+            .header { position: static; flex-wrap: wrap; }
+            .header:not(.menu-ready) .navbar { display: flex; flex-wrap: wrap; }
+        }
+    </style></noscript>
+    <link rel="stylesheet" href="css/language.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <script defer src="js/effects.js"></script>
+    <script defer src="js/language.js" data-page="index"></script>
 </head>
 
 <body>
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
     <header class="header">
         <a class="logo" href="#home" aria-label="المثلث الأحمر — الرئيسية"><img id="triangle" src="pics/red-triangle.svg" width="48" height="48" alt=""></a>
-        <nav class="navbar">
+        <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" hidden>
+            <i class="menu-lines" aria-hidden="true"></i> القائمة
+        </button>
+        <nav class="navbar" id="mainNav" aria-label="القائمة الرئيسية">
             <a href="#home">الرئيسية</a>
             <a href="#about">من نحن</a>
             <a href="#services">خدماتنا</a>
+            <a href="#process">كيف نعمل؟</a>
             <a href="pages/projects.html">أعمالنا</a>
             <a href="#team">فريقنا</a>
+            <a href="#faq">الأسئلة الشائعة</a>
             <a href="#contact">اتصل بنا</a>
             <a href="pages/blog.html">المدونة التقنية</a>
         </nav>
@@ -69,31 +89,33 @@
 
 
             <div class="home-sci">
-                <a href="#"><i class="bx bxl-facebook"></i></a>
-                <a href="https://www.instagram.com/2azd0/" target="_blank" rel="noopener noreferrer"><i class="bx bxl-instagram-alt"></i></a>
-                <a href="https://t.me/ll0_n" target="_blank" rel="noopener noreferrer"><i class="bx bxl-telegram"></i></a>
-                <a href="https://wa.me/9647750828279" target="_blank" rel="noopener noreferrer"><i class="bx bxl-whatsapp"></i></a>
+                <a href="#" aria-label="فيسبوك"><i class="bx bxl-facebook"></i></a>
+                <a href="https://www.instagram.com/2azd0/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام"><i class="bx bxl-instagram-alt"></i></a>
+                <a href="https://t.me/ll0_n" target="_blank" rel="noopener noreferrer" aria-label="تيليغرام"><i class="bx bxl-telegram"></i></a>
+                <a href="https://wa.me/9647750828279" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i class="bx bxl-whatsapp"></i></a>
             </div>
 
             <div class="btn-group">
                 <a href="#about" class="btn-box">المزيد عن الفريق</a>
                 <a href="pages/projects.html" class="btn-box">تصفح أعمالنا</a>
 
-                <div class="soon-box">
+                <div class="soon-box" id="order-options">
                     <a href="pages/order.html" class="btn-box btn-outline">طلب بحث أكاديمي </a>
 
 
                     <a href="pages/website-order.html" class="btn-box btn-outline">طلب تصميم موقع</a>
                     <a href="pages/app-order.html" class="btn-box btn-outline">طلب تطبيق</a>
                     <a href="pages/electronics-order.html" class="btn-box btn-outline">طلب مشاريع إلكترونية</a>
+                    <a href="pages/game-order.html" class="btn-box btn-outline game-order-link">طلب تطوير لعبة</a>
                 </div>
             </div>
         </div>
 
         <div class="home-image">
             <div class="hero-mark">
-                <img id="photo1" src="pics/red-triangle.png" srcset="pics/red-triangle.svg" width="1200" height="1200"
+                <img fetchpriority="high" id="photo1" src="pics/red-triangle.png" srcset="pics/red-triangle.svg" width="1200" height="1200"
                     alt="شعار فريق المثلث الأحمر" title="في قلب المثلث شاب يرفع ذراعيه، ورأسه شعلة. طاقة واحدة تجمع التطبيقات والمواقع والألعاب.">
+                <button class="hero-replay" type="button" hidden aria-label="إعادة حركة تفكّك الشعار واندماجه" title="اضغط لإعادة حركة الشعار"></button>
             </div>
             <script src="js/hero-intro.js"></script>
         </div>
@@ -111,6 +133,192 @@
         </div>
     </section>
 
+
+    <section id="vision" aria-labelledby="vision-title">
+        <h2 class="sub-title" id="vision-title">ثلاثة أضلاع، <span>رؤية واحدة</span></h2>
+        <p class="vision-hint" hidden>اختر ضلعًا من الشعار لتستكشف أعمالنا</p>
+        <div class="vision-map">
+            <svg class="vision-lines" viewBox="0 0 800 340" aria-hidden="true" focusable="false">
+                <circle cx="400" cy="170" r="161" stroke-dasharray="1 8"/>
+                <circle cx="400" cy="170" r="143" stroke-opacity=".3"/>
+                <path data-line="apps" d="M200 71H285L324 110H360"/>
+                <path data-line="web" d="M600 233H545L524 212H493"/>
+                <path data-line="games" d="M200 233H255L276 212H307"/>
+            </svg>
+            <svg class="vision-logo" viewBox="0 -10 512 512" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="vision-red" gradientUnits="userSpaceOnUse" x1="165" y1="332" x2="326" y2="54">
+                          <stop stop-color="#610019"/>
+                          <stop offset=".31" stop-color="#c90029"/>
+                          <stop offset=".66" stop-color="#ff1531"/>
+                          <stop offset="1" stop-color="#ff2720"/>
+                        </linearGradient>
+                        <linearGradient id="vision-silk" gradientUnits="userSpaceOnUse" x1="150" y1="155" x2="234" y2="204">
+                          <stop stop-color="#ffac72" stop-opacity=".55"/>
+                          <stop offset=".09" stop-color="#ff7045" stop-opacity=".45"/>
+                          <stop offset=".43" stop-color="#ff4326" stop-opacity="0"/>
+                          <stop offset="1" stop-color="#830012" stop-opacity=".35"/>
+                        </linearGradient>
+                        <radialGradient id="vision-light" gradientUnits="userSpaceOnUse" cx="245" cy="37" r="122">
+                          <stop stop-color="#ff542e"/>
+                          <stop offset="1" stop-color="#ff4120" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="vision-glint" gradientUnits="userSpaceOnUse" x1="106" y1="259" x2="278" y2="24">
+                          <stop stop-color="#ff2749" stop-opacity="0"/>
+                          <stop offset=".56" stop-color="#ff9064" stop-opacity=".47"/>
+                          <stop offset=".81" stop-color="#ffdb9b" stop-opacity=".71"/>
+                          <stop offset="1" stop-color="#ff7a37" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="vision-web-red" href="#vision-red" gradientTransform="rotate(120 256 292)"/>
+                        <linearGradient id="vision-web-silk" href="#vision-silk" gradientTransform="rotate(120 256 292)"/>
+                        <radialGradient id="vision-web-light" href="#vision-light" gradientTransform="rotate(120 256 292)"/>
+                        <linearGradient id="vision-web-glint" href="#vision-glint" gradientTransform="rotate(120 256 292)"/>
+                        <linearGradient id="vision-games-red" href="#vision-red" gradientTransform="rotate(240 256 292)"/>
+                        <linearGradient id="vision-games-silk" href="#vision-silk" gradientTransform="rotate(240 256 292)"/>
+                        <radialGradient id="vision-games-light" href="#vision-light" gradientTransform="rotate(240 256 292)"/>
+                        <linearGradient id="vision-games-glint" href="#vision-glint" gradientTransform="rotate(240 256 292)"/>
+                        <linearGradient id="vision-edge" x1="0" y1="0" x2=".5" y2="1">
+                          <stop stop-color="#ff5f47" stop-opacity="0"/>
+                          <stop offset=".65" stop-color="#ff8a5d" stop-opacity=".68"/>
+                          <stop offset="1" stop-color="#ffad5f" stop-opacity="0"/>
+                        </linearGradient>
+
+                        <radialGradient id="vision-ember" gradientUnits="userSpaceOnUse" cx="244" cy="249" r="145">
+                          <stop stop-color="#ffed91"/>
+                          <stop offset=".28" stop-color="#ffab26"/>
+                          <stop offset=".58" stop-color="#ff4624"/>
+                          <stop offset=".8" stop-color="#ff1e17" stop-opacity=".92"/>
+                          <stop offset="1" stop-color="#ff2715" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="vision-flame" gradientUnits="userSpaceOnUse" x1="250" y1="213" x2="267" y2="308">
+                          <stop stop-color="#ffdf65"/>
+                          <stop offset=".35" stop-color="#ffb91f"/>
+                          <stop offset=".69" stop-color="#ff841b"/>
+                          <stop offset="1" stop-color="#ff301b"/>
+                        </linearGradient>
+
+                        <!-- Each fold and its cutouts share one silhouette. -->
+                        <path id="vision-apps-fold" fill-rule="evenodd" d="
+                            M173 115 L216 40 Q233 10 261 26 L303 50 Q331 66 315 94 L290 137
+                            C258 189 198 192 208 255 Q186 234 201 198 C158 257 109 341 191.05 357.5
+                            C137.93 357.5 36.32 351.5 173 115Z
+                            M178 151 L225 57 Q236 35 256 46 L286 63 Q305 74 293 94
+                            L278 118 Q296 84 280 75 Q275 72 272 77 Q269 82 263 79 L245 68 Q240 65 242 60 C245 53 238 57 230 70Z"/>
+                        <path id="vision-games-fold" fill-rule="evenodd" d="
+                            M175 432 C112 432 105 477 62 477 C7 477 14 390 46 335 L173 115
+                            C58 339 131 347 191.05 357.5
+                            C251 368 207 337 174 265 C220 321 276 307 312 246 C300 304 224 356 270 362
+                            C294 365 333 346 345 315 C387 388 337 432 265 432Z
+                            M78 354 Q78 350 82 350H90 Q94 350 94 354V364 Q94 369 99 369H109 Q113 369 113 373V381
+                            Q113 385 109 385H99 Q94 385 94 390V400 Q94 404 90 404H82 Q78 404 78 400V390
+                            Q78 385 73 385H63 Q59 385 59 381V373 Q59 369 63 369H73 Q78 369 78 364Z
+                            M65 456 C92 415 148 443 159 367 C136 419 82 399 65 456Z"/>
+                        <path id="vision-web-fold" fill-rule="evenodd" d="
+                            M303 50 C325 63 327 81 362 141 L477 340 C521 415 450 501 370 459 C334 440 298 432 248 432
+                            L316 389 Q367 380 345 315
+                            C311 279 337 235 306 209 Q301 240 276 251 C293 213 253 193 276 141 L267 139 L307 86Z
+                            M339 272 C364 332 444 285 464 365 C477 417 435 455 387 445 C457 440 468 351 404 335 C365 325 349 322 339 272Z
+                            M365 399 C359 373 376 347 396 344 Q381 362 385 392Z
+                            M399 386 Q395 362 409 346 Q424 349 434 364 Q417 379 399 386Z
+                            M404 400 Q423 392 439 377 Q446 407 419 425 Q410 415 404 400Z
+                            M371 412 L390 405 Q395 419 408 431 Q385 432 371 412Z"/>
+                      </defs>
+
+                      <g class="vision-fold" data-fold="web">
+                        <circle class="fold-hit" cx="404" cy="388" r="57"/>
+                        <use href="#vision-web-fold" class="fold-hit"/>
+                        <use href="#vision-web-fold" fill="url(#vision-web-red)"/>
+                        <use href="#vision-web-fold" fill="url(#vision-web-silk)"/>
+                        <use href="#vision-web-fold" fill="url(#vision-web-light)"/>
+                        <path fill="url(#vision-web-glint)" d="M322 84 C360 161 457 307 476 347 C512 422 440 482 381 460 C421 473 509 427 461 336 C420 260 367 163 322 84Z"/>
+                      </g>
+                      <g class="vision-fold" data-fold="games">
+                        <circle class="fold-hit" cx="86" cy="377" r="46"/>
+                        <use href="#vision-games-fold" class="fold-hit"/>
+                        <use href="#vision-games-fold" fill="url(#vision-games-red)"/>
+                        <use href="#vision-games-fold" fill="url(#vision-games-silk)"/>
+                        <use href="#vision-games-fold" fill="url(#vision-games-light)"/>
+                        <use href="#vision-games-fold" fill="url(#vision-ember)"/>
+                        <path fill="url(#vision-games-glint)" d="M26 399 C19 445 39 479 75 472 C41 465 39 425 47 387 C54 350 75 327 101 326 C68 321 33 351 26 399Z"/>
+                      </g>
+                      <g class="vision-fold" data-fold="apps">
+                        <circle class="fold-hit" cx="245" cy="95" r="50"/>
+                        <use href="#vision-apps-fold" class="fold-hit"/>
+                        <use href="#vision-apps-fold" fill="url(#vision-red)"/>
+                        <use href="#vision-apps-fold" fill="url(#vision-silk)"/>
+                        <use href="#vision-apps-fold" fill="url(#vision-light)"/>
+                        <path fill="url(#vision-glint)" d="M106 253 C118 210 149 166 219 40 Q233 15 260 29 L297 50 Q239 18 216 64 C151 178 158 225 106 253Z"/>
+                      </g>
+
+                      <g class="vision-spark">
+                      <!-- The central flame also forms the head between the two raised arms. -->
+                      <path fill="url(#vision-flame)" d="M261 209 C235 246 285 252 258 279 C226 304 197 254 261 209Z"/>
+                      <path fill="#fff8b4" opacity=".6" d="M261 209 C235 246 285 252 258 279 C272 258 226 246 261 209Z"/>
+                      </g>
+                      <path fill="url(#vision-edge)" d="M334 250 C350 324 430 266 461 350 C435 286 345 330 334 250Z"/>
+                      <path fill="url(#vision-edge)" d="M78 465 C101 429 152 439 169 376 C152 448 104 430 78 465Z"/>
+            </svg>
+            <div class="vision-switches" role="group" aria-label="أضلاع المثلث الأحمر" hidden>
+                <button type="button" data-side="apps" aria-controls="vision-apps"><i class="bx bx-mobile-alt" aria-hidden="true"></i>التطبيقات</button>
+                <button type="button" data-side="web" aria-controls="vision-web"><i class="bx bx-laptop" aria-hidden="true"></i>المواقع</button>
+                <button type="button" data-side="games" aria-controls="vision-games"><i class="bx bx-joystick" aria-hidden="true"></i>الألعاب</button>
+            </div>
+        </div>
+        <p class="vision-motto">ثلاثة أضلاع، طاقة واحدة، وإبداع بلا حدود.</p>
+
+        <div class="vision-content" aria-live="polite">
+            <article id="vision-apps">
+                <div class="vision-intro">
+                    <h3>تطبيقات الهواتف</h3>
+                    <p>نصمّم واجهات الهواتف ونربطها بالخرائط وقواعد البيانات والإشعارات الفورية.</p>
+                    <ul dir="ltr" aria-label="التقنيات المستخدمة">
+                        <li><img src="pics/tech/flutter.svg" width="18" height="18" loading="lazy" alt="">Flutter</li>
+                        <li><img src="pics/tech/firebase.svg" width="18" height="18" loading="lazy" alt="">Firebase</li>
+                        <li><img src="pics/tech/figma.svg" width="18" height="18" loading="lazy" alt="">Figma</li>
+                    </ul>
+                </div>
+                <a href="pages/projects.html#work-dari">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="m4 19 16-14 16 14M9 17v17h22V17M16 34V23h8v11M27 10V6h4v8"/><circle cx="20" cy="15" r="2"/></svg>
+                    <span><strong>تطبيق داري</strong>جولات عقارية ثلاثية الأبعاد</span>
+                </a>
+                <a href="pages/projects.html#work-chef">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 29h32M7 29a13 13 0 0 1 26 0M11 33h18M13 23q1-3 5-4M20 16v-4M17 12h6M11 11q-3-2 0-5M29 11q-3-2 0-5"/></svg>
+                    <span><strong>تطبيق شيف</strong>طلبات المطاعم عبر رمز&nbsp;QR</span>
+                </a>
+            </article>
+            <article id="vision-web">
+                <div class="vision-intro">
+                    <h3>تصميم المواقع وتطويرها</h3>
+                    <p>نبني متاجر ومنصات متجاوبة مع شاشات الهواتف، ونطوّر لوحات الإدارة ونربط بوابات الدفع.</p>
+                    <ul dir="ltr" aria-label="التقنيات المستخدمة"><li>React.js</li><li>ASP.NET</li><li>SQL Server</li></ul>
+                </div>
+                <a href="pages/projects.html#work-perfume-store">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="14" width="24" height="22" rx="5"/><path d="M16 14V9h8v5M14 5h12v4H14zM13 20h14v10H13zM20 22l3 5h-6zM29 9l5-2M29 11l6 1"/></svg>
+                    <span><strong>متجر العطور</strong>واجهة تسوّق ولوحة إدارة</span>
+                </a>
+                <a href="pages/projects.html#work-mahara">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="22" rx="4"/><path d="M14 11V8q0-3 3-3h6q3 0 3 3v3M4 18q16 9 32 0M17 22v4h6v-4"/></svg>
+                    <span><strong>منصة مهارة</strong>سوق للعمل الحر ومحادثات فورية</span>
+                </a>
+            </article>
+            <article id="vision-games">
+                <div class="vision-intro">
+                    <h3>الألعاب والتجارب التفاعلية</h3>
+                    <p>نصمّم تحديات يتنافس فيها اللاعبون لحظيًا، ونبني عوالم ثلاثية الأبعاد يمكن استكشافها من المتصفح.</p>
+                    <a class="game-request" href="pages/game-order.html">طلب تطوير لعبة</a>
+                    <ul dir="ltr" aria-label="التقنيات المستخدمة"><li><img src="pics/tech/unity.svg" width="18" height="18" loading="lazy" alt="">Unity</li><li>Three.js</li><li>WebGL</li></ul>
+                </div>
+                <a href="pages/projects.html#work-code-clash">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11C13 11 8 6 5 20S6 36 12 30l4-4h8l4 4c6 6 10 4 7-10s-8-9-15-9ZM10 19h7m-3.5-3.5v7M25 21h.5M29 17h.5"/></svg>
+                    <span><strong dir="ltr">Code-Clash</strong>منافسات برمجية ولوحة صدارة</span>
+                </a>
+                <a href="pages/projects.html#work-museum">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 15 20 5l17 10zM8 19v11m8-11v11m8-11v11m8-11v11M5 31h30M3 35h34"/><circle cx="20" cy="11" r="1"/></svg>
+                    <span><strong>المتحف الافتراضي</strong>جولة تفاعلية بين المعروضات</span>
+                </a>
+            </article>
+        </div>
+    </section>
 
     <section id="services">
         <h1 class="sub-title">خدماتنا <span class="cyber-text">المتميزة</span></h1>
@@ -147,6 +355,74 @@
         </div>
     </section>
 
+    <section id="process" aria-labelledby="process-title">
+        <h2 class="sub-title" id="process-title">كيف <span class="cyber-text">نعمل؟</span></h2>
+        <div class="process-steps" aria-label="مراحل تنفيذ المشروع" hidden></div>
+        <div class="process-body">
+            <div class="process-pages" aria-live="polite" aria-atomic="true">
+                <article>
+                    <h3>استلام الطلب</h3>
+                    <p>اختر نوع المشروع وأرسل لنا فكرتك والموعد الذي تفضّله. إن كان لديك رسم أولي أو مثال يعجبك، شاركه معنا لتوضيح ما تتخيّله.</p>
+                    <p><strong>النتيجة</strong> وصف واضح للفكرة والهدف منها.</p>
+                </article>
+                <article>
+                    <h3>تحليل المتطلبات</h3>
+                    <p>نراجع معك من سيستخدم المشروع وما يحتاجه. نحدّد الميزات الأساسية وما يمكن تأجيله، ثم نتفق على التكلفة وموعد التسليم.</p>
+                    <p><strong>النتيجة</strong> اتفاق على نطاق المشروع وسعره ومدّته.</p>
+                </article>
+                <article>
+                    <h3>التصميم والتخطيط</h3>
+                    <p>نرسم مسار المستخدم في الموقع أو التطبيق، أو نخطّط لترابط مكوّنات الجهاز الإلكتروني. نراجع التصوّر معك قبل البدء بالتنفيذ.</p>
+                    <p><strong>النتيجة</strong> مخطط يوضّح شكل المشروع وطريقة عمله.</p>
+                </article>
+                <article>
+                    <h3>البرمجة والتطوير</h3>
+                    <p>نبني الوظائف المتفق عليها ونربط أجزاء المشروع ببعضها. في تطبيق للحجز مثلًا، نربط اختيار الموعد بحفظه وإرسال التأكيد.</p>
+                    <p><strong>النتيجة</strong> نسخة تعمل ويمكن تجربتها.</p>
+                </article>
+                <article>
+                    <h3>الاختبار والمراجعة</h3>
+                    <p>نختبر المشروع في ظروف الاستخدام المتوقّعة ونعالج الأخطاء. تجرّب النسخة بنفسك وترسل ملاحظاتك لنراجعها ضمن نطاق الاتفاق.</p>
+                    <p><strong>النتيجة</strong> نسخة جاهزة للتسليم بعد مراجعتك.</p>
+                </article>
+                <article>
+                    <h3>التسليم والدعم</h3>
+                    <p>بعد اعتماد النسخة وسداد المبلغ المتبقي، نسلّمك الملفات المتفق عليها ونوضّح طريقة التشغيل. يشمل دعم المشاريع البرمجية إصلاح أخطاء الكود الأصلي مجانًا لمدة 30 يومًا.</p>
+                    <p><strong>النتيجة</strong> ملفات المشروع وتعليمات تشغيله.</p>
+                </article>
+            </div>
+            <div class="process-controls" hidden>
+                <button type="button" data-prev><i class="bx bx-right-arrow-alt" aria-hidden="true"></i> السابقة</button>
+                <button type="button" data-forward>التالية <i class="bx bx-left-arrow-alt" aria-hidden="true"></i></button>
+                <a href="#order-options" hidden>ابدأ مشروعك <i class="bx bx-left-arrow-alt" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="technologies" aria-labelledby="tech-title">
+        <h2 id="tech-title" class="sub-title">التقنيات <span class="cyber-text">المستخدمة</span></h2>
+        <div class="tech-band">
+            <button type="button" class="tech-toggle" aria-controls="tech-window" hidden>
+                <span aria-hidden="true"></span> <span>إيقاف وعرض الكل</span>
+            </button>
+            <div class="tech-window" id="tech-window" dir="ltr">
+                <div class="tech-track" dir="ltr" lang="en">
+                    <ul class="tech-list" role="list">
+                        <li><img src="pics/tech/flutter.svg" alt="" width="48" height="48" loading="lazy">Flutter</li>
+                        <li><img src="pics/tech/python.svg" alt="" width="48" height="48" loading="lazy">Python</li>
+                        <li><img src="pics/tech/javascript.svg" alt="" width="48" height="48" loading="lazy">JavaScript</li>
+                        <li><img src="pics/tech/firebase.svg" alt="" width="48" height="48" loading="lazy">Firebase</li>
+                        <li><img src="pics/tech/arduino.svg" alt="" width="48" height="48" loading="lazy">Arduino</li>
+                        <li><img src="pics/tech/espressif.svg" alt="" width="48" height="48" loading="lazy">ESP32</li>
+                        <li><img src="pics/tech/unity.svg" alt="" width="48" height="48" loading="lazy">Unity</li>
+                        <li><img src="pics/tech/cplusplus.svg" alt="" width="48" height="48" loading="lazy">C++</li>
+                        <li><img src="pics/tech/figma.svg" alt="" width="48" height="48" loading="lazy">Figma</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="team">
         <h1 class="sub-title">أعضاء <span class="cyber-text">الفريق</span></h1>
         <div class="team">
@@ -155,7 +431,7 @@
                 data-projects='["نظام كشف التسلل بالذكاء الاصطناعي (IDS)", "خوارزمية تحليل الروابط الخبيثة", "تصميم واجهات منصة المثلث الأحمر"]'
                 data-certs='["شهادة في هندسة تعلم الآلة", "ممارس أمن سيبراني معتمد", "كورس المهارات القيادية في المشاريع التقنية"]'
                 data-tags="Python, ML, SQL, Management,C++,C#,HTML,JS">
-                <img src="pics/AZ.jpg" alt="Azad">
+                <img loading="lazy" decoding="async" width="100" height="100" src="pics/team/AZ.webp" alt="Azad">
                 <div class="text-name-job">
                     <p>المبرمج أزاد</p>
                     <p>مدير المنتج (Product Manager)</p>
@@ -168,7 +444,7 @@
                 data-projects='["بناء نظام إدارة قواعد البيانات للمتجر", "تطوير واجهة API للاتصال الآمن", "مشاركة في هاكاثون الجامعة المركزي"]'
                 data-certs='["شهادة في البرمجة كائنية التوجه (OOP)", "أساسيات أمن المعلومات"]'
                 data-tags="C++, C#, ASP.NET, Backend">
-                <img src="pics/pro.png" alt="Ali">
+                <img loading="lazy" decoding="async" width="100" height="100" src="pics/team/pro.webp" alt="Ali">
                 <div class="text-name-job">
                     <p>المبرمج علي عامر </p>
                     <p>مبرمج (Programmer)</p>
@@ -180,7 +456,7 @@
                 data-projects='["إعداد الشروط والأحكام (Terms & Conditions)", "كتابة سياسات الخصوصية وحماية البيانات", "تنظيم عقود المشاريع التقنية", "تقديم استشارات قانونية برمجية"]'
                 data-certs='["مؤتمر الذكاء الاصطناعي والابتكار 2025", "مؤتمر الناجون من الابتزاز الإلكتروني", "مؤتمر حماية حقوق المرأة والطفل", "فعاليات التوعية بالقانون الرقمي"]'
                 data-tags="Legal Tech, Intellectual Property, Privacy Policy, Digital Law,2+2=1">
-                <img src="pics/M2_l.jpg" alt="Mustafa">
+                <img loading="lazy" decoding="async" width="100" height="100" src="pics/team/M2_l.webp" alt="Mustafa">
                 <div class="text-name-job">
                     <p>القانوني مصطفى</p>
                     <p>المستشار القانوني (Legal Advisor)</p>
@@ -194,7 +470,7 @@
                 data-projects='["نظام رادار مصغر (Arduino & Processing)", "نظام التحكم بمحركات DC", "تحكم لاسلكي عبر وحدة ESP8266", "تصميم درون كشف الأعطال الحرارية"]'
                 data-certs='["شهادة في الطاقة الشمسية من UNDP", "منظم مؤتمر الذكاء الاصطناعي", "شهادة مشاركة في TEDx", "دورة أنظمة التحكم والمحركات"]'
                 data-tags="Electrical Engineering, Control Systems, Arduino, Solar Energy,The Ktlwni">
-                <img src="pics/A_K1.jpg" alt="Ali">
+                <img loading="lazy" decoding="async" width="100" height="100" src="pics/team/A_K1.webp" alt="Ali">
                 <div class="text-name-job">
                     <p>المهندس علي</p>
                     <p>مهندس أنظمة تحكم (Control Systems Engineer)</p>
@@ -206,7 +482,7 @@
                 data-projects='["تصميم مواقع ويب تفاعلية", "عروض تقديمية 2D و 3D احترافية", "تنظيم وتصميم الهوية البصرية"]'
                 data-certs='["شهادة في تصميم واجهات الويب (UI/UX)", "احتراف تصميم العروض التقديمية", "أساسيات التصميم الجرافيكي"]'
                 data-tags="Web Design, UI/UX, 2D/3D Presentations, HTML, CSS, Graphic Design">
-                <img src="pics/pro.png" alt="Fadel">
+                <img loading="lazy" decoding="async" width="100" height="100" src="pics/team/pro.webp" alt="Fadel">
                 <div class="text-name-job">
                     <p>المصمم فاضل عطا</p>
                     <p>مصمم ويب وعروض تقديمية</p>
@@ -219,7 +495,7 @@
                 data-projects='["برمجة موديل كشف الروابط المزيفة (Malicious URL Detection)", "تصميم واجهات تطبيقات ومواقع ويب احترافية", "المشاركة في هاكثونات برمجية وطنية", "تصميم عروض تقديمية إبداعية ولوحات فنية رقمية"]'
                 data-certs='["شهادة مشاركة في هاكثون مطوري البرامج", "احتراف تصميم واجهات المستخدم UI/UX", "شهادة في برمجة موديلات تعلم الآلة", "تطوير الويب المتكامل"]'
                 data-tags="UI/UX Design, PowerPoint, AI Security, Machine Learning, Web Development, Digital Art, Hackathon Participant">
-                <img src="pics/pro.png" alt="Amir">
+                <img loading="lazy" decoding="async" width="100" height="100" src="pics/team/pro.webp" alt="Amir">
                 <div class="text-name-job">
                     <p>المصمم أمير حيدر</p>
                     <p>مصمم UI/UX ومطور حلول ذكاء اصطناعي</p>
@@ -271,6 +547,40 @@
         </div>
     </section>
 
+    <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="sub-title">الأسئلة <span class="cyber-text">الشائعة</span></h2>
+        <div class="faq-list">
+            <details>
+                <summary>كم يستغرق تنفيذ مشروعي؟</summary>
+                <p>تختلف المدة حسب عدد الواجهات والميزات والتكامل مع الخدمات الأخرى. أرسل لنا فكرة المشروع والموعد الذي تفضّله، ونحدّد معك موعد التسليم بعد مراجعة المتطلبات.</p>
+            </details>
+            <details>
+                <summary>كيف تحدّدون السعر؟</summary>
+                <p>نراجع حجم العمل والتقنيات المطلوبة وموعد التسليم. في مشاريع الإلكترونيات نحسب أيضًا تكلفة القطع. يعرض نموذج البحث الأكاديمي تقديرًا أوليًا، ونتفق معك على السعر النهائي قبل البدء.</p>
+            </details>
+            <details>
+                <summary>هل يمكنني طلب تعديلات بعد التسليم؟</summary>
+                <p>يمكنك طلب ما يصل إلى ثلاث مراجعات مجانية ضمن نطاق العمل المتفق عليه. إذا أردت إضافة ميزة جديدة أو تغيير فكرة المشروع، نراجع معك التكلفة والمدة قبل تنفيذ التغيير.</p>
+            </details>
+            <details>
+                <summary>هل توفّرون دعمًا فنيًا؟</summary>
+                <p>نقدّم دعمًا فنيًا مجانيًا لمدة 30 يومًا بعد تسليم المشروع البرمجي لإصلاح أي خلل في الكود الأصلي. أرسل لنا وصف المشكلة والخطوات التي أدّت إلى ظهورها لنسهّل تشخيصها.</p>
+            </details>
+            <details>
+                <summary>هل أحصل على الكود المصدري؟</summary>
+                <p>إذا كنت تحتاج إلى الكود المصدري، اذكر ذلك في طلبك لنتفق على الملفات التي ستستلمها. نسلّم الملفات المتفق عليها بعد سداد المبلغ كاملًا، وعندها تنتقل إليك حقوق استخدام المشروع.</p>
+            </details>
+            <details>
+                <summary>كيف تتم عملية الدفع؟</summary>
+                <p>تدفع مقدمًا لا يقل عن 50٪ من قيمة المشروع لبدء العمل. وبعد أن تطّلع على نسخة تجريبية، تسدّد المبلغ المتبقي قبل استلام الملفات النهائية. راجع <a href="pages/legal.html">شروط الدفع والاسترداد</a> لمزيد من التفاصيل.</p>
+            </details>
+            <details>
+                <summary>هل يمكن تنفيذ مشروع مستعجل؟</summary>
+                <p>اذكر أقرب موعد تحتاج فيه إلى المشروع وحدّد الميزات الضرورية. نراجع جدول الفريق ونخبرك بما يمكن إنجازه في الوقت المتاح وأي تكلفة إضافية قبل تأكيد الطلب.</p>
+            </details>
+        </div>
+    </section>
+
     <template id="reviewCard">
         <div class="review-card">
             <i class="bx bxs-quote-right" style="font-size:35px; color:rgba(212,175,55,0.15); margin-bottom:10px"></i>
@@ -290,10 +600,10 @@
         </div>
     </template>
 
-    <div id="reviewModal" class="cv-modal">
+    <div id="reviewModal" role="dialog" aria-modal="true" aria-label="إضافة تقييم" class="cv-modal">
         <div class="cv-content dossier-layout"
             style="flex-direction: column; max-width: 500px; padding: 30px; gap: 15px;">
-            <span class="close-cv" id="closeReviewModal">&times;</span>
+            <button type="button" class="close-cv" id="closeReviewModal" aria-label="إغلاق التقييم">&times;</button>
             <h2 style="color: #d4af37; margin-bottom: 10px; border-bottom: 1px dashed #333; padding-bottom: 10px;">إضافة
                 تقييم جديد</h2>
 
@@ -329,14 +639,14 @@
 
     <section class="contact" id="contact">
         <div class="contact-text">
-            <h2 class="cyber-text">تواصل <span>معنا</span></h2>
+            <h2>تواصل <span class="cyber-text">معنا</span></h2>
             <p>تواصل معنا عبر النموذج أو من خلال أرقامنا وحساباتنا الرسمية.</p>
             <p>📧 redtriangleteamrtt@gmail.com</p>
             <p>📞 07750828279</p>
             <div class="contact-icons">
-                <a href="#"><i class="bx bxl-facebook"></i></a>
-                <a href="https://www.instagram.com/2azd0/" target="_blank" rel="noopener noreferrer"><i class="bx bxl-instagram"></i></a>
-                <a href="https://t.me/ll0_n" target="_blank" rel="noopener noreferrer"><i class="bx bxl-telegram"></i></a>
+                <a href="#" aria-label="فيسبوك"><i class="bx bxl-facebook"></i></a>
+                <a href="https://www.instagram.com/2azd0/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام"><i class="bx bxl-instagram"></i></a>
+                <a href="https://t.me/ll0_n" target="_blank" rel="noopener noreferrer" aria-label="تيليغرام"><i class="bx bxl-telegram"></i></a>
             </div>
         </div>
 
@@ -352,25 +662,25 @@
     <div class="last-text">
     </div>
     <a href="https://wa.me/9647750828279?text=مرحباً فريق Red Triangle، لدي استفسار بخصوص خدماتكم."
-        class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
+        class="floating-whatsapp" aria-label="تواصل عبر واتساب" target="_blank" rel="noopener noreferrer">
         <i class='bx bxl-whatsapp'></i>
     </a>
+    <script src="js/home.js"></script>
     <script src="js/main.js"></script>
     <script src="js/neural_network.js"></script>
     <script src="js/cyber-text.js"></script>
     <script src="js/team.js"></script>
     <script src="js/requests.js"></script>
     <script src="js/reviews.js"></script>
-<script src="js/anti-inspect.js"></script>
 
-    <div id="cvModal" class="cv-modal">
+    <div id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvName" class="cv-modal">
         <div class="cv-content dossier-layout">
 
-            <span class="close-cv">&times;</span>
+            <button type="button" class="close-cv" aria-label="إغلاق الملف">&times;</button>
 
             <div class="dossier-sidebar">
                 <div class="profile-pic-wrapper">
-                    <img id="cvImage" src="" alt="Profile">
+                    <img id="cvImage" alt="Profile">
                 </div>
                 <h2 id="cvName">الاسم</h2>
                 <p id="cvRole" style="color: #a0a0a0; font-size: 14px; margin-bottom: 15px;">الدور</p>
@@ -396,7 +706,7 @@
         </div>
     </div>
 
-    <div id="cyberToast" class="cyber-toast">
+    <div id="cyberToast" class="cyber-toast" role="status">
         <div class="toast-icon"><i class='bx bx-check-shield'></i></div>
         <div class="toast-message" id="toastMessage">تمت العملية بنجاح!</div>
     </div>
@@ -421,13 +731,17 @@
                 <li><a href="#services">أنظمة الذكاء الاصطناعي والأمن</a></li>
                 <li><a href="#services">هندسة الأردوينو والأنظمة المدمجة</a></li>
                 <li><a href="#services">البحوث الأكاديمية والترجمة الطبية</a></li>
+                <li><a href="#vision">ثلاثة أضلاع، رؤية واحدة</a></li>
+                <li><a href="#technologies">التقنيات المستخدمة</a></li>
+                <li><a href="#process">كيف نعمل؟</a></li>
             </ul>
         </div>
 
         <div class="footer-col">
             <h4>روابط هامة</h4>
             <ul class="footer-list">
-                <li><a href="pages/projects.html">أرشيف العمليات (Portfolio)</a></li>
+                <li><a href="pages/projects.html">معرض الأعمال</a></li>
+                <li><a href="#faq">الأسئلة الشائعة</a></li>
                 <li><a href="pages/legal.html">الشروط والأحكام وسياسة الخصوصية</a></li>
                 <li><a href="pages/post-office-game-privacy.html">سياسة خصوصية لعبة خلف شباك البريد</a></li>
                 <li><a href="#contact">طلب استشارة مجانية</a></li>
@@ -447,5 +761,4 @@
         <p style="font-size: 10px; color: #555; margin-top: 5px;">تم التطوير بواسطة مهندسي الفريق</p>
     </div>
 
-    <a href="#" class="back-to-top"><i class='bx bx-up-arrow-alt'></i></a>
 </footer>

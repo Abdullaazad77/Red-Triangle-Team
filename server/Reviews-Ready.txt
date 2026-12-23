@@ -297,13 +297,18 @@ const RequestGuard = (() => {
         return data;
     }
 
-    function read(event, endpoint) {
+    function read(event, endpoint, readService) {
         const body = event && event.postData && event.postData.contents;
         const maximum = endpoint === 'orders' ? 4 * Math.ceil(maxFile / 3) + 65536 : 24000;
         if (typeof body !== 'string' || body.length > maximum) invalid();
         let d;
         try { d = JSON.parse(body); } catch { invalid(); }
         if (!d || typeof d !== 'object' || Array.isArray(d) || d.bot_catcher || d.orderWebsite) invalid();
+        if (endpoint === 'orders' && d.action === 'service_order') {
+            if (!readService || body.length > 24000) invalid();
+            return readService(d, {text, invalid, reserve});
+        }
+        if (endpoint === 'orders' && d.action !== undefined) invalid();
         if (endpoint === 'orders') return order(d);
         if (endpoint === 'reviews') return review(d);
         invalid();

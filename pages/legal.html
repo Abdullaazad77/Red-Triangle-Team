@@ -6,19 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>السياسات والشروط | المثلث الأحمر</title>
     <link rel="icon" type="image/png" sizes="192x192" href="../pics/red-triangle-icon.png">
+    <link rel="stylesheet" href="../fonts/tajawal.css">
     <link rel="stylesheet" href="../css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <link rel="stylesheet" href="../fonts/icons.css">
+    <link rel="stylesheet" href="../css/language.css">
+    <link rel="stylesheet" href="../css/effects.css">
+    <script defer src="../js/effects.js"></script>
+    <script defer src="../js/language.js" data-page="legal"></script>
 </head>
 
 <body class="legal-page">
 
     <header class="header">
         <a class="logo" href="../index.html" aria-label="المثلث الأحمر — الرئيسية"><img id="triangle" src="../pics/red-triangle.svg" width="48" height="48" alt=""></a>
+        <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
         <a href="../index.html" style="color:#d4af37; text-decoration:none; font-weight:bold; font-size: 20px;">
             العودة للرئيسية <i class='bx bx-arrow-back'></i>
         </a>
     </header>
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
     <div class="legal-container">
         <div style="text-align: center; margin-bottom: 30px;">
@@ -137,9 +143,9 @@
                 <h3>4. إرسال الطلبات والخدمات الخارجية</h3>
                 <ul>
                     <li>نستخدم Google Apps Script لاستقبال طلبات البحوث ومرفقاتها والتقييمات والتصويتات. قد يظهر اسمك وصفتك ونص التقييم للزوار بعد المراجعة. يمكنك استخدام الحروف الأولى من اسمك.</li>
-                    <li>تُجهَّز طلبات المواقع والتطبيقات والإلكترونيات في متصفحك. عند فتح الرسالة الجاهزة تنتقل التفاصيل إلى واتساب ضمن الرابط وقد تُحفظ في سجل المتصفح. يمكنك فتح محادثة فارغة بدلًا من ذلك. يصل الطلب للفريق عند ضغط إرسال داخل واتساب.</li>
+                    <li>عند إرسال طلب موقع أو تطبيق أو لعبة أو مشروع إلكتروني، نستخدم Google Apps Script لحفظ بيانات الاتصال وتفاصيل المشروع في ورقة مخصصة للخدمة داخل Google Sheets. يمكنك اختيار واتساب بدلًا من الحفظ. فتح المسودة ينقل التفاصيل إلى رابط واتساب وقد تبقى في سجل المتصفح.</li>
                     <li>نستخدم Google Analytics وMicrosoft Clarity على الرئيسية والمدونة لدراسة استخدام الموقع. نطلب إخفاء محتوى النماذج في تسجيلات Clarity، ولا نحمّل أدوات القياس في صفحات الطلبات.</li>
-                    <li>يحتفظ المتصفح محليًا بمؤشر للتصويت السابق للحدّ من التكرار. تجنّب مشاركة كلمات المرور أو المفاتيح الخاصة أو بيانات الدفع في الرسائل والمرفقات.</li>
+                    <li>يحتفظ المتصفح محليًا بتفضيل اللغة ومؤشر للتصويت السابق للحدّ من التكرار. تجنّب مشاركة كلمات المرور أو المفاتيح الخاصة أو بيانات الدفع في الرسائل والمرفقات.</li>
                 </ul>
             </div>
 
@@ -154,7 +160,6 @@
     <script src="../js/main.js"></script>
     <script src="../js/matrix_rain.js"></script>
     <script src="../js/cyber-text.js"></script>
-    <script src="../js/portfolio.js"></script>
     <script src="../js/legal.js"></script>
 </body>
 

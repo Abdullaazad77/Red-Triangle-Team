@@ -1,6 +1,7 @@
 // Same Apps Script endpoints and payloads. Never retry a POST with unknown outcome.
 const requestTools = (() => {
-    async function send(url, data, timeout = 45000, onRejected) {
+    const ordersUrl = "https://script.google.com/macros/s/AKfycbxY0JJ4KT1RpYPEjwaLeuU3FLJM9-aBUzdlIg8MGLCUwuAyBRiKjkgGEMq8NeUQ7Uf1/exec";
+    async function send(url, data, timeout = 45000, onRejected, confirm) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeout);
         try {
@@ -14,6 +15,11 @@ const requestTools = (() => {
             });
             if (!response.ok) return false;
             const body = await response.text();
+            if (confirm) {
+                const result = JSON.parse(body);
+                if (result?.success === false) onRejected?.(result.reason);
+                return confirm(result);
+            }
             if (/^(success|ok)$/i.test(body.trim())) return true;
             const result = JSON.parse(body);
             if (typeof result === 'string') return /^(success|ok)$/i.test(result.trim());
@@ -36,5 +42,5 @@ const requestTools = (() => {
         const text = value.trim();
         return text.startsWith('=') ? "'" + text : text;
     }
-    return { send, sheetText };
+    return { send, sheetText, ordersUrl };
 })();

@@ -4,21 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مقارنة Random Forest و XGBoost | المثلث الأحمر</title>
+    <title>كيف تتجنب الاستلال في بحث التخرج؟ | المثلث الأحمر</title>
     <link rel="icon" type="image/png" sizes="192x192" href="../pics/red-triangle-icon.png">
+    <link rel="stylesheet" href="../fonts/tajawal.css">
     <link rel="stylesheet" href="../css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <link rel="stylesheet" href="../fonts/icons.css">
+    <link rel="stylesheet" href="../css/language.css">
+    <link rel="stylesheet" href="../css/effects.css">
+    <script defer src="../js/effects.js"></script>
+    <script defer src="../js/language.js" data-page="article-2"></script>
 </head>
 
 <body class="article-page">
 
     <header class="header">
         <a class="logo" href="../index.html" aria-label="المثلث الأحمر — الرئيسية"><img id="triangle" src="../pics/red-triangle.svg" width="48" height="48" alt=""></a>
+        <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
         <a href="../index.html" style="color:#d4af37; text-decoration:none; font-weight:bold; font-size: 20px;">
             العودة للرئيسية <i class='bx bx-arrow-back'></i>
         </a>
     </header>
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
     <main class="article-container"
         style="padding-top: 120px; max-width: 800px; margin: 0 auto 50px; padding-left: 20px; padding-right: 20px;">
@@ -71,7 +77,6 @@
     <script src="../js/main.js"></script>
     <script src="../js/particles.js"></script>
     <script src="../js/cyber-text.js"></script>
-    <script src="../js/portfolio.js"></script>
 
 </body>
 

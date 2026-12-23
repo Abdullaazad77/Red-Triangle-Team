@@ -416,28 +416,3 @@ function triggerEasterEgg(level) {
         setTimeout(() => overlay.remove(), 800);
     }, duration);
 }
-
-// الانتظار حتى تكتمل تحميل كافة عناصر الصفحة
-window.addEventListener('load', function () {
-
-    // استخدمنا setTimeout هنا فقط لمحاكاة وقت التحميل (مثلاً ثانيتين) 
-    // إذا كنت تجلب بيانات من Google Sheets، يمكنك وضع هذه الأسطر داخل دالة الـ fetch بدلاً من setTimeout
-    setTimeout(() => {
-        const skeleton = document.getElementById('skeleton-container');
-        const realContent = document.getElementById('real-content');
-
-        if (skeleton && realContent) {
-            skeleton.style.display = 'none'; // إخفاء الهيكل
-
-            // إظهار المحتوى الحقيقي (إذا كان شبكة نستخدم grid، وإذا كان نصاً نستخدم block)
-            realContent.style.display = 'grid'; // أو 'block' حسب تصميمك
-
-            // إضافة حركة ظهور خفيفة للمحتوى الحقيقي (اختياري لجمالية أكثر)
-            realContent.style.opacity = '0';
-            setTimeout(() => {
-                realContent.style.transition = 'opacity 0.5s ease';
-                realContent.style.opacity = '1';
-            }, 50);
-        }
-    }, 2000); // 2000 ملي ثانية = ثانيتين
-});

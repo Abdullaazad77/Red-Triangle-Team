@@ -6,22 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>خطأ 404 - مسار مفقود | المثلث الأحمر</title>
     <link rel="icon" type="image/png" sizes="192x192" href="/pics/red-triangle-icon.png">
-    <link rel="stylesheet" href="css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" rel='stylesheet'>
+    <link rel="stylesheet" href="/fonts/tajawal.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/fonts/icons.css">
     <style>
         .error-page {
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 24px 16px;
             background-color: var(--bg-color);
             text-align: center;
-            overflow: hidden;
+            overflow-wrap: anywhere;
             position: relative;
         }
 
         .error-code {
-            font-size: 150px;
+            font-size: clamp(80px, 32vw, 150px);
             font-weight: 800;
             color: #ff0000;
             text-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
@@ -56,16 +59,21 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/language.css">
+    <link rel="stylesheet" href="/css/effects.css">
+    <script defer src="/js/effects.js"></script>
+    <script defer src="/js/language.js" data-page="404"></script>
 </head>
 
 <body class="error-page">
+    <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
     <div style="z-index: 10;">
         <h1 class="error-code">404</h1>
         <h2 style="color: #d4af37; margin-bottom: 20px; font-size: 30px;">SYSTEM BREACH / FILE NOT FOUND</h2>
         <p style="color: #aaa; font-size: 18px; margin-bottom: 40px; max-width: 500px; line-height: 1.6;">
             عذراً، يبدو أنك حاولت الوصول إلى مسار غير موجود في خوادمنا، أو أن الملف قد تم تشفيره.
         </p>
-        <a href="index.html" class="btn-box" style="padding: 15px 40px; font-size: 20px;">
+        <a href="/index.html" class="btn-box" style="padding: 15px 40px; font-size: 20px;">
             <i class='bx bx-radar'></i> العودة إلى القاعدة الرئيسية
         </a>
     </div>

@@ -18,6 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const cvTags = document.getElementById('cvTags');
 
     teamCards.forEach(card => {
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                card.click();
+            }
+        });
         card.addEventListener('click', function () {
             // جلب البيانات من البطاقة
             const imgSrc = this.querySelector('img').src;

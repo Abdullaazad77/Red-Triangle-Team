@@ -1,5 +1,5 @@
 
-// خادم طلبات البحوث فقط. نسخة Orders-Ready.txt تشمل RequestGuard بالكامل، لا تضفه مرتين.
+// خادم البحوث وطلبات المشاريع. نسخة Orders-Ready.txt تشمل جميع الأجزاء المطلوبة.
 // للتجهيز الأول، اترك ثوابت SHEET_NAME وEMAIL_TO وDRIVE_FOLDER_ID القديمة أعلى هذا الملف.
 // شغّل setupOrders من المحرر ثم احذف الثوابت الثلاثة بعد نجاح التجهيز.
 
@@ -152,7 +152,8 @@ function saveOrder_(target, data, key) {
 
 function doPost(e) {
     try {
-        const data = RequestGuard.read(e, 'orders');
+        const data = RequestGuard.read(e, 'orders', readServiceOrder_);
+        if (data.action === 'service_order') return saveServiceOrder_(data);
         const target = orderTarget_(PropertiesService.getScriptProperties().getProperties());
         const saved = saveOrder_(target, data, orderKey_(data));
         if (saved.reason) return RequestGuard.reply(false, saved.reason);

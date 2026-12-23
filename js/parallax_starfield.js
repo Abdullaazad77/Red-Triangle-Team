@@ -40,6 +40,9 @@ class WarpStar {
         let px = (this.x / (this.z + 15)) * canvas.width + centerX;
         let py = (this.y / (this.z + 15)) * canvas.height + centerY;
 
+        // Skip fully clipped rays. The tail is always closer to the centre.
+        if (px < -2 || px > canvas.width + 2 || py < -2 || py > canvas.height + 2) return;
+
         // رسم الخط مباشرة بدون shadowBlur
         ctx.beginPath();
         ctx.strokeStyle = this.color;
@@ -67,18 +70,30 @@ function animate() {
         star.update();
         star.draw();
     }
-    requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
 }
 
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let frame;
+function startStars() {
+    cancelAnimationFrame(frame);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (motion.matches) return;
     init();
     animate();
 }
+motion.addEventListener('change', startStars);
+startStars();
 
 window.addEventListener('resize', () => {
+    if (canvas.width === innerWidth && canvas.height === innerHeight) return;
+    const widthChanged = canvas.width !== innerWidth;
+    const ratio = innerHeight / canvas.height;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     centerX = canvas.width / 2;
     centerY = canvas.height / 2;
-    init();
+    if (motion.matches) return;
+    if (widthChanged) init();
+    else stars.forEach(star => star.y *= ratio);
 });

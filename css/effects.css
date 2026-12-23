@@ -1,0 +1,97 @@
+/* Reading controls sit opposite the WhatsApp shortcut in either language. */
+.reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    pointer-events: none;
+    z-index: 10001;
+    background: linear-gradient(90deg,#f9dc79,#d4af37);
+    transform-origin: right;
+    transform: scaleX(0);
+}
+html[dir="ltr"] .reading-progress { transform-origin: left; }
+.back-to-top:not([hidden]) {
+    position: fixed;
+    z-index: 90;
+    left: max(24px,env(safe-area-inset-left));
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side,#191813 88%,transparent 92%),
+                conic-gradient(#f1ce5f var(--progress,0%),#504730 0);
+    color: #f1ce5f;
+    box-shadow: 0 4px 18px #0007;
+    cursor: pointer;
+}
+.back-to-top::before, .back-to-top::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: solid currentColor;
+}
+.back-to-top::before { width: 10px; height: 10px; border-width: 2px 2px 0 0; transform: translate(-50%,-55%) rotate(-45deg); }
+.back-to-top::after { height: 16px; border-width: 0 0 0 2px; transform: translate(-50%,-45%); }
+.back-to-top:hover { color: white; }
+.back-to-top:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+body:has(.cv-modal.show,dialog[open],.nav-toggle[aria-expanded=true]) .back-to-top { visibility: hidden; }
+@media (max-width: 900px) {
+    .back-to-top:not([hidden]) {
+        width: 44px;
+        height: 44px;
+        left: max(10px,env(safe-area-inset-left));
+        bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+    body:has(input:focus,textarea:focus,select:focus) .back-to-top,
+    .back-to-top.obstructing { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-arrival::before, .page-departure::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 100%,#570910,transparent 70%),#090909;
+        visibility: hidden;
+        animation: arrival .24s ease-out;
+    }
+    .page-departure::before { animation: departure .35s ease-in-out; }
+    @keyframes departure {
+        from, to { visibility: visible; opacity: 0; }
+        40% { opacity: .6; }
+    }
+    @keyframes arrival { from { visibility: visible; opacity: .58; } to { visibility: visible; opacity: 0; } }
+    .enter-view { animation: enter-section .44s cubic-bezier(.2,.7,.35,1); }
+    @keyframes enter-section { from { opacity: .25; translate: 0 12px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .services-list > div { position: relative; transition: transform .22s, border-color .22s, box-shadow .22s; }
+    .services-list > div.card-lit, .projects-grid .project-card.card-lit {
+        transform: perspective(1000px) translateY(-4px) rotateX(var(--pitch)) rotateY(var(--yaw));
+        border-color: #726134;
+        box-shadow: 0 10px 28px #0005;
+    }
+    @supports (mask-composite: exclude) {
+        .card-lit::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            z-index: 3;
+            padding: 2px;
+            pointer-events: none;
+            background: radial-gradient(circle 190px at var(--light-x) var(--light-y), #ffeb9b, #e3b63877 55%, transparent);
+            mask: linear-gradient(black,black) content-box, linear-gradient(black,black);
+            mask-composite: exclude;
+        }
+    }
+}

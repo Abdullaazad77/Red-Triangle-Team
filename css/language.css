@@ -1,0 +1,86 @@
+/* The language control is available on every page, including standalone policies. */
+.language-switch:not([hidden]) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex: none;
+    gap: 7px;
+    font: bold 15px/1.2 'Tajawal', sans-serif;
+    color: #d4af37;
+    background: #191919;
+    min-width: 48px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 24px;
+    border: 1px solid #d4af3780;
+    cursor: pointer;
+}
+.language-switch::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23d4af37' stroke-width='1.5' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3Cellipse cx='10' cy='10' rx='4' ry='9'/%3E%3Cpath d='M1 10h18'/%3E%3C/svg%3E");
+}
+.language-switch:is(:hover,:focus-visible) { border-color: #d4af37; color: #fff; }
+.header .language-switch { margin-inline: 18px auto; }
+.error-page .language-switch { position: absolute; inset-block-start: 16px; inset-inline-end: 16px; z-index: 3; }
+html[dir="ltr"] body { direction: ltr; }
+html[dir="ltr"] :is(.form-step h2,.form-step input[type="tel"],.dossier-main,.contact-list) { text-align: start; }
+html[dir="ltr"] .progress-bar { left: 0; right: auto; }
+html[dir="ltr"] :is(.article-body ul,.dossier-list li,.legal-section ul) { padding-inline: 20px 0; }
+html[dir="ltr"] .dossier-list li::before { left: 0; right: auto; }
+html[dir="ltr"] :is(.step-buttons,.process-controls,.submit-btn,.btn-box,.back-link) :is(.bx-right-arrow-alt,.bx-left-arrow-alt,.bx-chevron-left,.bx-chevron-right,span[aria-hidden]) { transform: scaleX(-1); }
+html[dir="ltr"] :is(.close-cv) { right: 10px; left: auto; }
+html[dir="ltr"] #reviewModal h2 { padding-inline: 0 34px; }
+html[dir="ltr"] :is(.team-card,.article-body,.service-order-page .form-step,.project-card,.footer-col,.legal-section,.contact-text,.btn-box) {
+    overflow-wrap: anywhere;
+}
+html[dir="ltr"] .article-meta { flex-wrap: wrap; }
+html[dir="ltr"] .home-content h1 { font-size: clamp(34px,4.1vw,64px); line-height: 1.12; }
+html[dir="ltr"] .home-content p { line-height: 1.55; }
+html[dir="ltr"] .navbar a { font-size: 18px; }
+@media (min-width:769px) {
+    html[dir="ltr"] :is(.btn-group, .soon-box) {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+    html[dir="ltr"] .btn-group { max-width: 480px; margin-top: 20px; }
+    html[dir="ltr"] .soon-box { grid-column: 1 / -1; }
+    html[dir="ltr"] .btn-group .btn-box {
+        margin: 0;
+        padding-inline: 6px;
+        text-align: center;
+        display: grid;
+        place-items: center;
+        font-size: clamp(15px,1.52vw,18px);
+    }
+}
+@media (min-width:1025px) {
+    .service-order-page .header > .btn-box { margin: 0; padding-block: 10px; }
+    .header #mainNav { display: flex; align-items: center; }
+    .header #mainNav a { margin-inline: clamp(6px, .85vw, 15px); }
+}
+@media (min-width:1025px) and (max-width:1200px) {
+    .header:has(#mainNav) { padding-inline: 3%; }
+    .header #mainNav a { font-size: 17px; margin-inline: 7px; }
+}
+@media (max-width:1024px) {
+    .header .language-switch { margin-inline: 4px auto; }
+    html[dir="ltr"] #mainNav { right: 5%; left: auto; }
+    html[dir="ltr"] #mainNav a { font-size: 16px; }
+}
+@media (max-width:768px) {
+    html[dir="ltr"] .home-content { text-align: center; }
+    html[dir="ltr"] .home-content h1 { font-size: clamp(23px,6.8vw,34px); }
+    html[dir="ltr"] :is(.step-buttons > button,.btn-box) { white-space: normal; line-height: 1.35; }
+    html[dir="ltr"] .step-buttons { flex-wrap: wrap; }
+    html[dir="ltr"] .step-buttons > button { flex: 1 1 auto; }
+    .site-header { flex-wrap: wrap; }
+}
+@media (max-width:410px) {
+    .header:not(:has(#mainNav)) .language-switch::before { display: none; }
+    .header:not(:has(#mainNav)) .language-switch { padding-inline: 6px; margin-inline-start: 0; }
+    .header > a:not(.logo) { padding-inline: 6px; font-size: 14px !important; }
+    .header .nav-toggle:not([hidden]) { padding-inline: 10px; }
+}

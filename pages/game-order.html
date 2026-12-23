@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب تطوير لعبة | المثلث الأحمر</title>
+    <meta name="description" content="شاركنا فكرة لعبتك والمنصات المستهدفة. نحدّد التكلفة بعد مراجعة التفاصيل.">
+    <link rel="icon" type="image/png" sizes="192x192" href="../pics/red-triangle-icon.png">
+    <link rel="stylesheet" href="../fonts/tajawal.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/service-order.css">
+    <link rel="stylesheet" href="../fonts/icons.css">
+    <script src="../js/requests.js" defer></script>
+    <script src="../js/service-order.js" defer></script>
+    <link rel="stylesheet" href="../css/language.css">
+    <link rel="stylesheet" href="../css/effects.css">
+    <script defer src="../js/effects.js"></script>
+    <script defer src="../js/language.js" data-page="game-order"></script>
+    <script defer src="../js/similar-project.js"></script>
+</head>
+<body class="service-order-page">
+    <header class="header">
+        <a class="logo" href="../index.html" aria-label="المثلث الأحمر — الرئيسية"><img id="triangle" src="../pics/red-triangle.svg" width="48" height="48" alt=""></a>
+        <button class="language-switch" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+        <a class="btn-box btn-outline" href="../index.html">العودة للرئيسية <i class="bx bx-arrow-back" aria-hidden="true"></i></a>
+    </header>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+    <main class="container-form">
+        <h1>نموذج طلب <span>تطوير لعبة</span></h1>
+        <p class="order-intro">شاركنا فكرة لعبتك والمنصات المستهدفة. نحدّد التكلفة بعد مراجعة التفاصيل. الحقول المعلّمة بـ * مطلوبة.</p>
+        <div class="progress-container" aria-label="مراحل الطلب">
+            <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+            <span class="progress-step active" aria-current="step" aria-label="1: بيانات العميل">1</span>
+            <span class="progress-step" aria-label="2: تفاصيل المشروع">2</span>
+            <span class="progress-step" aria-label="3: المراجعة والتواصل">3</span>
+        </div>
+        <noscript><p class="order-help">يحتاج النموذج إلى JavaScript. يمكنك التواصل مباشرة عبر <a href="https://wa.me/9647750828279">واتساب الفريق</a>.</p></noscript>
+        <form id="serviceOrderForm" data-kind="game" data-service="طلب تطوير لعبة">
+            <section class="form-step active-step" aria-labelledby="clientHeading">
+                <h2 id="clientHeading" tabindex="-1">الخطوة 1: بيانات العميل</h2>
+                <div class="form-group"><label for="clientName">الاسم الكامل <span aria-hidden="true">*</span></label><input type="text" id="clientName" name="clientName" data-label="الاسم الكامل" autocomplete="name" required maxlength="150" placeholder="اسمك الكامل"></div>
+                <div class="form-group"><label for="phone">رقم الهاتف <span aria-hidden="true">*</span></label><input type="tel" id="phone" maxlength="25" name="phone" data-label="رقم الهاتف" autocomplete="tel" dir="ltr" pattern="[+0-9٠-٩۰-۹ .\-]{7,25}" required placeholder="07xxxxxxxxx أو رقم دولي"></div>
+                <div class="form-group"><label for="organization">اسم الشركة أو الجهة (اختياري)</label><input type="text" id="organization" name="organization" data-label="اسم الشركة أو الجهة" maxlength="150" placeholder="اسم الجهة إن وجدت"></div>
+                <div class="step-buttons"><button type="button" class="btn-box" data-next>التالي: تفاصيل المشروع</button></div>
+            </section>
+            <section class="form-step" hidden aria-labelledby="detailsHeading">
+                <h2 id="detailsHeading" tabindex="-1">الخطوة 2: تفاصيل المشروع</h2>
+                <div class="form-group"><label for="projectName">ما اسم اللعبة أو فكرتها؟ <span aria-hidden="true">*</span></label><input type="text" id="projectName" name="projectName" data-label="ما اسم اللعبة أو فكرتها؟" maxlength="200" placeholder="مثال: مغامرة لحل الألغاز في مدينة قديمة" required></div>
+                <div class="form-group"><label for="gamePlatform">على أي منصة ستعمل اللعبة؟ <span aria-hidden="true">*</span></label><select id="gamePlatform" name="gamePlatform" data-label="على أي منصة ستعمل اللعبة؟" required><option value="">اختر إجابتك</option><option data-code="opt1">Android</option><option data-code="opt2">iOS</option><option data-code="opt3">Android و iOS</option><option data-code="opt4">الحاسوب</option><option data-code="opt5">متصفح الويب</option><option data-code="opt6">عدة منصات</option><option data-code="opt7">أحتاج إلى استشارة</option></select></div>
+                <div class="form-group"><label for="genre">ما نوع اللعبة؟ <span aria-hidden="true">*</span></label><select id="genre" name="genre" data-label="ما نوع اللعبة؟" required><option value="">اختر إجابتك</option><option data-code="opt1">ألغاز وذكاء</option><option data-code="opt2">مغامرات</option><option data-code="opt3">أكشن</option><option data-code="opt4">محاكاة</option><option data-code="opt5">تعليمية</option><option data-code="opt6">أخرى</option></select></div>
+                <div class="form-group"><label for="graphics">ما أسلوب الرسوم؟ <span aria-hidden="true">*</span></label><select id="graphics" name="graphics" data-label="ما أسلوب الرسوم؟" required><option value="">اختر إجابتك</option><option data-code="opt1">ثنائية الأبعاد</option><option data-code="opt2">ثلاثية الأبعاد</option><option data-code="opt3">مزيج من الاثنين</option><option data-code="opt4">أحتاج إلى استشارة</option></select></div>
+                <div class="form-group"><label for="players">ما نمط اللعب؟ <span aria-hidden="true">*</span></label><select id="players" name="players" data-label="ما نمط اللعب؟" required><option value="">اختر إجابتك</option><option data-code="opt1">لاعب واحد</option><option data-code="opt2">عدة لاعبين محليًا</option><option data-code="opt3">عدة لاعبين عبر الإنترنت</option><option data-code="opt4">فردي وجماعي</option><option data-code="opt5">أحتاج إلى استشارة</option></select></div>
+                <div class="form-group"><label for="gameScope">ما المطلوب تسليمه؟ <span aria-hidden="true">*</span></label><select id="gameScope" name="gameScope" data-label="ما المطلوب تسليمه؟" required><option value="">اختر إجابتك</option><option data-code="opt1">نموذج أولي قابل للعب</option><option data-code="opt2">لعبة كاملة</option><option data-code="opt3">تطوير لعبة موجودة</option><option data-code="opt4">أحتاج إلى استشارة</option></select></div>
+                <div class="form-group"><label for="requirements">كيف يلعب المستخدم وما المراحل والموارد المتوفرة؟ <span aria-hidden="true">*</span></label><textarea id="requirements" name="requirements" data-label="كيف يلعب المستخدم وما المراحل والموارد المتوفرة؟" maxlength="1500" placeholder="صف هدف اللاعب وآلية الفوز وعدد المراحل وأي رسوم أو أصوات متوفرة." required rows="5"></textarea></div>
+                <div class="form-group"><label for="budget">الميزانية التقريبية (اختياري)</label><input type="text" id="budget" name="budget" data-label="الميزانية التقريبية" maxlength="150" placeholder="مثال: 500 ألف دينار، أو تُحدد بعد الاستشارة"></div>
+                <div class="form-group"><label for="deadline">موعد التسليم المفضّل (اختياري)</label><input type="date" id="deadline" name="deadline" data-label="موعد التسليم المفضّل" placeholder=""></div>
+                <p class="order-help">الموعد المطلوب مبدئي، وتُؤكَّد إمكانية تنفيذه بعد مراجعة الفريق.</p>
+                <div class="step-buttons"><button type="button" class="btn-box btn-outline" data-back>السابق</button><button type="button" class="btn-box" data-next>التالي: مراجعة الطلب</button></div>
+            </section>
+            <section class="form-step" hidden aria-labelledby="reviewHeading">
+                <h2 id="reviewHeading" tabindex="-1">الخطوة 3: المراجعة والتواصل</h2>
+                <dl id="requestSummary" class="request-summary"></dl>
+                <p class="order-help">راجع بياناتك. عند الضغط على «إرسال الطلب» تُحفظ تفاصيله في Google Sheets لدى الفريق. ستتلقى رقم الطلب بعد تأكيد الحفظ.</p>
+                <p class="order-help">لا ترسل بيانات حساسة. يمكنك استخدام واتساب بدلًا من الحفظ، وقد تبقى تفاصيل الرسالة في سجل المتصفح. <a href="legal.html#privacy">اطّلع على الشروط وسياسة الخصوصية</a>.</p>
+                <div class="step-buttons"><button type="button" class="btn-box btn-outline" data-back>تعديل التفاصيل</button><button type="submit" class="submit-btn">إرسال الطلب</button></div>
+                <p id="requestStatus" role="status" tabindex="-1" aria-live="polite"></p>
+                <a class="btn-box" id="newRequest" href="game-order.html" hidden>بدء طلب جديد</a>
+                <button class="btn-box btn-outline" id="prepareWhatsapp" type="button">تجهيز رسالة واتساب فقط</button>
+                <a id="whatsappRequest" class="btn-box" target="_blank" rel="noopener noreferrer" hidden>فتح واتساب لإرسال الطلب <i class="bx bxl-whatsapp" aria-hidden="true"></i></a>
+                <p class="order-help">تفضّل إدخال التفاصيل بنفسك؟ <a href="https://wa.me/9647750828279" target="_blank" rel="noopener noreferrer">افتح واتساب بدون بيانات الطلب</a></p>
+            </section>
+        </form>
+    </main>
+    <script src="../js/parallax_starfield.js"></script>
+</body>
+</html>

@@ -3,8 +3,90 @@
 .service-order-page h1 { text-align: center; font-size: 36px; margin-bottom: 15px; }
 .service-order-page h1 span { color: var(--primary-gold); }
 .service-order-page .order-intro { text-align: center; color: var(--text-muted); line-height: 1.8; margin-bottom: 25px; }
-.service-order-page .quote-note { border: 1px solid var(--primary-gold); border-radius: 15px; padding: 20px; margin-bottom: 30px; text-align: center; line-height: 1.8; }
-.service-order-page .quote-note strong { color: var(--primary-gold); display: block; }
+.cost-panel {
+    --inset: clamp(12px, 3vw, 22px);
+    margin-bottom: 28px;
+    border: 1px solid #806928;
+    border-radius: 16px;
+    background: #151515;
+    text-align: start;
+}
+.cost-header {
+    position: sticky;
+    top: 94px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 14px var(--inset);
+    background: linear-gradient(115deg,#302913,#1b1915 76%);
+    border-radius: 16px 16px 0 0;
+    border-bottom: 1px solid #564822;
+    font-size: .92rem;
+}
+.cost-header output {
+    display: block;
+    color: #f3ce5e;
+    font-weight: 800;
+    font-size: clamp(19px, 5vw, 26px);
+    line-height: 1.2;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+}
+.cost-panel button {
+    background: var(--primary-gold);
+    color: #111;
+    border: 0;
+    border-radius: 30px;
+    font: inherit;
+    font-weight: 800;
+    padding: 9px 16px;
+    min-height: 44px;
+    cursor: pointer;
+}
+.cost-panel button:hover { background: #f3ce5e; }
+#estimateOptions { padding: var(--inset) var(--inset) 0; }
+#estimateOptions :is(input,select,summary,button) { scroll-margin-block-start: 100px; }
+#estimateOptions .form-group { text-align: start; margin-bottom: 18px; min-width: 0; }
+#estimateOptions .form-group :is(select,input) { width: 100%; min-width: 0; padding: 12px; }
+#estimateOptions input:invalid + small { color: #ffb3a7; }
+.cost-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    cursor: pointer;
+    border: 1px solid #393939;
+    background: #1e1e1e;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+.cost-choice:has(:checked) { border-color: var(--primary-gold); background: #2a2417; }
+.cost-choice input { width: 19px; height: 19px; flex: none; accent-color: var(--primary-gold); }
+.cost-choice bdi { margin-inline-start: auto; color: #e8c963; white-space: nowrap; font-size: .9rem; }
+.cost-breakdown { margin-top: 12px; }
+.cost-breakdown summary { color: var(--primary-gold); padding: 12px 0; cursor: pointer; font-weight: bold; }
+.cost-breakdown dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding-bottom: 12px; }
+.cost-breakdown dd { margin: 0; text-align: end; color: #e8c963; }
+.cost-panel p { color: #bfbcb3; font-size: .92rem; line-height: 1.55; }
+.cost-notice { padding: 12px var(--inset); }
+#finishEstimate { width: 100%; margin-top: 16px; }
+#serviceOrderForm:not([data-kind="game"]) .request-summary dd:last-child { font-size: 1.35rem; font-weight: bold; }
+@media (max-width:1024px) {
+    .cost-header { top: 68px; padding-block: 10px; }
+}
+@media (max-width:480px) {
+    .cost-panel { margin-inline: -5px; }
+    .cost-header button { padding-inline: 10px; }
+    .cost-choice { font-size: .92rem; padding-inline: 8px; gap: 7px; }
+    .cost-choice bdi { font-size: .82rem; }
+    #estimateOptions .form-group select { padding-inline: 6px; }
+}
+@media (max-height:420px) {
+    .cost-header { position: static; }
+}
 .service-order-page .form-step h2 { font-size: 22px; text-align: right; color: var(--primary-gold); margin-bottom: 25px; }
 .service-order-page .step-buttons > * { flex: 1; text-align: center; }
 .service-order-page .form-group textarea { resize: vertical; min-height: 120px; }
@@ -15,6 +97,11 @@
 .service-order-page .order-help { color: var(--text-muted); line-height: 1.8; margin-top: 20px; }
 .service-order-page .order-help a { color: var(--primary-gold); }
 .service-order-page #requestStatus { margin-top: 20px; line-height: 1.8; }
+.service-order-page #requestStatus bdi { display: block; text-align: center; font: 600 clamp(13px, 3.9vw, 17px)/1.8 monospace; color: #f3ce5e; user-select: all; }
+.service-order-page #requestStatus:not(:empty) { padding: 12px; border-inline-start: 3px solid var(--primary-gold); background: #d4af3710; overflow-wrap: anywhere; }
+.service-order-page :is(#prepareWhatsapp,#newRequest) { margin: 14px 0 0; text-align: center; font-size: 16px; }
+.service-order-page #prepareWhatsapp { background: transparent; color: var(--primary-gold); cursor: pointer; }
+.service-order-page button:disabled { opacity: .65; cursor: wait; }
 .service-order-page #whatsappRequest { margin-top: 15px; text-align: center; }
 .service-order-page [hidden] { display: none !important; }
 .service-order-page :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--primary-gold); outline-offset: 4px; }

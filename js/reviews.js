@@ -1,3 +1,4 @@
+const reviewText = text => globalThis.siteLocale?.t(text) ?? text;
 /* =========================================
    نظام التعليقات والتصويت المرتبط بـ Google Sheets
    ========================================= */
@@ -50,12 +51,13 @@ function reviewCard(review) {
 async function loadReviews() {
     const wrapper = document.getElementById('reviewsWrapper');
     const message = document.createElement('p');
+    message.className = 'reviews-message';
     message.style.cssText = 'text-align:center; color:#888; width:100%';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
     try {
         const response = await fetch(REVIEWS_API, {
-            credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
+            credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal, priority: 'low'
         });
         if (!response.ok) throw new Error();
         const rows = await response.json();
@@ -67,10 +69,10 @@ async function loadReviews() {
             wrapper.replaceChildren(cards);
             return;
         }
-        message.textContent = 'لا توجد تقييمات حالياً. كن أول من يقيّمنا!';
+        message.textContent = reviewText('لا توجد تقييمات حالياً. كن أول من يقيّمنا!');
     } catch {
         message.style.color = '#ff0000';
-        message.textContent = 'حدث خطأ في تحميل التقييمات. يرجى المحاولة لاحقاً.';
+        message.textContent = reviewText('حدث خطأ في تحميل التقييمات. يرجى المحاولة لاحقاً.');
     } finally {
         clearTimeout(timer);
     }
@@ -87,7 +89,7 @@ async function handleVote(id, type, button) {
         if (localStorage.getItem(key)) confirmedVotes.add(id);
     } catch { /* Storage disabled. */ }
     if (confirmedVotes.has(id)) {
-        showNotification('لقد قمت بالتصويت على هذا التعليق مسبقاً!', false);
+        showNotification(reviewText('لقد قمت بالتصويت على هذا التعليق مسبقاً!'), false);
         return;
     }
     votesInProgress.add(id);
@@ -98,11 +100,11 @@ async function handleVote(id, type, button) {
         const confirmed = await requestTools.send(REVIEWS_API, { action: 'vote', id, voteType: type }, 45000, code => { reason = code; });
         if (!confirmed) {
             const messages = new Map([
-                ['unavailable', 'التقييم غير متاح للتصويت حاليًا. حدّث الصفحة.'],
-                ['busy', 'الخادم مشغول. حاول لاحقًا.'],
-                ['limited', 'توجد تصويتات كثيرة على هذا التقييم. انتظر دقيقة وحاول مجددًا.']
+                ['unavailable', reviewText('التقييم غير متاح للتصويت حاليًا. حدّث الصفحة.')],
+                ['busy', reviewText('الخادم مشغول. حاول لاحقًا.')],
+                ['limited', reviewText('توجد تصويتات كثيرة على هذا التقييم. انتظر دقيقة وحاول مجددًا.')]
             ]);
-            showNotification(messages.get(reason) || 'تعذّر تأكيد التصويت. حدّث الصفحة للتحقق قبل تكراره.', false);
+            showNotification(messages.get(reason) || reviewText('تعذّر تأكيد التصويت. حدّث الصفحة للتحقق قبل تكراره.'), false);
             return;
         }
         confirmedVotes.add(id);
@@ -126,7 +128,7 @@ document.getElementById('addReviewForm').addEventListener('submit', async functi
         (field.maxLength > 0 && field.value.length > field.maxLength) || !field.checkValidity());
     const stars = document.getElementById('revStars').value;
     if (invalid || !/^[1-5]$/.test(stars)) {
-        status.textContent = 'تحقّق من إدخال الاسم والصفة ونص التقييم وعدد النجوم.';
+        status.textContent = reviewText('تحقّق من إدخال الاسم والصفة ونص التقييم وعدد النجوم.');
         invalid?.focus();
         return;
     }
@@ -138,26 +140,26 @@ document.getElementById('addReviewForm').addEventListener('submit', async functi
         text: requestTools.sheetText(document.getElementById('revText').value)
     };
     status.textContent = '';
-    button.textContent = 'جاري الإرسال...';
+    button.textContent = reviewText('جاري الإرسال...');
     button.disabled = true;
     fields.forEach(field => field.disabled = true);
     try {
         let reason;
         if (await requestTools.send(REVIEWS_API, data, 45000, code => { reason = code; })) {
-            showNotification('تم إرسال تقييمك! سيتم عرضه بعد مراجعته.');
+            showNotification(reviewText('تم إرسال تقييمك! سيتم عرضه بعد مراجعته.'));
             document.getElementById('reviewModal').classList.remove('show');
             this.reset();
         } else if (reason === 'limited') {
-            status.textContent = 'تلقّى الخادم محاولة مماثلة مؤخرًا. تحقّق منها قبل إعادة المحاولة بعد عشر دقائق.';
+            status.textContent = reviewText('تلقّى الخادم محاولة مماثلة مؤخرًا. تحقّق منها قبل إعادة المحاولة بعد عشر دقائق.');
         } else if (reason === 'invalid') {
-            status.textContent = 'تحقّق من الاسم والصفة ونص التقييم واختر عدد النجوم من 1 إلى 5.';
+            status.textContent = reviewText('تحقّق من الاسم والصفة ونص التقييم واختر عدد النجوم من 1 إلى 5.');
         } else if (reason === 'busy') {
-            status.textContent = 'الخادم مشغول. احتفظنا بما كتبت في النموذج، حاول لاحقًا.';
+            status.textContent = reviewText('الخادم مشغول. احتفظنا بما كتبت في النموذج، حاول لاحقًا.');
         } else {
-            status.textContent = 'تعذّر تأكيد الاستلام. قد يكون التقييم قيد المراجعة، تحقّق قبل إعادة الإرسال.';
+            status.textContent = reviewText('تعذّر تأكيد الاستلام. قد يكون التقييم قيد المراجعة، تحقّق قبل إعادة الإرسال.');
         }
     } finally {
-        button.textContent = 'إرسال التقييم للمراجعة';
+        button.textContent = reviewText('إرسال التقييم للمراجعة');
         button.disabled = false;
         fields.forEach(field => field.disabled = false);
     }
@@ -165,6 +167,12 @@ document.getElementById('addReviewForm').addEventListener('submit', async functi
 
 function setupSlider() {
     const wrapper = document.getElementById('reviewsWrapper');
+    document.addEventListener('site-language', () => {
+        for (const type of ['like','dislike']) {
+            const label = document.getElementById('reviewCard').content.querySelector('.' + type).getAttribute('aria-label');
+            wrapper.querySelectorAll('.' + type).forEach(button => button.setAttribute('aria-label',label));
+        }
+    });
     document.getElementById('slideRight').addEventListener('click', () => wrapper.scrollBy({ left: 340, behavior: 'smooth' }));
     document.getElementById('slideLeft').addEventListener('click', () => wrapper.scrollBy({ left: -340, behavior: 'smooth' }));
 }

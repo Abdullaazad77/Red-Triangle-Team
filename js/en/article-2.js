@@ -1,0 +1,23 @@
+siteLocale.register({
+  "المثلث الأحمر — الرئيسية": "Red Triangle — Home",
+  "العودة للرئيسية": "Home",
+  "كيف تتجنب الاستلال في بحث التخرج؟ | المثلث الأحمر": "How to avoid plagiarism in your engineering graduation paper | Red Triangle",
+  "تُعد النزاهة الأكاديمية حجر الزاوية في مشاريع التخرج الهندسية. مع اعتماد الجامعات على أنظمة فحص متقدمة مثل": "Academic integrity is central to engineering graduation projects. Universities use tools such as",
+  "، لم يعد مفهوم الاستلال (Plagiarism) مقتصراً على النسخ واللصق المباشر، بل امتد ليشمل تشابه الهيكلية البنائية للنصوص وحتى الأكواد البرمجية. في هذا الدليل، نوضح الآليات العلمية لتجنب الاستلال بشكل احترافي.": ". Similarity can involve wording, structure or code. This guide covers ways to write original work and acknowledge sources.",
+  "كيف تعمل خوارزميات Turnitin؟": "How does Turnitin work?",
+  "يعتمد نظام Turnitin على خوارزميات مطابقة النصوص المستندة إلى المعالجة الطبيعية للغات (NLP). يقوم النظام بتفكيك النص إلى مقاطع (N-grams) ومقارنتها بقاعدة بيانات ضخمة تضم مليارات الصفحات والمقالات الأكاديمية والبحوث السابقة المرفوعة للجامعات.": "Turnitin compares text with a database of web pages, academic articles and papers submitted to universities. Short sequences of words, or n-grams, illustrate how matching passages can be identified.",
+  "أساليب علمية لتجاوز فحص الاستلال": "Writing original research",
+  "لا تكتفِ بتغيير المرادفات (Synonym Swapping) لأن خوارزميات AI تكتشف ذلك بسهولة (يُعرف بـ Patchwriting). بدلاً من ذلك، قم بقراءة الفقرة، استوعب الفكرة الهندسية، ثم أعد كتابتها بأسلوبك من الذاكرة مع تغيير بنية الجملة من المبني للمعلوم إلى المجهول والعكس.": "Swapping synonyms can lead to patchwriting. Read the passage, understand the engineering concept, then put the source aside and explain the idea in your own words. Cite the source.",
+  "الصياغة العكسية (Reverse Paraphrasing):": "Paraphrasing.",
+  "في التخصصات الهندسية وعلوم الحاسوب، يُعد أسلوب IEEE هو المعيار. اقتباس المعادلات الرياضية، أو الجداول، أو الخوارزميات يجب أن يُشار إليه بشكل صريح [1] ضمن النص لكي يستثنيه المشرف من نسبة الاستلال.": "IEEE style is common in engineering and computer science. Cite borrowed equations, tables and algorithms in the text using numbered references such as [1].",
+  "التوثيق القياسي (IEEE Citation):": "IEEE citations.",
+  "تستخدم لجان المناقشة أحياناً أدوات مثل MOSS (Measure Of Software Similarity) والتي لا تنخدع بتغيير أسماء المتغيرات (Variables). لتجنب ذلك، يجب إعادة هيكلة الكود (Refactoring) وبناء المنطق البرمجي بأسلوبك الخاص.": "Reviewers may use MOSS (Measure of Software Similarity) to compare code. Renaming variables leaves the program structure intact. Develop your own logic and acknowledge any code you reuse.",
+  "تجنب استلال الأكواد (Code Plagiarism):": "Code originality.",
+  "النسبة المقبولة أكاديمياً": "Acceptable similarity levels",
+  "تختلف المعايير، ولكن بشكل عام، تطلب معظم كليات الهندسة ألا تتجاوز نسبة الاستلال الإجمالية": "Policies vary by institution. An example of an overall similarity limit is",
+  "، بشرط ألا تتجاوز نسبة التطابق مع المصدر الواحد": ", with a single-source limit of",
+  ". التخطيط المبكر والصياغة الهندسية الدقيقة هما مفتاح اجتياز هذا التقييم.": ". Check your department’s rules and plan time for careful writing and citation.",
+  "هل تجاوزت نسبة الاستلال في بحثك الحد المسموح؟": "Is your similarity score above your department’s limit?",
+  "يضم فريقنا خبراء في الصياغة الأكاديمية والتقنية. نقوم بإعادة هيكلة فصول بحثك وتوثيقها بشكل صحيح لضمان تخفيض نسبة Turnitin إلى أدنى المستويات مع الحفاظ على الرصانة العلمية.": "Our academic and technical editors can help you reorganize chapters, cite sources and improve the originality and clarity of your work.",
+  "اطلب خدمة إعادة الصياغة": "Request editing"
+});

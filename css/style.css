@@ -1,5 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
-
+.order-reference {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 44px;
+    gap: 4px 10px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-inline-start: 3px solid var(--primary-gold);
+    border-radius: 8px;
+    background: #d4af370c;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+.order-reference strong { color: var(--primary-gold); }
+.order-reference button {
+    grid-area: 1 / 2 / 3;
+    background: none;
+    border: 1px solid #565044;
+    border-radius: 50%;
+    height: 44px;
+    font: 24px system-ui;
+    cursor: pointer;
+    color: var(--text-light);
+}
 * {
     padding: 0;
     margin: 0;
@@ -183,12 +205,28 @@ body {
     min-width: 300px;
 }
 
+.soon-box .game-order-link { grid-column: 1 / -1; }
+
 .hero-mark {
     position: relative;
     width: 350px;
     max-width: 100%;
     aspect-ratio: 1;
 }
+
+.hero-replay {
+    position: absolute;
+    inset: -20px 0 0;
+    z-index: 1;
+    background: transparent;
+    border: 0;
+    border-radius: 18px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.hero-replay:focus-visible { outline: 2px solid var(--primary-gold); outline-offset: 3px; }
+.hero-replay[aria-disabled="true"] { cursor: default; }
 
 #photo1 {
     display: block;
@@ -512,9 +550,8 @@ body {
 
     /* تصغير الهيدر وترتيب الروابط لتناسب الشاشة */
     .header {
-        padding: 15px 20px;
-        flex-direction: column;
-        gap: 15px;
+        padding: 10px 5%;
+        gap: 10px;
     }
 
     .navbar {
@@ -531,7 +568,7 @@ body {
 
     /* تعديل القسم الرئيسي (الرئيسية) */
     .home {
-        padding: 180px 5% 50px;
+        padding: 96px 5% 40px;
         flex-direction: column;
         text-align: center;
         gap: 24px;
@@ -659,7 +696,7 @@ body {
     border-radius: 50%;
     font-size: 40px;
     box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-    z-index: 10000;
+    z-index: 90;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -936,6 +973,10 @@ body::after {
 
 /* زر الإغلاق */
 .close-cv {
+    background: transparent;
+    border: 0;
+    width: 44px;
+    height: 44px;
     position: absolute;
     top: 15px;
     right: 20px;
@@ -1237,7 +1278,7 @@ body::after {
     }
 
     .services-list div p {
-        font-size: 11px;
+        font-size: 14px;
         /* خط أصغر ليتسع النص بدون تشوه */
         line-height: 1.5;
     }
@@ -1253,268 +1294,13 @@ body::after {
 
 
 /* =========================================
-   تنسيقات صفحة أرشيف العمليات (Portfolio) المحدثة
-   ========================================= */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-    padding: 0 5% 80px;
-}
-
-.project-card {
-    background: rgba(15, 15, 15, 0.8);
-    border: 1px solid #333;
-    border-top: 3px solid #d4af37;
-    border-radius: 15px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
-    /* حركة ظهور ناعمة للبطاقات */
-    animation: fadeInCard 0.5s ease-out forwards;
-}
-
-@keyframes fadeInCard {
-    from {
-        opacity: 0;
-        transform: scale(0.95) translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-.project-card:hover {
-    transform: translateY(-10px);
-    border-color: #ff0000;
-    /* يتحول للأحمر عند التمرير */
-    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.15), inset 0 0 15px rgba(212, 175, 55, 0.05);
-}
-
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 15px;
-}
-
-.project-icon {
-    font-size: 45px;
-    color: #d4af37;
-    transition: 0.3s;
-}
-
-.project-card:hover .project-icon {
-    color: #ff0000;
-}
-
-/* حالة المشروع (مكتمل / قيد التطوير) */
-.project-status {
-    font-size: 11px;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-}
-
-.project-status.completed {
-    background: rgba(0, 255, 100, 0.1);
-    color: #00fa65;
-    border: 1px solid rgba(0, 255, 100, 0.3);
-}
-
-.project-status.in-progress {
-    background: rgba(212, 175, 55, 0.1);
-    color: #d4af37;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-}
-
-.project-card h3 {
-    font-size: 20px;
-    color: #fff;
-    margin-bottom: 12px;
-    line-height: 1.4;
-}
-
-.project-card p {
-    font-size: 14px;
-    color: #aaa;
-    line-height: 1.7;
-    margin-bottom: 25px;
-    flex-grow: 1;
-    /* يجعل الزر ينزل للأسفل دائماً */
-}
-
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-
-.project-tags span {
-    background: rgba(212, 175, 55, 0.05);
-    color: #d4af37;
-    padding: 5px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-/* زر عرض التفاصيل */
-.view-details-btn {
-    align-self: flex-start;
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 8px 15px;
-    background: #222;
-    border-radius: 8px;
-    transition: 0.3s;
-    border: 1px solid #444;
-}
-
-.view-details-btn:hover {
-    background: #d4af37;
-    color: #000;
-    border-color: #d4af37;
-}
-
-/* صنف مخفي أثناء الفلترة */
-.project-card.hide {
-    display: none;
-}
-
-
-
-/* أزرار الفلترة */
-.filter-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 40px;
-}
-
-.filter-btn {
-    background: transparent;
-    border: 1px solid #333;
-    color: #ccc;
-    padding: 10px 20px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 16px;
-    transition: 0.3s;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: #8b0000;
-    color: #fff;
-    border-color: #ff0000;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
-}
-
-/* =========================================
-   تجاوب صفحة المشاريع مع الهاتف
-   ========================================= */
-@media (max-width: 768px) {
-
-    /* 1. ضبط تباعد الصفحة في الهاتف */
-    .projects-page {
-        padding-top: 80px;
-    }
-
-    /* 2. ترتيب شبكة المشاريع (بطاقة واحدة في الصف لسهولة القراءة) */
-    .projects-grid {
-        grid-template-columns: 1fr;
-        /* عمود واحد */
-        gap: 20px;
-        padding: 0 15px 50px;
-    }
-
-    /* 3. تعديل حجم البطاقة */
-    .project-card {
-        padding: 20px;
-        border-radius: 12px;
-    }
-
-    /* 4. تصغير الأيقونات */
-    .project-icon {
-        font-size: 35px;
-    }
-
-    /* 5. تصغير العناوين والنصوص */
-    .project-card h3 {
-        font-size: 17px;
-        margin-bottom: 8px;
-    }
-
-    .project-card p {
-        font-size: 13px;
-        line-height: 1.5;
-        margin-bottom: 20px;
-    }
-
-    /* 6. ضبط الوسوم (Tags) لتكون أصغر وتصطف بشكل صحيح */
-    .project-tags span {
-        font-size: 10px;
-        padding: 4px 8px;
-    }
-
-    /* 7. أزرار الفلترة (جعلها قابلة للتمرير الأفقي إذا كثرت) */
-    .filter-buttons {
-        display: flex;
-        justify-content: flex-start;
-        /* تبدأ من اليمين */
-        overflow-x: auto;
-        /* السماح بالتمرير الأفقي */
-        padding: 10px 15px 20px;
-        gap: 10px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        /* إخفاء شريط التمرير */
-    }
-
-    .filter-buttons::-webkit-scrollbar {
-        display: none;
-        /* إخفاء شريط التمرير لمتصفحات كروم وسافاري */
-    }
-
-    .filter-btn {
-        flex: 0 0 auto;
-        /* منع الأزرار من الانكماش */
-        font-size: 13px;
-        padding: 8px 16px;
-    }
-
-    /* 8. زر تفاصيل الملف */
-    .view-details-btn {
-        width: 100%;
-        /* جعل الزر بعرض البطاقة في الهاتف */
-        justify-content: center;
-        font-size: 13px;
-    }
-}
-
-/* =========================================
    تنسيقات الهاتف لصفحة الطلب (Order Page Mobile)
    ========================================= */
 @media (max-width: 600px) {
 
     /* 1. تقليل المسافة العلوية لكي لا يضطر المستخدم للسحب كثيراً */
     .container-form {
-        margin: 100px 15px 30px !important;
+        margin: 84px 12px 30px !important;
         /* تقليل المارجن العلوي والجانبي */
         padding: 20px 15px !important;
         /* تقليل الحشو الداخلي */
@@ -1572,7 +1358,7 @@ body::after {
     .form-group select,
     .form-group textarea {
         padding: 12px !important;
-        font-size: 14px !important;
+        font-size: 16px !important;
     }
 
     /* 6. خيار "الجانب العملي" - تصغير المسافات */
@@ -1611,8 +1397,8 @@ body::after {
 /* =========================================
    تنسيقات المركز القانوني (Legal Pages)
    ========================================= */
-.legal-page {
-    padding-top: 120px;
+.projects-page, .legal-page {
+    padding-top: 110px;
 }
 
 .legal-container {
@@ -1750,7 +1536,7 @@ body::after {
 
     /* 1. تقليل الحواف الجانبية */
     .legal-container {
-        margin: 80px 12px 30px !important;
+        margin: 0 12px 30px !important;
         padding: 20px 15px !important;
         border-radius: 12px;
     }
@@ -1972,25 +1758,6 @@ body::after {
     color: #777;
 }
 
-/* زر العودة للأعلى */
-.back-to-top {
-    position: absolute;
-    top: -25px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #d4af37;
-    color: #000;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 25px;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-    text-decoration: none;
-}
-
 /* تجاوب الهاتف */
 @media (max-width: 768px) {
     .footer {
@@ -2099,14 +1866,6 @@ body::after {
         font-size: 12px;
     }
 
-    /* 6. زر العودة للأعلى */
-    .back-to-top {
-        width: 45px;
-        height: 45px;
-        font-size: 22px;
-        top: -22px;
-        /* ضبط موقعه ليتناسب مع الحجم الجديد */
-    }
 }
 
 /* تعديل إضافي للشاشات الضيقة جداً */
@@ -2310,10 +2069,9 @@ body::after {
     }
 
     .review-card {
-        /* عرض البطاقة ليكون ثلث الشاشة تقريباً مع خصم المسافات */
-        min-width: calc(50.33% - 10px);
-        max-width: calc(50.33% - 10px);
-        padding: 12px 8px;
+        min-width: min(85%, 300px);
+        max-width: min(85%, 300px);
+        padding: 18px;
         /* تقليل الحشو الداخلي */
         scroll-snap-align: start;
         /* الوقوف عند بداية البطاقة */
@@ -2327,7 +2085,7 @@ body::after {
     }
 
     .review-card .stars {
-        font-size: 10px !important;
+        font-size: 15px !important;
         /* تصغير النجوم */
         margin-bottom: 5px !important;
         gap: 2px;
@@ -2369,12 +2127,14 @@ body::after {
     }
 
     .vote-btn {
-        font-size: 11px !important;
+        min-width: 48px;
+        min-height: 44px;
+        font-size: 15px !important;
         /* تصغير أزرار التصويت */
     }
 
     .vote-btn i {
-        font-size: 14px !important;
+        font-size: 19px !important;
     }
 
     .reviews-header {
@@ -2470,7 +2230,7 @@ body::after {
    ========================================= */
 .blog-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 30px;
 }
 
@@ -2709,4 +2469,129 @@ body::after {
 
 .skeleton-text.short {
     width: 50%;
+}
+
+/* Keep fixed navigation clear of anchors, focused controls and mobile keyboards. */
+html { scroll-padding-top: 104px; }
+.nav-toggle, .navbar[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--primary-gold); outline-offset: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+body:has(.cv-modal.show) { overflow: hidden; }
+.cv-content.dossier-layout { max-height: 86dvh; overflow-y: auto; overscroll-behavior: contain; }
+.form-step :is(input, select, textarea), #fileNameDisplay { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.form-step input[type="date"] { min-height: 48px; color-scheme: dark; }
+.form-step input[type="tel"] { text-align: right; }
+.form-step textarea { line-height: 1.6; }
+.file-upload-wrapper:focus-within { outline: 2px solid var(--primary-gold); }
+#orderStatus:not(:empty), #reviewStatus:not(:empty) { margin-block: 12px; line-height: 1.6; }
+button:disabled { cursor: wait; }
+@media (max-width: 1024px) {
+    html { scroll-padding-top: 84px; }
+    .header { min-height: 66px; padding: 10px 5%; gap: 10px; flex-direction: row; }
+    .header .logo { justify-content: center; width: 44px; min-height: 44px; }
+    .header #triangle { width: 42px; }
+    .header > a:not(.logo) { display: flex; align-items: center; min-height: 44px; margin: 0; gap: 6px; font-size: 16px !important; }
+    .header > .btn-box { padding: 9px 16px; }
+    .header:not(.menu-ready) .navbar { display: none; }
+    .nav-toggle:not([hidden]) {
+        display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+        min-height: 44px; padding: 7px 16px; color: var(--primary-gold);
+        border: 1px solid var(--primary-gold); border-radius: 24px;
+        background: var(--bg-color); font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .menu-lines, .menu-lines::before, .menu-lines::after {
+        display: block; width: 18px; height: 2px; background: currentColor; border-radius: 3px;
+    }
+    .menu-lines { position: relative; }
+    .menu-lines::before, .menu-lines::after { position: absolute; content: ""; top: -6px; transition: transform .2s; }
+    .menu-lines::after { top: 6px; }
+    [aria-expanded="true"] .menu-lines { background: transparent; }
+    [aria-expanded="true"] .menu-lines::before { transform: translateY(6px) rotate(45deg); }
+    [aria-expanded="true"] .menu-lines::after { transform: translateY(-6px) rotate(-45deg); }
+    .menu-ready .navbar:not([hidden]) {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 10px;
+        position: absolute; top: calc(100% + 6px); left: 5%; width: min(90%, 380px);
+        background: var(--surface-color); border: 1px solid #444; border-radius: 16px;
+        box-shadow: 0 14px 32px #0008; max-height: calc(100dvh - 90px); overflow-y: auto;
+        overscroll-behavior: contain; animation: fadeInStep .22s ease;
+    }
+    .menu-ready .navbar a { margin: 0; padding: 12px; font-size: 16px; min-height: 46px; border-radius: 9px; }
+    .menu-ready .navbar a:is(:focus-visible, :active, :hover) { background: var(--bg-color); color: var(--primary-gold); }
+    .menu-ready .navbar a:last-child { grid-column: 1 / -1; }
+    .floating-whatsapp.near-actions, body:has(.contact-form:focus-within) .floating-whatsapp {
+        visibility: hidden; opacity: 0; pointer-events: none; transition: none;
+    }
+    .home-sci a, .nav-toggle, .btn-box, .submit-btn, .navbar a, .close-cv {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(212, 175, 55, .15);
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    .home { padding: 94px 5% 30px; gap: 20px; }
+    .home-content h1 { font-size: clamp(30px, 4vw, 40px); }
+    .home-content h3 { font-size: 22px; }
+    .home-content p { font-size: 16px; }
+    .home-image { flex: .8; min-width: 0; }
+    .hero-mark { width: min(32vw, 62svh); }
+    .btn-group .btn-box { padding: 12px 15px; font-size: 16px; }
+    .container-form { margin: 90px auto 40px !important; width: 94%; }
+}
+@media (max-width: 768px) {
+    .home { min-height: 100svh; justify-content: flex-start; gap: 16px; }
+    .hero-mark { width: 175px; width: clamp(142px, 21svh, 188px); }
+    .home-content { flex: none; }
+    .home-content h1 { font-size: clamp(24px, 7.35vw, 35px); line-height: 1.35; text-wrap: balance; }
+    .home-content h3 { font-size: clamp(17px, 5vw, 22px); }
+    .home-content p { line-height: 1.65; margin: 0 auto 16px; max-width: 35em; }
+    .home-sci { gap: 12px; }
+    .home-sci a, .contact-icons i { width: 44px; height: 44px; margin: 0; }
+    .contact-icons { gap: 12px; }
+    .btn-group, .soon-box {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .btn-group { max-width: 480px; margin: 20px auto 0; }
+    .soon-box { grid-column: 1 / -1; }
+    .btn-group .btn-box {
+        margin: 0; display: flex; align-items: center; justify-content: center;
+        min-height: 48px; padding: 10px 5px; font-size: clamp(14px, 3.9vw, 17px);
+        line-height: 1.4; text-wrap: balance;
+    }
+    .floating-whatsapp { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 46px; height: 46px; font-size: 32px; }
+    .contact-form, .contact-text { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+    .services-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .services-list div { margin-bottom: 0; overflow-wrap: anywhere; }
+    .services-list div h2 { font-size: 16px; }
+    .sub-title { margin-top: 36px; padding-bottom: 30px; font-size: clamp(26px,7vw,34px); }
+    .team { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .person1 { width: auto; }
+    .person1 p:last-child { font-size: 14px; }
+    #testimonials { padding: 34px 5% !important; }
+    .reviews-header { justify-content: center !important; }
+    .reviews-wrapper { scroll-padding-inline: 10px; }
+    .review-card p { line-height: 1.6 !important; font-size: 15px !important; }
+    .cv-content.dossier-layout { padding: 22px 16px !important; max-height: min(88vh, 88dvh); }
+    .dossier-sidebar { flex-basis: auto; }
+    .close-cv { top: 6px; right: 6px; }
+    #reviewModal h2 { padding-inline-start: 34px; font-size: 21px; }
+    .form-group { margin-bottom: 18px; }
+    .step-buttons > :is(button, a), .filter-btn, .tab-btn, #applyCoupon, .submit-btn { min-height: 46px; }
+    .step-buttons > button { margin-top: 0; }
+    .step-buttons .btn-outline { margin-right: 0; }
+    .container-form .step-buttons { gap: 12px; }
+    #couponInput { font-size: 16px; }
+    .container-form .coupon-container { flex-direction: row; gap: 8px !important; }
+    #applyCoupon { padding: 10px 16px !important; font-size: 16px !important; }
+    .article-container { padding-top: 92px !important; }
+    .legal-page, .projects-page { padding-top: 90px; }
+    .blog-card { overflow-wrap: anywhere; }
+    .form-group label { line-height: 1.5; }
+    .container-form { margin-top: 84px !important; }
+    .footer-list li a { display: inline-block; padding-block: 6px; }
+}
+@media (max-width: 380px) {
+    .services-list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html, body, .reviews-wrapper { scroll-behavior: auto; }
+    .menu-ready .navbar, .form-step.active-step, .floating-whatsapp { animation: none; }
 }
