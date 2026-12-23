@@ -155,7 +155,7 @@ function ordersApp(options = {}) {
     const oldSettings = "const SHEET_NAME='Sheet1', EMAIL_TO='team@example.org', DRIVE_FOLDER_ID='folder';\n";
     const bundle = read('server/Orders-Ready.txt');
     const normalize = text => text.trim().replace(/\r\n/g,'\n');
-    assert.equal(normalize(bundle), normalize(read('server/Code.gs'))+'\n\n'+normalize(read('server/RequestGuard.gs')));
+    assert.equal(normalize(bundle), ['server/Code.gs','server/RequestGuard.gs','server/ServiceOrders.gs','js/project-rates.js'].map(name=>normalize(read(name))).join('\n\n'));
     const migration = {...ctx};
     vm.runInNewContext(oldSettings + bundle, migration);
     if (options.inspectOnly) {

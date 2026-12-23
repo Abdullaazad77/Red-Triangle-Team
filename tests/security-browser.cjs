@@ -56,6 +56,25 @@ async function run() {
         assert.equal(await page.locator('#reviewsWrapper h4').first().textContent(), '<b>Test</b>');
         assert.equal(await page.locator('#reviewsWrapper p i, #reviewsWrapper h4 b').count(), 0);
         assert.equal(await page.locator('#reviewsWrapper .vote-btn:disabled').count(), 2);
+        const tech = page.locator('#technologies');
+        await tech.scrollIntoViewIfNeeded();
+        const pythonIcon = tech.locator('img[src$="python.svg"]').first();
+        // The loop moves continuously. Enter the band first so hover pauses it.
+        await tech.locator('.tech-band').hover();
+        await pythonIcon.hover();
+        await page.waitForFunction(()=> {
+            const track = document.querySelector('.tech-track');
+            const logo = track.querySelector('img[src$="python.svg"]');
+            return getComputedStyle(track).animationPlayState === 'paused' && getComputedStyle(logo).filter === 'none';
+        });
+        assert.equal(await tech.getByRole('listitem').count(),9);
+        await page.mouse.move(0,0);
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('.tech-track')).animationPlayState==='running');
+        if (process.argv.includes('--screenshots')) {
+            await page.waitForFunction(()=>document.querySelector('#tech-title span').textContent==='المستخدمة');
+            await tech.screenshot({path:path.join(__dirname,'tech-desktop.png')});
+        }
+        console.log('OK desktop tech hover, original color, motion and accessible list');
         await page.locator('.team-card').first().click();
         await page.waitForSelector('#cvModal.show #cvProjects li');
         await page.click('#cvModal .close-cv');
@@ -139,18 +158,18 @@ async function run() {
         assert.equal(sent.at(-1).fileContent,'');
         assert.equal(sent.at(-1).expectedPrice.replace(/\D/g,''),'25000');
         console.log('OK academic order, optional attachment, size, types, estimate, recovery and reset');
-        for (const name of ['website','app','electronics']) {
+        for (const name of ['website','app','electronics','game']) {
             await page.setViewportSize({width:name==='website' ? 1280 : 390,height:850});
             await open('pages/' + name + '-order.html');
             await page.fill('#clientName','عميل');
             await page.fill('#phone','٠٧٧٠٠٠٠٠٠٠٠');
             await page.locator('[data-next]').first().click();
-            for (const input of await page.locator('.active-step input[required], .active-step textarea[required]').all()) {
+            for (const input of await page.locator('.active-step input[required]:not([type=number]), .active-step textarea[required]').all()) {
                 await input.fill('تفاصيل تجريبية');
             }
             for (const select of await page.locator('.active-step select[required]').all()) await select.selectOption({index:1});
             await page.locator('[data-next]').last().click();
-            await page.click('.submit-btn');
+            await page.click('#prepareWhatsapp');
             const whatsapp = new URL(await page.getAttribute('#whatsappRequest','href'));
             assert.equal(whatsapp.hostname,'wa.me');
             assert.ok(whatsapp.searchParams.get('text').includes('تفاصيل تجريبية'));
@@ -165,7 +184,7 @@ async function run() {
         await open('404.html');
         assert.deepEqual(failure,[]);
         console.log('OK all HTML pages with Vercel CSP, no page errors');
-        for (const name of ['order', 'app-order', 'electronics-order', 'website-order']) {
+        for (const name of ['order', 'app-order', 'electronics-order', 'website-order', 'game-order']) {
             await page.goto(pathToFileURL(path.join(dir,'pages',name + '.html')).href);
             await page.fill('#clientName','تجربة محلية');
             await page.fill('#phone','07700000000');
@@ -174,7 +193,7 @@ async function run() {
             await page.waitForSelector('.form-step:nth-of-type(2).active-step');
         }
         assert.deepEqual(failure,[]);
-        console.log('OK file:// preview of the four forms');
+        console.log('OK file:// preview of all five forms');
     } finally {
         await browser.close();
     }

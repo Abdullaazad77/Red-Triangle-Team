@@ -21,8 +21,8 @@ function mountForm() {
  const steps = [name, requirements, null].map(field => Object.assign(element(), { querySelector: () => heading, querySelectorAll: () => field ? [field] : [] }));
  steps[1].hidden = true; steps[2].hidden = true;
  const next = [element(),element()], back = [element(),element()];
- const form = Object.assign(element(), {dataset:{service:'طلب تطبيق'}, elements:{deadline}, querySelectorAll(selector) { return selector === '.form-step' ? steps : selector === '[data-label]' ? [name,requirements] : selector === '[data-next]' ? next : back; }});
- const nodes = {serviceOrderForm:form,requestStatus:element(),whatsappRequest:element(),progressBar:element(),requestSummary:element()};
+ const form = Object.assign(element(), {dataset:{service:'طلب تطبيق'}, elements:{deadline}, querySelector:()=>element(), querySelectorAll(selector) { return selector === '.form-step' ? steps : selector === '[data-label]' ? [name,requirements] : selector === '[data-next]' ? next : back; }});
+ const nodes = {serviceOrderForm:form,prepareWhatsapp:element(),newRequest:element(),requestStatus:element(),whatsappRequest:element(),progressBar:element(),requestSummary:element()};
  nodes.whatsappRequest.hidden = true;
  const document = {getElementById:id=>nodes[id],querySelectorAll:()=>[element(),element(),element()],createElement:()=>element(),addEventListener:(_,callback)=>callback()};
  vm.runInNewContext(fs.readFileSync(require.resolve('../js/service-order.js'),'utf8'), {document, Date});
@@ -47,7 +47,7 @@ test('prepares a WhatsApp draft without sending and invalidates it after edits',
  const f = mountForm();
  f.name.value = 'علي';
  f.next[0].listeners.click(); f.next[1].listeners.click();
- f.form.listeners.submit({preventDefault(){}});
+ f.nodes.prepareWhatsapp.listeners.click();
  assert.equal(f.nodes.whatsappRequest.hidden, false);
  const link = new URL(f.nodes.whatsappRequest.href);
  assert.equal(link.hostname, 'wa.me');
