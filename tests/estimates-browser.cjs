@@ -12,12 +12,23 @@ const cases=[
 ];
 async function run(){
     const browser=await chromium.launch({channel:'chrome',headless:true});
-    const errors=[];
+    const errors=[], overlays=[];
     try {
         async function openPage(options) {
             const page=await browser.newPage(options);
             page.setDefaultTimeout(10000);
             page.on('pageerror',e=>errors.push(e.message));
+            // Capture transient navigation overlays even if they finish before load.
+            await page.exposeFunction('recordOverlay', (path,animation)=>overlays.push([path,animation]));
+            await page.addInitScript(()=>{
+                document.addEventListener('animationstart',event=>{
+                    if(event.target!==document.body || !event.pseudoElement) return;
+                    const style=getComputedStyle(document.body,event.pseudoElement);
+                    if(style.position==='fixed' && style.inset==='0px') {
+                        window.recordOverlay(location.pathname,event.animationName);
+                    }
+                });
+            });
             await page.route('**/*',route=>{
                 const req=route.request();
                 const url=new URL(req.url());
@@ -38,6 +49,7 @@ async function run(){
             await page.goto(origin+'/pages/'+service+'-order.html');
             if(service==='website') await shot('estimate-start');
             await page.tap('#toggleEstimate');
+            assert.deepEqual(overlays,[]);
             assert.equal(await page.inputValue('#clientName'),'');
             for(const [id,index] of Object.entries(selections)) await page.selectOption('#'+id,{index});
             const count=page.locator('.cost-panel input[type=number]');
@@ -102,11 +114,6 @@ async function run(){
             console.log('OK',service,expected,'IQD');
         }
         const desktop=await openPage({viewport:{width:1366,height:850}});
-        await desktop.addInitScript(()=>{
-            document.addEventListener('animationstart',event=>{
-                if(event.animationName==='arrival') window.arrivalObserved=true;
-            });
-        });
         await desktop.goto(origin+'/index.html');
         await desktop.waitForSelector('.hero-mark.assembling');
         // Existing visitors can still have the old first-visit flag.
@@ -132,7 +139,6 @@ async function run(){
             if(card==='.project-card') {
                 await desktop.click('#mainNav a[href="pages/projects.html"]');
                 await desktop.waitForURL('**/pages/projects.html');
-                await desktop.waitForFunction(()=>window.arrivalObserved);
             }
             await desktop.locator(card).first().hover({position:{x:30,y:25}});
             await desktop.waitForSelector('.card-lit');
@@ -152,6 +158,7 @@ async function run(){
         await desktop.waitForFunction(()=>scrollY===0);
         await desktop.goBack();
         await desktop.waitForSelector('#services');
+        assert.deepEqual(overlays,[]);
         assert.equal(await desktop.locator('.hero-mark.assembling').count(),0);
         assert.deepEqual(errors,[]);
         console.log('OK intro, reveal, hover, reduced motion, scroll ring and return');
