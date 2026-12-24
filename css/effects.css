@@ -1,3 +1,7 @@
+/* Suppress the browser's tap rectangle, including on individual SVG shapes.
+   Native text selection and keyboard focus indicators remain available. */
+* { -webkit-tap-highlight-color: transparent; }
+
 .order-seal {
     position:relative; display:block; width:68px; height:68px; margin:2px auto 10px;
     filter:drop-shadow(0 2px 8px #ed19252e);

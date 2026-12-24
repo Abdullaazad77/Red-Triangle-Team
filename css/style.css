@@ -2523,7 +2523,6 @@ button:disabled { cursor: wait; }
     }
     .home-sci a, .nav-toggle, .btn-box, .submit-btn, .navbar a, .close-cv {
         touch-action: manipulation;
-        -webkit-tap-highlight-color: rgba(212, 175, 55, .15);
     }
 }
 @media (min-width: 769px) and (max-width: 1024px) {
