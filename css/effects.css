@@ -1,3 +1,28 @@
+.order-seal {
+    position:relative; display:block; width:68px; height:68px; margin:2px auto 10px;
+    filter:drop-shadow(0 2px 8px #ed19252e);
+}
+.toast-icon .order-seal { width:52px; height:52px; margin:0; }
+.toast-icon i[hidden] { display:none; }
+#requestStatus:has(.order-seal) { text-align:center; }
+.order-seal i { position:absolute; inset:0; background:center/contain no-repeat url('../pics/red-triangle.svg'); }
+.order-seal i:first-child { clip-path:polygon(0 0,100% 0,100% 24%,50% 56%,0 24%); --start:0 -45%; }
+.order-seal i:nth-child(2) { clip-path:polygon(0 23%,50.5% 55%,50.5% 100%,0 100%); --start:-45% 24%; }
+.order-seal i:nth-child(3) { clip-path:polygon(100% 23%,49.5% 55%,49.5% 100%,100% 100%); --start:45% 24%; }
+.order-seal svg {
+    position:absolute; right:-6%; bottom:-4%; width:46%; background:#191611;
+    border-radius:50%; border:2px solid #f2cf66; stroke:#ffdf77; stroke-width:3.4;
+    fill:none; stroke-linecap:round; stroke-linejoin:round;
+}
+@media (prefers-reduced-motion:no-preference) {
+    .order-seal i { animation:seal-fold .62s cubic-bezier(.18,.75,.24,1.14) both; }
+    .order-seal svg { animation:seal-check .34s .5s both; }
+    .order-seal path { stroke-dasharray:1; animation:seal-line .36s .7s both; }
+    @keyframes seal-fold { from {opacity:0; translate:var(--start); rotate:-24deg} }
+    @keyframes seal-check { from {opacity:0;transform:scale(.35)} }
+    @keyframes seal-line { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+}
+.hero-mark { user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
 /* Reading controls sit opposite the WhatsApp shortcut in either language. */
 .reading-progress {
     position: fixed;
