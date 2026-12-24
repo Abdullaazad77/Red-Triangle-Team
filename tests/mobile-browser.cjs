@@ -43,6 +43,11 @@ async function run() {
             files.clear();external.clear();
             await page.goto(origin+'/'+file);
             await page.waitForLoadState('networkidle');
+            const highlighted = await page.evaluate(() => Array.from(document.querySelectorAll(
+                'a, button, input, select, textarea, summary, [role="button"], .vision-fold, .vision-fold *'
+            )).filter(el => getComputedStyle(el).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)')
+                .map(el => el.tagName + '.' + el.getAttribute('class')));
+            assert.deepEqual([...new Set(highlighted)], [], file + ' native tap highlights');
         };
         const rect = sel => page.locator(sel).first().boundingBox();
         const snap = async name => {
