@@ -27,6 +27,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
         statusText = text;
         showReference = reference;
         message.textContent = serviceText(text);
+        if (saved) document.dispatchEvent(new Event('order-saved'));
         if (reference && requestId) {
             const code = document.createElement('bdi');
             code.dir = 'ltr';

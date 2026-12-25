@@ -1,10 +1,14 @@
 
 // دالة إظهار الإشعارات الاحترافية
 // دالة إظهار الإشعارات الاحترافية (محدثة)
-function showNotification(message, isSuccess = true) {
+let toastTimeout;
+function showNotification(message, isSuccess = true, orderSaved = false) {
     const toast = document.getElementById('cyberToast');
     const msgElement = document.getElementById('toastMessage');
-    const icon = toast.querySelector('.toast-icon i');
+    toast.querySelector('.order-seal')?.remove();
+    const icon = toast.querySelector('.toast-icon > i');
+    icon.hidden = orderSaved;
+    if (orderSaved) document.dispatchEvent(new Event('order-saved'));
 
     // تغيير النص
     msgElement.innerText = message;
@@ -25,10 +29,11 @@ function showNotification(message, isSuccess = true) {
     // إظهار الإشعار
     toast.classList.add('show');
 
-    // إخفاء الإشعار تلقائياً بعد 2.5 ثانية (بدلاً من 3.5)
-    setTimeout(() => {
+    // إتاحة وقت إضافي لقراءة تأكيد الطلب.
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
         toast.classList.remove('show');
-    }, 2500);
+    }, orderSaved ? 4600 : 2500);
 }
 
 // دالة إظهار رسالة "قريباً"
@@ -36,9 +41,6 @@ function comingSoon(e) {
     e.preventDefault();
     showNotification("هذه الخدمة سوف تتاح قريباً، جاري العمل عليها حالياً.\nيمكنك التواصل مع الفريق للطلب المباشر عبر الواتساب أو التليجرام.");
 }
-// مصفوفة لتخزين ضغطات المفاتيح
-let keySequence = [];
-const secretCode = 'red';
 
 /* =========================================
    إعدادات كود الخصم السري (Easter Egg)
@@ -61,12 +63,6 @@ function hasActivePromotion() {
 }
 
 let inputBuffer = "";
-
-// دالة إظهار رسالة "قريباً" للأزرار العادية
-function comingSoon(e) {
-    e.preventDefault();
-    showNotification("هذه الخدمة سوف تتاح قريباً، جاري العمل عليها حالياً.\nيمكنك التواصل مع الفريق للطلب المباشر عبر الواتساب أو التليجرام.");
-}
 
 // مراقبة ضغطات المفاتيح في الصفحة
 document.addEventListener('keydown', (e) => {
@@ -191,228 +187,4 @@ function showSecretTerminal() {
 
     document.body.appendChild(overlay);
     document.body.appendChild(terminal);
-}
-
-/* =========================================
-   نظام الأسرار المتعدد (Multi-Secret Arcade & Error System)
-   ========================================= */
-
-// ذاكرة لتسجيل آخر 15 زر تم ضغطه
-let keyBuffer = [];
-
-// تسلسلات الأكواد
-const secret1 = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
-const secret2 = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,a,a";
-const secret3 = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,b";
-const secret4 = "e,r,r,o,r"; // كود الانهيار الجديد
-
-// مراقبة لوحة المفاتيح
-document.addEventListener('keydown', function (e) {
-    if (e.target.isContentEditable || e.target.closest?.('input, select, textarea')) {
-        keyBuffer = [];
-        return;
-    }
-    const key = e.key.toLowerCase();
-    keyBuffer.push(key);
-
-    if (keyBuffer.length > 20) {
-        keyBuffer.shift();
-    }
-
-    const currentSequence = keyBuffer.join(',');
-
-    // فحص التطابق وتشغيل الحدث المناسب
-    if (currentSequence.includes(secret1)) {
-        triggerEasterEgg(1);
-        keyBuffer = [];
-    } else if (currentSequence.includes(secret2)) {
-        triggerEasterEgg(2);
-        keyBuffer = [];
-    } else if (currentSequence.includes(secret3)) {
-        triggerEasterEgg(3);
-        keyBuffer = [];
-    } else if (currentSequence.includes(secret4)) {
-        triggerEasterEgg(4); // تفعيل شاشة الخطأ
-        keyBuffer = [];
-    }
-});
-
-// دالة توليد الأصوات
-function playRetroSound(level) {
-    try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioContext();
-
-        function playTone(freq, type, startTime, duration) {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
-            gain.gain.setValueAtTime(0.1, ctx.currentTime + startTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + startTime + duration);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(ctx.currentTime + startTime);
-            osc.stop(ctx.currentTime + startTime + duration);
-        }
-
-        if (level === 1) {
-            playTone(440, 'square', 0, 0.1);
-            playTone(880, 'square', 0.1, 0.3);
-        } else if (level === 2) {
-            playTone(300, 'sawtooth', 0, 0.1);
-            playTone(500, 'sawtooth', 0.1, 0.1);
-            playTone(700, 'sawtooth', 0.2, 0.1);
-            playTone(900, 'sawtooth', 0.3, 0.4);
-        } else if (level === 3) {
-            playTone(150, 'square', 0, 0.2);
-            playTone(200, 'square', 0.2, 0.2);
-            playTone(100, 'sawtooth', 0.4, 0.3);
-            playTone(1200, 'square', 0.7, 0.6);
-        } else if (level === 4) {
-            // صوت الـ Error: مزعج، عشوائي، ويوحي بانهيار النظام
-            playTone(100, 'sawtooth', 0, 0.15);
-            playTone(50, 'square', 0.1, 0.3);
-            playTone(900, 'sawtooth', 0.15, 0.05);
-            playTone(30, 'square', 0.2, 0.5); // اهتزاز عميق
-            playTone(400, 'sawtooth', 0.4, 0.1);
-        }
-    } catch (err) {
-        console.log("الصوت غير مدعوم");
-    }
-}
-
-// دالة عرض الشاشات البصرية
-function triggerEasterEgg(level) {
-    playRetroSound(level);
-
-    // إعدادات المستويات (المستوى 4 مخصص للخطأ)
-    const configs = {
-        1: { text: "1-UP!", char: "👾", msg: "ARCADE MODE", color1: "#00ffcc", color2: "#ff00ff", isError: false },
-        2: { text: "2-UP!", char: "🚀", msg: "GOD MODE", color1: "#39ff14", color2: "#ff6600", isError: false },
-        3: { text: "3-UP!", char: "🤖", msg: "BOSS MODE UNLOCKED", color1: "#ff0000", color2: "#d4af37", isError: false },
-        4: { text: "ERROR 404", char: "⚠️", msg: "FATAL SYSTEM FAILURE", color1: "#ffffff", color2: "#ff0000", isError: true }
-    };
-
-    const config = configs[level];
-
-    if (!document.getElementById('arcade-style')) {
-        const style = document.createElement('style');
-        style.id = 'arcade-style';
-        style.innerHTML = `
-            @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-            
-            .arcade-overlay {
-                position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-                background: rgba(10, 0, 20, 0.95); z-index: 100000;
-                display: flex; flex-direction: column; justify-content: center; align-items: center;
-                animation: scanlines 0.2s linear infinite; overflow: hidden;
-            }
-
-            /* ستايل الشاشة في حالة الـ Error */
-            .error-overlay {
-                animation: scanlines 0.1s linear infinite, flash-error 0.3s infinite !important;
-            }
-            
-            .arcade-text {
-                font-family: 'Press Start 2P', monospace !important;
-                font-size: 28px; text-align: center; line-height: 1.8;
-                animation: glitch-skew 1s infinite linear alternate-reverse;
-                direction: ltr; z-index: 2;
-            }
-
-            /* اهتزاز عنيف للنص في حالة الـ Error */
-            .error-text {
-                animation: severe-shake 0.1s infinite !important;
-                text-shadow: 5px 0 #ff0000, -5px 0 #0000ff !important;
-            }
-
-            .retro-character {
-                position: absolute; font-size: 90px; top: 35%; left: -100px;
-                animation: flyAcross 3.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards, bounce 0.3s infinite alternate;
-                z-index: 1;
-            }
-
-            /* حركة الشخصية في حالة الـ Error (تتوسط الشاشة وتهتز) */
-            .error-character {
-                position: relative; top: 0; left: 0; font-size: 120px;
-                animation: severe-shake 0.2s infinite !important;
-                margin-bottom: 20px;
-            }
-            
-            @keyframes flyAcross {
-                0% { left: -100px; transform: scaleX(1); }
-                100% { left: 110vw; transform: scaleX(1) rotate(15deg); }
-            }
-
-            @keyframes bounce {
-                0% { transform: translateY(0); }
-                100% { transform: translateY(-20px); }
-            }
-            
-            @keyframes scanlines {
-                0% { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2) 2px, transparent 2px, transparent 4px); }
-                100% { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2) 2px, transparent 2px, transparent 4px); background-position: 0 4px; }
-            }
-            
-            @keyframes glitch-skew {
-                0% { transform: skew(0deg); }
-                20% { transform: skew(-10deg); }
-                21% { transform: skew(10deg); }
-                25% { transform: skew(0deg); }
-                50% { transform: skew(0deg); }
-                51% { transform: skew(-5deg); }
-                55% { transform: skew(0deg); }
-                100% { transform: skew(0deg); }
-            }
-
-            /* أنيميشن الـ Error العنيف */
-            @keyframes flash-error {
-                0%, 100% { background-color: rgba(15, 0, 0, 0.95); }
-                50% { background-color: rgba(255, 0, 0, 0.6); }
-            }
-
-            @keyframes severe-shake {
-                0% { transform: translate(2px, 1px) rotate(0deg); }
-                10% { transform: translate(-1px, -2px) rotate(-2deg); }
-                20% { transform: translate(-3px, 0px) rotate(2deg); }
-                30% { transform: translate(0px, 2px) rotate(0deg); }
-                40% { transform: translate(1px, -1px) rotate(2deg); }
-                50% { transform: translate(-1px, 2px) rotate(-1deg); }
-                60% { transform: translate(-3px, 1px) rotate(0deg); }
-                70% { transform: translate(2px, 1px) rotate(-2deg); }
-                80% { transform: translate(-1px, -1px) rotate(2deg); }
-                90% { transform: translate(2px, 2px) rotate(0deg); }
-                100% { transform: translate(1px, -2px) rotate(-1deg); }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
-    const overlay = document.createElement('div');
-    overlay.className = config.isError ? 'arcade-overlay error-overlay' : 'arcade-overlay';
-
-    overlay.innerHTML = `
-        <div class="${config.isError ? 'error-character' : 'retro-character'}" style="filter: drop-shadow(0 0 20px ${config.color1}) drop-shadow(0 0 40px ${config.color2});">
-            ${config.char}
-        </div>
-        <div class="arcade-text ${config.isError ? 'error-text' : ''}" style="color: ${config.color1}; text-shadow: 4px 4px ${config.color2};">
-            <span style="font-size: 55px; display:block; margin-bottom: 20px;">${config.text}</span>
-            <span style="color: #fff; font-size: 20px;">${config.msg}</span>
-            <br><br>
-            <span style="font-size: 14px; color: ${config.isError ? '#ff0000' : '#a0a0a0'};">
-                ${config.isError ? 'SYSTEM BREACH DETECTED...' : 'RED TRIANGLE SYSTEM OVERRIDE'}
-            </span>
-        </div>
-    `;
-
-    document.body.appendChild(overlay);
-
-    // إزالة التأثير بعد وقت معين (الـ Error يبقى أطول قليلاً لإخافة المستخدم!)
-    const duration = config.isError ? 5000 : 4500;
-    setTimeout(() => {
-        overlay.style.opacity = '0';
-        overlay.style.transition = 'opacity 0.8s ease';
-        setTimeout(() => overlay.remove(), 800);
-    }, duration);
 }

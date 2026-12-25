@@ -1,6 +1,16 @@
 // All enhancements are optional. Navigation and page content work without this file.
 document.addEventListener('DOMContentLoaded', () => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // Only confirmed saves emit this event. No customer fields leave the form.
+    document.addEventListener('order-saved', () => {
+        const target = document.querySelector('#requestStatus, #cyberToast .toast-icon');
+        if (!target || target.querySelector('.order-seal')) return;
+        const seal = document.createElement('span');
+        seal.className = 'order-seal';
+        seal.setAttribute('aria-hidden','true');
+        seal.innerHTML = '<i></i><i></i><i></i><svg viewBox="0 0 32 32"><path d="m8 16 5.5 5.5L24 10" pathLength="1"/></svg>';
+        target.prepend(seal);
+    });
     const line = document.createElement('div');
     const up = document.createElement('button');
     line.className = 'reading-progress';

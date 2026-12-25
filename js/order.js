@@ -211,7 +211,7 @@ form.addEventListener('submit', async event => {
         field('couponInput').dispatchEvent(new Event('input'));
         fileInput.dispatchEvent(new Event('change'));
         goToStep(1);
-        showNotification(orderText('تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد التفاصيل.'));
+        showNotification(orderText('تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد التفاصيل.'), true, true);
     } catch (error) {
         goToStep(2);
         field('fileNameDisplay').textContent = error instanceof DOMException ? orderText('تعذّرت قراءة الملف. أعد اختياره.') : error.message;
